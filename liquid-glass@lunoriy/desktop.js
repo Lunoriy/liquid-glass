@@ -1,6 +1,6 @@
-// Laufendes Video und Widgets auch in der Uebersicht und beim Wechsel der Arbeitsflaeche.
-// GNOME zeigt dort nur sein stehendes Hintergrundbild. Hier werden das vorhandene Videobild und die vorhandenen Widgets
-// noch einmal gezeichnet: nichts wird doppelt berechnet, und es braucht keinen eigenen Bildspeicher.
+// Running video and widgets also in the overview and while switching workspaces.
+// GNOME only shows its still wallpaper there. Here the existing video frame and the existing widgets
+// are drawn once more: nothing is computed twice, and no extra image memory is needed.
 import Clutter from 'gi://Clutter';
 import Cogl from 'gi://Cogl';
 import GObject from 'gi://GObject';
@@ -11,12 +11,12 @@ import {WorkspaceBackground as SwitchBackground} from 'resource:///org/gnome/she
 
 const version = import.meta.url.split('?v=')[1] ?? '';
 const {wallSource, wallWatchers} = await import(`./glass.js?v=${version}`);
-const RADIUS = 30;   // wie BACKGROUND_CORNER_RADIUS_PIXELS in GNOME
+const RADIUS = 30;   // same as BACKGROUND_CORNER_RADIUS_PIXELS in GNOME
 const box = new Clutter.ActorBox();
 
-// Zeichnet das laufende Videobild auf die ganze Flaeche, mit runden Ecken um den Arbeitsbereich
-const VideoEffect = GObject.registerClass({GTypeName: `GlasVideo${version}`}, class VideoEffect extends Clutter.Effect {
-    // shape() liefert {area: [x, y, Breite, Hoehe], radius} in Pixeln des Monitors
+// Draws the running video frame on the whole surface, with round corners around the work area
+const VideoEffect = GObject.registerClass({GTypeName: `GlassVideo${version}`}, class VideoEffect extends Clutter.Effect {
+    // shape() returns {area: [x, y, width, height], radius} in monitor pixels
     _init(monitor, shape) {
         super._init();
         this._monitor = monitor;
@@ -67,13 +67,13 @@ const VideoEffect = GObject.registerClass({GTypeName: `GlasVideo${version}`}, cl
             node.add_child(paint);
         } catch (e) {
             this._failed = true;
-            logError(e, 'Glas-Video');
+            logError(e, 'Glass-Video');
         }
     }
 });
 
-// Fuellt die Vorschau einer Arbeitsflaeche: unten das Video, darueber die Widgets, beides mitskaliert
-const Szene = GObject.registerClass({GTypeName: `GlasSzene${version}`}, class Szene extends Clutter.Actor {
+// Fills the preview of a workspace: the video below, the widgets above, both scaled along
+const Scene = GObject.registerClass({GTypeName: `GlassScene${version}`}, class Scene extends Clutter.Actor {
     _init(monitor, shape, root) {
         super._init({x_expand: true, y_expand: true, reactive: false});
         this._m = monitor;
@@ -92,7 +92,7 @@ const Szene = GObject.registerClass({GTypeName: `GlasSzene${version}`}, class Sz
         this.connect('destroy', () => wallWatchers.delete(redraw));
     }
 
-    // Keine eigene Wunschgroesse: aus ihr berechnet GNOME die Breite der Karten, sie wuerden sonst ineinander ragen
+    // No preferred size of its own: GNOME uses it to compute the card width, the cards would overlap otherwise
     vfunc_get_preferred_width() {
         return [0, 0];
     }
@@ -117,7 +117,7 @@ const Szene = GObject.registerClass({GTypeName: `GlasSzene${version}`}, class Sz
 });
 
 export class Desktop {
-    // root() liefert die Ebene mit den Widgets, sie liegt auf dem Hauptmonitor
+    // root() returns the layer with the widgets, it is on the primary monitor
     constructor(root) {
         this._root = root;
     }
@@ -138,12 +138,12 @@ export class Desktop {
                     area: [this._workarea.x - m.x, this._workarea.y - m.y, this._workarea.width, this._workarea.height],
                     radius: RADIUS * St.ThemeContext.get_for_stage(global.stage).scale_factor * Math.max(0, Math.min(1, adjustment.value)),
                 });
-                this._backgroundGroup.add_child(new Szene(m, shape, widgets(index)));
+                this._backgroundGroup.add_child(new Scene(m, shape, widgets(index)));
             } catch (e) {
-                logError(e, 'Glas-Uebersicht');
+                logError(e, 'Glass-OverviewTweaks');
             }
         });
-        // Beim Wechsel der Arbeitsflaeche ist das Video schon dabei, nur die Widgets fehlen
+        // While switching workspaces the video is already there, only the widgets are missing
         patch(SwitchBackground.prototype, '_createWindows', original => function () {
             original.call(this);
             const root = widgets(this._monitor.index);

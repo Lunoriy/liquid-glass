@@ -1,5 +1,5 @@
-// Legt die Figur aus dem laufenden Video noch einmal ueber Uhr, Mond und Musik. Die liegen dadurch hinter ihr, mitten im Bild.
-// Gezeichnet wird nur in den Rechtecken dieser Widgets, direkt aus dem Videobild. Umriss: figur.png (tiefe/ausschneiden.sh).
+// Draws the figure from the running video once more above clock, moon and music. That puts them behind it, in the middle of the picture.
+// Only drawn in the rectangles of these widgets, straight from the video frame. Outline: figure.png, a white shape on transparent.
 import Clutter from 'gi://Clutter';
 import Cogl from 'gi://Cogl';
 import GdkPixbuf from 'gi://GdkPixbuf';
@@ -9,15 +9,15 @@ const version = import.meta.url.split('?v=')[1] ?? '';
 const {wallSource} = await import(`./glass.js?v=${version}`);
 const box = new Clutter.ActorBox();
 
-export const FigurEffect = GObject.registerClass({GTypeName: `GlasFigur${version}`}, class FigurEffect extends Clutter.Effect {
-    // rects() liefert die Rechtecke relativ zum Monitor: {x, y, width, height, fade: [von, bis] | null}
+export const FigureEffect = GObject.registerClass({GTypeName: `GlassFigure${version}`}, class FigureEffect extends Clutter.Effect {
+    // rects() returns the rectangles relative to the monitor: {x, y, width, height, fade: [from, to] | null}
     _init(path, rects) {
         super._init();
         this._path = path;
         this._rects = rects;
     }
 
-    // Lage der Widgets hat sich geaendert
+    // The position of the widgets has changed
     moved() {
         this._list = null;
         this.get_actor()?.queue_redraw();
@@ -50,7 +50,7 @@ export const FigurEffect = GObject.registerClass({GTypeName: `GlasFigur${version
             float u = texture2D(cogl_sampler1, t).r - 0.501961, v = texture2D(cogl_sampler2, t).r - 0.501961;
             vec3 c = clamp(vec3(y + 1.79274 * v, y - 0.213249 * u - 0.532909 * v, y + 2.1124 * u), 0.0, 1.0);
             float a = texture2D(cogl_sampler3, t).r;
-            // nach unten im Dunst verlaufen, helle Lichter und Schnee strahlen davor
+            // fades into the haze towards the bottom, bright lights and snow shine in front of it
             a = max(a, k_fade.z * smoothstep(k_fade.x, k_fade.y, t.y));
             a = max(a, 0.8 * smoothstep(0.55, 0.9, dot(c, vec3(0.2126, 0.7152, 0.0722))));
             a *= cogl_color_in.a;
@@ -69,13 +69,13 @@ export const FigurEffect = GObject.registerClass({GTypeName: `GlasFigur${version
                 this._load(context);
             const {image, wall} = source, w = image.get_width(), h = image.get_height(), k = Math.min(w / wall.width, h / wall.height);
             const cx = wall.width * k / w, cy = wall.height * k / h, tx = x => 0.5 - cx / 2 + cx * x / wall.width, ty = y => 0.5 - cy / 2 + cy * y / wall.height;
-            // Hoechstens zwei Zeichenvorgaenge je Bild: alle Rechtecke ohne Verlauf zusammen, die Uhr extra
+            // At most two draw calls per frame: all rectangles without a fade together, the clock separately
             const nodes = new Map();
             for (const r of this._list ??= this._rects()) {
                 const x1 = Math.max(0, r.x), y1 = Math.max(0, r.y), x2 = Math.min(actor.width, r.x + r.width), y2 = Math.min(actor.height, r.y + r.height);
                 if (x2 <= x1 || y2 <= y1)
                     continue;
-                const kind = r.fade ? 'uhr' : 'rest';
+                const kind = r.fade ? 'clock' : 'rest';
                 let paint = nodes.get(kind);
                 if (!paint) {
                     const p = this._pipeline.copy();
@@ -92,14 +92,14 @@ export const FigurEffect = GObject.registerClass({GTypeName: `GlasFigur${version
             }
         } catch (e) {
             this._failed = true;
-            logError(e, 'Glas-Figur');
+            logError(e, 'Glass-Figure');
         }
     }
 });
 
-// Fasst alle ruhigen Widgets einer Ebene zu einem fertigen Bild zusammen. Es entsteht nur bei Aenderungen neu, nicht mit jedem Videobild.
-// Eigene Loesung statt offscreen_redirect, weil Clutter dafuer je Ebene rund 70 MB VRAM belegt. Hier sind es 4 Byte je Pixel der benutzten Flaeche.
-export const StillEffect = GObject.registerClass({GTypeName: `GlasRuhe${version}`}, class StillEffect extends Clutter.Effect {
+// Combines all calm widgets of a layer into one finished picture. It is only made again on changes, not with every video frame.
+// Own solution instead of offscreen_redirect, because Clutter uses about 70 MB of VRAM per layer for that. Here it is 4 bytes per pixel of the used area.
+export const StillEffect = GObject.registerClass({GTypeName: `GlassStill${version}`}, class StillEffect extends Clutter.Effect {
     _region(actor) {
         let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
         for (const c of actor.get_children()) {
@@ -110,7 +110,7 @@ export const StillEffect = GObject.registerClass({GTypeName: `GlasRuhe${version}
             x2 = Math.max(x2, c.x + c.width + 14);
             y2 = Math.max(y2, c.y + c.height + 14);
         }
-        // grobes Raster, damit beim Verschieben nicht staendig neue Bilder entstehen
+        // coarse grid, so moving things does not create new pictures all the time
         return x2 > x1 ? [Math.floor(x1 / 128) * 128, Math.floor(y1 / 128) * 128, Math.ceil(x2 / 128) * 128, Math.ceil(y2 / 128) * 128] : null;
     }
 
@@ -157,7 +157,7 @@ export const StillEffect = GObject.registerClass({GTypeName: `GlasRuhe${version}
             }
         } catch (e) {
             this._failed = true;
-            logError(e, 'Glas-Ruhe');
+            logError(e, 'Glass-Still');
         }
     }
 });

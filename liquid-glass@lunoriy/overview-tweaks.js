@@ -1,4 +1,4 @@
-// Feinschliff der Uebersicht (ersetzt GNOME 4x UI Improvements) und Tray-Icons alter Programme (ersetzt Status Icons)
+// Polish for the overview (replaces GNOME 4x UI Improvements) and tray icons of old programs (replaces Status Icons)
 import Clutter from 'gi://Clutter';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
@@ -9,10 +9,10 @@ import {SecondaryMonitorDisplay} from 'resource:///org/gnome/shell/ui/workspaces
 import {ThumbnailsBox, WorkspaceThumbnail} from 'resource:///org/gnome/shell/ui/workspaceThumbnail.js';
 import {Workspace} from 'resource:///org/gnome/shell/ui/workspace.js';
 
-const THUMBNAILS = 0.1;   // groesste Hoehe der Vorschauen als Anteil am Bildschirm (GNOME: 0.05)
+const THUMBNAILS = 0.1;   // largest height of the previews as a share of the screen (GNOME: 0.05)
 const PIP = /^(picture-in-picture|bild-im-bild)$/i;
 
-export class Uebersicht {
+export class OverviewTweaks {
     enable() {
         this._undo = [];
         this._icons = new Map();
@@ -24,7 +24,7 @@ export class Uebersicht {
         };
         const controls = Main.overview._overview._controls;
 
-        // Arbeitsflaechen-Vorschau: gross, immer sichtbar, mit Hintergrundbild
+        // Workspace preview: large, always visible, with wallpaper
         const box = controls._thumbnailsBox, before = box._maxThumbnailScale;
         box._maxThumbnailScale = THUMBNAILS;
         this._undo.push(() => (box._maxThumbnailScale = before));
@@ -40,23 +40,23 @@ export class Uebersicht {
         });
         patch(WorkspaceThumbnail.prototype, '_init', original => function (workspace, monitorIndex) {
             original.call(this, workspace, monitorIndex);
-            const manager = this._glasHintergrund = new BackgroundManager({monitorIndex, container: this._contents, vignette: false});
+            const manager = this._glassVideoWallpaper = new BackgroundManager({monitorIndex, container: this._contents, vignette: false});
             for (const signal of ['loaded', 'changed'])
                 manager.connect(signal, () => manager.backgroundActor?.queue_relayout());
         });
         patch(WorkspaceThumbnail.prototype, '_onDestroy', original => function () {
             original.call(this);
-            this._glasHintergrund?.destroy();
-            this._glasHintergrund = null;
+            this._glassVideoWallpaper?.destroy();
+            this._glassVideoWallpaper = null;
         });
         box._updateShouldShow();
 
-        // Bild-im-Bild von Firefox auch in der Uebersicht zeigen
+        // Show Firefox's picture-in-picture in the overview too
         patch(Workspace.prototype, '_isOverviewWindow', original => function (w) {
             return (PIP.test(w.title ?? '') && /firefox/i.test(w.get_wm_class() ?? '')) || original.call(this, w);
         });
 
-        // Suchfeld erst zeigen, wenn getippt wird
+        // Only show the search field when typing
         const search = controls._searchController, entry = Main.overview.searchEntry, bin = entry.get_parent();
         const sync = () => bin.ease({height: search.searchActive ? entry.height : 0, duration: search.searchActive ? 10 : 100, mode: Clutter.AnimationMode.EASE});
         const id = search.connect('notify::search-active', sync);

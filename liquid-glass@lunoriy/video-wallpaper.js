@@ -1,11 +1,11 @@
-// Bewegter Hintergrund: startet den eigenen Player (liquid-glass/hintergrund) und haengt seine Fenster als Desktop ein, eins je Monitor.
-// Der Player decodiert nur einmal, alle Monitore zeigen dieselben Bilder.
+// Video wallpaper: starts the own player (wallpaper/) and puts its windows in place as the desktop, one per monitor.
+// The player decodes only once, all monitors show the same frames.
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Meta from 'gi://Meta';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-const DATA = `${GLib.get_user_data_dir()}/glas-hintergrund`;
+const DATA = `${GLib.get_user_data_dir()}/glass-wallpaper`;
 const SIGHUP = 1, SIGUSR1 = 10, SIGUSR2 = 12, SIGTERM = 15;
 
 function read(name) {
@@ -16,12 +16,12 @@ function read(name) {
     }
 }
 
-export class Hintergrund {
-    static vorhanden() {
-        return ['glas-hintergrund', 'video.h264', 'fps'].every(f => GLib.file_test(`${DATA}/${f}`, GLib.FileTest.EXISTS));
+export class VideoWallpaper {
+    static available() {
+        return ['glass-wallpaper', 'video.h264', 'fps'].every(f => GLib.file_test(`${DATA}/${f}`, GLib.FileTest.EXISTS));
     }
 
-    // inUse() sagt, ob gerade Glas zu sehen ist; publish(liste) gibt die Hintergrundfenster an das Glas weiter
+    // inUse() tells whether glass is visible right now; publish(list) hands the wallpaper windows to the glass
     constructor(publish, inUse) {
         this._publish = publish;
         this._inUse = inUse;
@@ -75,16 +75,16 @@ export class Hintergrund {
         this._count = Main.layoutManager.monitors.length;
         if (!this._count)
             return;
-        const argv = [`${DATA}/glas-hintergrund`, `${DATA}/video.h264`, read('fps'), `${this._count}`];
-        const percent = parseFloat(read('lautstaerke')) || 0;   // wie der Regler in GNOME, deshalb hoch drei
-        if (percent > 0 && GLib.file_test(`${DATA}/ton.pcm`, GLib.FileTest.EXISTS))
-            argv.push(`${DATA}/ton.pcm`, `${Math.min(1, percent / 100) ** 3}`);
+        const argv = [`${DATA}/glass-wallpaper`, `${DATA}/video.h264`, read('fps'), `${this._count}`];
+        const percent = parseFloat(read('volume')) || 0;   // like the slider in GNOME, hence cubed
+        if (percent > 0 && GLib.file_test(`${DATA}/audio.pcm`, GLib.FileTest.EXISTS))
+            argv.push(`${DATA}/audio.pcm`, `${Math.min(1, percent / 100) ** 3}`);
         try {
             const launcher = new Gio.SubprocessLauncher({flags: Gio.SubprocessFlags.NONE});
             this._client = Meta.WaylandClient.new_subprocess(global.context, launcher, argv);
-            launcher.close();   // sonst bleibt die Verbindung offen und alte Fenster verschwinden erst beim Aufraeumen
+            launcher.close();   // otherwise the connection stays open and old windows only disappear during cleanup
         } catch (e) {
-            logError(e, 'Glas-Hintergrund');
+            logError(e, 'Glass-VideoWallpaper');
             return;
         }
         const process = this._process = this._client.get_subprocess();
@@ -99,7 +99,7 @@ export class Hintergrund {
             if (this._crashes < 5)
                 this._later('restart', 1000 * this._crashes + 200, () => this._start());
             else
-                console.error('Glas-Hintergrund: Player beendet sich immer wieder, gebe auf');
+                console.error('Glass-VideoWallpaper: the player keeps quitting, giving up');
         });
         this._later('check', 1500, () => this._check());
     }
@@ -134,8 +134,8 @@ export class Hintergrund {
             this._later('check', 60, () => this._check());
     }
 
-    // Laeuft, solange der Hintergrund selbst oder eine Glasflaeche zu sehen ist. Pause nur, wenn auf jedem Monitor
-    // allein ein Vollbild (Spiel, Film) zu sehen ist.
+    // Runs as long as the wallpaper itself or a glass surface is visible. Pauses only when every monitor
+    // shows nothing but a fullscreen window (game, movie).
     _check() {
         if (!this._process)
             return;

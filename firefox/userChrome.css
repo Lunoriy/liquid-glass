@@ -1,5 +1,5 @@
-@import url("farben.css");
-/* Glas: Firefox-Oberflaeche, gleiche Vorlage wie GTK. Unschaerfe dahinter kommt von der Glas-Erweiterung. */
+@import url("accent.css");
+/* Glass: the Firefox interface, same template as GTK. The blur behind it comes from the Liquid Glass extension. */
 :root {
   --toolbar-bgcolor: transparent !important; --toolbar-color: #fff !important; --toolbar-text-color: #fff !important;
   --lwt-accent-color: transparent !important; --lwt-accent-color-inactive: transparent !important; --lwt-text-color: #fff !important;
@@ -19,24 +19,23 @@
 .tab-background { border-radius: 12px !important; box-shadow: none !important; }
 .tabbrowser-tab:hover .tab-background:not([selected]) { background-color: rgba(255,255,255,.12) !important; }
 #urlbar-background, #searchbar { border: 1px solid rgba(255,255,255,.14) !important; border-radius: 16px !important; box-shadow: none !important; }
-/* Die Vorschlaege liegen im Fenster selbst ueber der Webseite, dort gibt es kein Glas: fast deckend, damit nichts durchscheint */
+/* Suggestions sit above the web page inside the window, where there is no glass: almost solid, so nothing shines through */
 :is(.urlbar, #urlbar):is([open], [popover-open]) { --urlbar-background-color-focus: rgba(20,26,40,.94) !important; --toolbar-field-background-color-focus: rgba(20,26,40,.94) !important;
   --urlbarview-background-color-selected: rgba(255,255,255,.18) !important; --urlbarview-text-color-selected: #fff !important; }
-/* Menues, Untermenues, Auswahllisten, Erweiterungsfenster (Namen ab Firefox 157, alte fuer frueher).
-   Das Glas dahinter legt die Erweiterung liquid-glass@lunoriy (POPUP in main.js), Radius 14 und Schattenrand 0 muessen dazu passen. */
+/* Menus, submenus, select lists, extension popups (names since Firefox 157, old ones for earlier versions). The extension liquid-glass@lunoriy puts the glass behind them (POPUP in main.js), radius 14 and shadow margin 0 must match it. */
 :is(menupopup, panel):not(#autoscroller) {
   color-scheme: dark !important;
-  --glas-menue: rgba(18,23,36,.34);
-  --panel-background-color: var(--glas-menue) !important; --panel-text-color: #fff !important; --panel-border-color: rgba(255,255,255,.16) !important;
-  --panel-background: var(--glas-menue) !important; --panel-color: #fff !important; --panel-border-radius: 14px !important;
+  --glass-menu: rgba(18,23,36,.34);
+  --panel-background-color: var(--glass-menu) !important; --panel-text-color: #fff !important; --panel-border-color: rgba(255,255,255,.16) !important;
+  --panel-background: var(--glass-menu) !important; --panel-color: #fff !important; --panel-border-radius: 14px !important;
   --panel-box-shadow: none !important; --panel-box-shadow-margin: 0px !important; --panel-shadow: none !important; --panel-shadow-margin: 0px !important;
   --menuitem-border-radius: 10px !important; --panel-separator-color: rgba(255,255,255,.16) !important; }
 :is(panelview, panelmultiview, .panel-viewcontainer, .panel-viewstack, .panel-subview-body, .panel-header) { background-color: transparent !important; }
 :is(menupopup, panel) :is(menuitem, menu)[_moz-menuactive]:not([disabled="true"]) { background-color: rgba(255,255,255,.18) !important; color: #fff !important; }
-/* sonst steht das Glas schon da, waehrend das Menue erst einblendet */
+/* otherwise the glass is already there while the menu still fades in */
 panel[type="arrow"], .animatable-menupopup { transition-duration: 0s !important; }
 tooltip { appearance: none !important; background: rgba(18,23,36,.34) !important; color: #fff !important; border: 1px solid rgba(255,255,255,.16) !important;
   border-radius: 14px !important; box-shadow: none !important; padding: 6px 12px !important; }
 :root { --toolbar-field-background-color-focus: rgba(255,255,255,.16) !important; --toolbar-field-text-color-focus: #fff !important; }
-/* Eigene Startseite: nur die leere Suchleiste, ohne Schild "Extension (Glass Start Page)" und Schutzsymbol */
+/* Own start page: only the empty search bar, without the "Extension (Glass Start Page)" label and the shield icon */
 #urlbar:has(#identity-box.extensionPage[pageproxystate="valid"] #identity-icon-label[value*="(Glass Start Page)"]) :is(#identity-box, #trust-icon-container) { display: none !important; }

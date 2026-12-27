@@ -1,14 +1,14 @@
-// Menues der oberen Leiste gehen auf, sobald die Maus kurz auf ihrem Knopf steht, und zu, wenn sie Knopf und Menue verlaesst.
-// Auch angeklickte Menues schliessen beim Verlassen. Ausnahmen: gerade wird darin getippt, oder die Maus war noch nie darauf (Tastenkuerzel).
+// Menus of the top bar open as soon as the mouse rests on their button for a moment, and close when it leaves button and menu.
+// Clicked menus close on leaving too. Exceptions: someone is typing in it, or the mouse was never on it (keyboard shortcut).
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
 import Shell from 'gi://Shell';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-const OPEN_DELAY = 180, CLOSE_DELAY = 280;   // wie bei der Pille
-const LOOK = 70;       // so oft wird die Maus geprueft, nur solange ein Menue offen ist
-const EDGE = 12;       // Spielraum um das Menue
-const NOT = ['glas-workspaces'];    // Klick und Rad wechseln dort die Arbeitsflaeche, ein Menue waere im Weg
+const OPEN_DELAY = 180, CLOSE_DELAY = 280;   // like the pill
+const LOOK = 70;       // how often the mouse is checked, only while a menu is open
+const EDGE = 12;       // tolerance around the menu
+const NOT = ['glass-workspaces'];    // Click and wheel switch the workspace there, a menu would be in the way
 
 const now = () => GLib.get_monotonic_time() / 1000;
 
@@ -19,16 +19,16 @@ function over(actor, x, y, edge = 0) {
     return x >= o.x - edge && x < o.x + s.width + edge && y >= o.y - edge && y < o.y + s.height + edge;
 }
 
-export class Schweben {
+export class HoverMenus {
     enable() {
         this._buttons = new Map();
         this._ids = [];
         this._open = null;       // {menu, button, fresh}
-        this._last = {at: 0};    // zuletzt geschlossen
+        this._last = {at: 0};    // closed last
         for (const box of [Main.panel._leftBox, Main.panel._centerBox, Main.panel._rightBox])
             this._ids.push([box, box.connect('child-added', () => this._sync())]);
         this._sync();
-        // GNOME wechselt bei offenem Menue von selbst zum Knopf unter der Maus, bei den Arbeitsflaechen soll das nicht sein
+        // With an open menu GNOME switches to the button below the mouse by itself, this should not happen for the workspaces
         const manager = this._manager = Main.panel.menuManager, change = manager._changeMenu;
         manager._changeMenu = menu => {
             if (!NOT.some(name => Main.panel.statusArea[name]?.menu === menu))
@@ -83,7 +83,7 @@ export class Schweben {
             GLib.source_remove(this._wait);
         this._wait = 0;
         this._waiting = null;
-        // Gerade zugeklickt: die Maus steht noch auf dem Knopf
+        // Just closed by a click: the mouse is still on the button
         if (!button.hover || now() - this._last.at < 250 && this._last.button === button)
             return;
         this._waiting = button;
@@ -113,7 +113,7 @@ export class Schweben {
         }
         this._loose();
         this._stop();
-        // von selbst aufgegangen: der erste Klick auf den Knopf soll es nicht gleich wieder schliessen
+        // opened by itself: the first click on the button should not close it right away
         this._open = {menu, button, fresh: this._opening === menu};
         this._follow(button, menu);
     }
@@ -154,7 +154,7 @@ export class Schweben {
 
     _loose() {
         if (this._held)
-            delete this._held.close;   // die Vorlage gilt wieder
+            delete this._held.close;   // the original applies again
         this._held = null;
     }
 }

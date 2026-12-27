@@ -34,12 +34,11 @@ Then log out and in once. Replaced files are backed up, `./uninstall.sh` restore
 **Good to know**
 - Made for and tested on one Arch Linux PC with an NVIDIA card. Other setups may need small changes.
 - The widgets' default places fit one particular wallpaper. You can drag them, and "Reset positions" brings them back.
-- To turn a part off, create an empty file in the extension folder: `ohne-dock`, `ohne-leiste`, `ohne-insel`, `ohne-widgets`, `ohne-uebersicht` or `ohne-sounds`. The soundboard is off by default because it needs a separate service.
-- Code comments are in German.
+- To turn a part off, create an empty file in the extension folder: `no-dock`, `no-top-bar`, `no-island`, `no-widgets`, `no-overview`, `no-video-wallpaper` or `no-sounds`. The soundboard is off by default because it needs a separate service.
 
 ## Extras
-- `wallpaper/`: a very light video wallpaper player (Vulkan Video, no OpenGL). `./bauen.sh` builds it, `./wechseln.sh video.mp4` sets a video. Needs `ffmpeg`, `vulkan-headers`, `wayland-protocols` and a graphics card with Vulkan H.264 decoding.
-- `accent/farben.sh an picture.jpg`: takes the accent colors from a picture (needs `matugen`), `aus` goes back to white.
+- `wallpaper/`: a very light video wallpaper player (Vulkan Video, no OpenGL). `./build.sh` builds it, `./set.sh video.mp4` sets a video. Needs `ffmpeg`, `vulkan-headers`, `wayland-protocols` and a graphics card with Vulkan H.264 decoding.
+- `accent/accent.sh on picture.jpg`: takes the accent colors from a picture (needs `matugen`), `accent/accent.sh off` goes back to white.
 
 ## Credits
 See [CREDITS.md](CREDITS.md). License: GPL-2.0-or-later, unless a file says otherwise.

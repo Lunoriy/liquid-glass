@@ -1,4 +1,4 @@
-/* GRAU START: erzeugt von grau.py */
+/* GRAY START: generated */
 .icon-button,
 .login-dialog-button.next-button,
 .login-dialog-button.a11y-button,
@@ -1017,8 +1017,8 @@ StScrollBar > .hhandle:active,
 .login-dialog .login-dialog-auth-list-item:selected,
 .login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:selected,
 .login-dialog .login-button:selected { background-color: rgba(255,255,255,0.19); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.34) !important; }
-/* GRAU ENDE */
-/* Glas: einheitliche Vorlage. Grundton 14,18,28 / Text weiss / Linien weiss 14% / Radien 28-18-12 */
+/* GRAY END */
+/* Glass: common template. Base color 14,18,28 / white text / lines white 14% / radii 28-18-12 */
 #panel { background-color: transparent; color: #fff; height: 32px; }
 #panel .panel-button { color: #fff; border-radius: 14px; }
 #panel .panel-button:hover { background-color: rgba(255,255,255,0.14); }
@@ -1033,13 +1033,13 @@ StScrollBar > .hhandle:active,
 .notification-banner { border-radius: 24px; }
 .switcher-list, .modal-dialog, .run-dialog { border-radius: 28px; }
 
-/* Eintraege */
+/* Entries */
 .popup-menu-item { border-radius: 12px; }
 .popup-menu-item:hover, .popup-menu-item:focus { background-color: rgba(255,255,255,0.16); color: #fff; }
 .popup-sub-menu { background-color: rgba(255,255,255,0.07); border-radius: 14px; }
 .popup-separator-menu-item .popup-separator-menu-item-separator { background-color: rgba(255,255,255,0.14); }
 
-/* Karten im Glas */
+/* Cards in the glass */
 .message, .events-button, .world-clocks-button, .weather-button, .quick-toggle-menu, .calendar {
   background-color: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.10); box-shadow: none; }
 .message, .events-button, .world-clocks-button, .weather-button, .calendar { border-radius: 18px; }
@@ -1047,7 +1047,7 @@ StScrollBar > .hhandle:active,
 .message:hover, .events-button:hover, .world-clocks-button:hover, .weather-button:hover { background-color: rgba(255,255,255,0.14); }
 .notification-banner.message { background-color: transparent; border: none; }
 
-/* Knoepfe: ueberall dasselbe Glas, auch im Vitals-Menue */
+/* Buttons: the same glass everywhere */
 .quick-toggle, .quick-toggle-has-menu .quick-toggle, .quick-toggle-has-menu .quick-toggle-menu-button,
 .quick-settings .icon-button, .vitals-button-action, .modal-dialog-button {
   background-color: rgba(255,255,255,0.12); color: #fff;
@@ -1076,7 +1076,7 @@ StScrollBar > .hhandle:active,
 .message-list-clear-button { background-color: rgba(255,255,255,0.10); color: #fff; }
 .calendar .calendar-day.calendar-today { background-color: rgba(255,255,255,0.88); color: #12161f; }
 
-/* Uebersicht */
+/* Overview */
 #overviewGroup { background-color: #10141f; }
 .app-folder, .grid-search-result, .overview-tile { color: #fff; }
 .app-folder { background-color: rgba(255,255,255,0.10); border-radius: 26px; }
@@ -1084,17 +1084,17 @@ StScrollBar > .hhandle:active,
 .page-navigation-arrow { background-color: rgba(255,255,255,0.14); color: #fff; }
 .search-section-content { background-color: rgba(14,18,28,0.40); border-radius: 26px; color: #fff; }
 
-/* Dock ohne Umrandung */
+/* Dock without a border */
 #dashtodockContainer #dash .dash-background, #dash .dash-background { border: none; box-shadow: none; }
 
-/* Kein heller Kasten hinter Dock-Icons: sie gleiten stattdessen nach vorn (main.js, ZOOM) */
+/* No light box behind dock icons: they slide forward instead (main.js, ZOOM) */
 #dashtodockContainer #dash .overview-tile, #dashtodockContainer #dash .show-apps,
 #dashtodockContainer #dash .overview-icon, #dashtodockContainer #dash .overview-tile:hover .overview-icon,
 #dashtodockContainer #dash .show-apps:hover .overview-icon {
   background-color: transparent !important; background-image: none !important; border: none !important; box-shadow: none !important; }
 #dashtodockContainer.right .dash-label, #dashtodockContainer.left .dash-label, #dashtodockContainer.shrink .dash-label, .dash-label { -x-offset: 38px !important; }
 
-/* Suche: markierter Treffer und alle Zustaende durchsichtig, damit das Glas dahinter sichtbar bleibt */
+/* Search: highlighted result and all states see-through, so the glass behind stays visible */
 .list-search-result, .grid-search-result, .search-provider-icon, .grid-search-result .overview-icon {
   background-color: transparent !important; box-shadow: none !important; border: none !important; color: #fff; border-radius: 18px; }
 .list-search-result:hover, .grid-search-result:hover, .search-provider-icon:hover {
@@ -1104,13 +1104,13 @@ StScrollBar > .hhandle:active,
 .list-search-result:active, .search-provider-icon:focus, .search-provider-icon:selected, .search-provider-icon:highlighted {
   background-color: rgba(255,255,255,0.15) !important; box-shadow: none !important; }
 
-/* App-Kacheln: dieselben Zustaende wie Suchtreffer */
+/* App tiles: the same states as search results */
 .overview-tile { background-color: transparent !important; box-shadow: none !important; }
 .overview-tile:hover { background-color: rgba(255,255,255,0.10) !important; }
 .overview-tile:focus, .overview-tile:selected, .overview-tile:highlighted, .overview-tile:active, .overview-tile:checked,
 .list-search-result:checked, .grid-search-result:checked { background-color: rgba(255,255,255,0.15) !important; box-shadow: none !important; }
 
-/* Eingabefelder ueberall gleich: Suche, Ordnername, Arbeitsflaeche umbenennen, Dialoge */
+/* Input fields look the same everywhere: search, folder name, rename workspace, dialogs */
 StEntry, .search-entry, .app-folder-dialog .folder-name-container .folder-name-entry, .popup-menu-content StEntry {
   background-color: rgba(255,255,255,0.12) !important; color: #fff !important; border: none !important;
   box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14) !important; border-radius: 14px;
@@ -1121,24 +1121,24 @@ StEntry:focus, .search-entry:focus, .app-folder-dialog .folder-name-container .f
 StEntry StLabel.hint-text, .search-entry StLabel.hint-text { color: rgba(255,255,255,0.65); }
 .search-entry { border-radius: 999px; }
 
-/* Scrollbalken: nur ein schmaler, durchsichtiger Griff */
+/* Scrollbars: only a thin, see-through handle */
 StScrollBar, StScrollBar StBin#trough { background-color: transparent !important; border: none !important; box-shadow: none !important; }
 StScrollBar > .vhandle, StScrollBar > .hhandle {
   background-color: rgba(255,255,255,0.26) !important; border-radius: 999px; }
 StScrollBar > .vhandle:hover, StScrollBar > .hhandle:hover { background-color: rgba(255,255,255,0.42) !important; }
 StScrollBar > .vhandle:active, StScrollBar > .hhandle:active { background-color: rgba(255,255,255,0.58) !important; }
 
-/* Schliessen-Knopf in der Uebersicht */
+/* Close button in the overview */
 .window-close { background-color: rgba(18,24,38,0.55) !important; color: #fff !important; border: none !important;
   box-shadow: inset 0 0 0 1px rgba(255,255,255,0.30) !important; }
 .window-close:hover { background-color: rgba(255,255,255,0.34) !important; }
 .window-close:active { background-color: rgba(255,255,255,0.46) !important; }
 
-/* Menues: Trennlinien ohne grauen Balken dahinter */
+/* Menus: separators without a gray bar behind them */
 .popup-separator-menu-item, .popup-separator-menu-item:insensitive, .popup-inactive-menu-item, .popup-inactive-menu-item:insensitive,
 .popup-sub-menu .popup-separator-menu-item:insensitive { background-color: transparent !important; box-shadow: none !important; }
 
-/* Rechtsklick auf App-Icons (Dock und App-Uebersicht) */
+/* Right click on app icons (dock and app overview) */
 .app-menu { -arrow-rise: 12px; }
 .app-menu .popup-menu-content { border-radius: 20px; padding: 6px; }
 .app-menu .popup-menu-item { padding: 7px 12px; border-radius: 14px; }
@@ -1149,138 +1149,138 @@ StScrollBar > .vhandle:active, StScrollBar > .hhandle:active { background-color:
 .app-menu .popup-separator-menu-item .popup-separator-menu-item-separator { background-color: rgba(255,255,255,0.13) !important; }
 .app-menu .popup-sub-menu { background-color: rgba(255,255,255,0.06) !important; border-radius: 14px; }
 
-/* Obere Leiste (leiste.js) */
-.glas-workspaces { -natural-hpadding: 12px; }
-.glas-ws { margin: 0 2px; padding: 3px 8px; border-radius: 9px; font-weight: 700; color: #fff; }
-.glas-ws.aktiv { background-color: rgba(255,255,255,0.28); }
-.glas-ws.leer { color: rgba(255,255,255,0.5); }
-.glas-werte .system-status-icon { padding: 0; margin: 0 5px 0 0; }
-.glas-wert { font-feature-settings: "tnum"; margin-right: 11px; min-width: 2.7em; }
-.glas-wert-net { min-width: 5.2em; margin-right: 0; }
-.glas-apps-liste { width: 330px; height: 460px; margin-left: 6px; }
-.glas-gewaehlt { background-color: rgba(255,255,255,0.13) !important; }
-.glas-messzeile, .glas-messzeile:insensitive { padding-top: 5px; padding-bottom: 5px; spacing: 28px; color: rgba(255,255,255,0.92) !important; }
-.glas-auswerfen { padding: 2px 8px; }
+/* Top bar (top-bar.js) */
+.glass-workspaces { -natural-hpadding: 12px; }
+.glass-ws { margin: 0 2px; padding: 3px 8px; border-radius: 9px; font-weight: 700; color: #fff; }
+.glass-ws.current { background-color: rgba(255,255,255,0.28); }
+.glass-ws.empty { color: rgba(255,255,255,0.5); }
+.glass-values .system-status-icon { padding: 0; margin: 0 5px 0 0; }
+.glass-value { font-feature-settings: "tnum"; margin-right: 11px; min-width: 2.7em; }
+.glass-value-net { min-width: 5.2em; margin-right: 0; }
+.glass-apps-list { width: 330px; height: 460px; margin-left: 6px; }
+.glass-selected { background-color: rgba(255,255,255,0.13) !important; }
+.glass-meter, .glass-meter:insensitive { padding-top: 5px; padding-bottom: 5px; spacing: 28px; color: rgba(255,255,255,0.92) !important; }
+.glass-eject { padding: 2px 8px; }
 
-/* Eigenes Dock (dock.js) */
-.glas-dock-flaeche { border-radius: 26px; background-color: transparent; }
-.glas-dock .overview-tile, .glas-dock .overview-tile:hover, .glas-dock .overview-tile:focus, .glas-dock .overview-tile:active,
-.glas-dock .overview-tile:checked, .glas-dock .overview-tile:selected, .glas-dock .overview-tile:highlighted, .glas-dock .overview-icon {
+/* Own dock (dock.js) */
+.glass-dock-surface { border-radius: 26px; background-color: transparent; }
+.glass-dock .overview-tile, .glass-dock .overview-tile:hover, .glass-dock .overview-tile:focus, .glass-dock .overview-tile:active,
+.glass-dock .overview-tile:checked, .glass-dock .overview-tile:selected, .glass-dock .overview-tile:highlighted, .glass-dock .overview-icon {
   background-color: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; color: #fff; }
-.glas-dock-trenner { background-color: rgba(255,255,255,0.26); }
-.glas-dock-punkte { spacing: 3px; }
-.glas-dock-punkt { width: 5px; height: 5px; border-radius: 3px; background-color: #fff; }
-.glas-dock-zahl { background-color: #ff453a; color: #fff; border-radius: 999px; font-size: 11px; font-weight: 700; padding: 1px 6px; text-align: center; }
-.glas-dock-marke { background-color: rgba(255,255,255,0.85); border-radius: 2px; }
+.glass-dock-separator { background-color: rgba(255,255,255,0.26); }
+.glass-dock-dots { spacing: 3px; }
+.glass-dock-dot { width: 5px; height: 5px; border-radius: 3px; background-color: #fff; }
+.glass-dock-count { background-color: #ff453a; color: #fff; border-radius: 999px; font-size: 11px; font-weight: 700; padding: 1px 6px; text-align: center; }
+.glass-dock-badge { background-color: rgba(255,255,255,0.85); border-radius: 2px; }
 
-/* Dynamic Island (insel.js) */
-.glas-insel { -natural-hpadding: 4px; -minimum-hpadding: 4px; background-color: transparent !important; box-shadow: none !important; }
-.glas-insel-pille { spacing: 8px; padding: 3px 11px 3px 5px; border-radius: 999px; background-color: rgba(255,255,255,0.16); }
-.glas-insel:hover .glas-insel-pille { background-color: rgba(255,255,255,0.28); }
-.glas-insel-bild { width: 20px; height: 20px; border-radius: 7px; background-color: rgba(255,255,255,0.18); }
-.glas-insel-titel { max-width: 170px; font-weight: 600; color: #fff; }
-.glas-insel-balken { spacing: 2px; height: 16px; }
-.glas-insel-strich { width: 3px; height: 16px; border-radius: 2px; background-color: #fff; }
-.glas-insel-karte { border-radius: 30px; padding: 18px; spacing: 14px; color: #fff; }
-.glas-insel-musik { spacing: 12px; }
-.glas-insel-kopf { spacing: 15px; }
-.glas-insel-cover { width: 88px; height: 88px; border-radius: 18px; background-color: rgba(255,255,255,0.14); }
-.glas-insel-name { font-size: 16px; font-weight: 700; }
-.glas-insel-leise { color: rgba(255,255,255,0.72); font-size: 13px; }
-.glas-insel-zeile { spacing: 10px; }
-.glas-insel-zeile .slider { height: 16px; color: #fff; -barlevel-height: 4px; -barlevel-background-color: rgba(255,255,255,0.32); -barlevel-active-background-color: #fff; }
-.glas-insel-zeit { font-size: 12px; min-width: 3em; text-align: center; color: rgba(255,255,255,0.72); font-feature-settings: "tnum"; }
-.glas-insel-knoepfe { spacing: 18px; }
-.glas-insel-knopf { padding: 8px; border-radius: 999px; background-color: transparent; color: #fff; }
-.glas-insel-knopf:hover { background-color: rgba(255,255,255,0.16); }
-.glas-insel-knopf:active { background-color: rgba(255,255,255,0.28); }
+/* Dynamic Island (island.js) */
+.glass-island { -natural-hpadding: 4px; -minimum-hpadding: 4px; background-color: transparent !important; box-shadow: none !important; }
+.glass-island-pill { spacing: 8px; padding: 3px 11px 3px 5px; border-radius: 999px; background-color: rgba(255,255,255,0.16); }
+.glass-island:hover .glass-island-pill { background-color: rgba(255,255,255,0.28); }
+.glass-island-image { width: 20px; height: 20px; border-radius: 7px; background-color: rgba(255,255,255,0.18); }
+.glass-island-title { max-width: 170px; font-weight: 600; color: #fff; }
+.glass-island-bars { spacing: 2px; height: 16px; }
+.glass-island-line { width: 3px; height: 16px; border-radius: 2px; background-color: #fff; }
+.glass-island-card { border-radius: 30px; padding: 18px; spacing: 14px; color: #fff; }
+.glass-island-music { spacing: 12px; }
+.glass-island-head { spacing: 15px; }
+.glass-island-cover { width: 88px; height: 88px; border-radius: 18px; background-color: rgba(255,255,255,0.14); }
+.glass-island-name { font-size: 16px; font-weight: 700; }
+.glass-island-quiet { color: rgba(255,255,255,0.72); font-size: 13px; }
+.glass-island-row { spacing: 10px; }
+.glass-island-row .slider { height: 16px; color: #fff; -barlevel-height: 4px; -barlevel-background-color: rgba(255,255,255,0.32); -barlevel-active-background-color: #fff; }
+.glass-island-time { font-size: 12px; min-width: 3em; text-align: center; color: rgba(255,255,255,0.72); font-feature-settings: "tnum"; }
+.glass-island-buttons { spacing: 18px; }
+.glass-island-button { padding: 8px; border-radius: 999px; background-color: transparent; color: #fff; }
+.glass-island-button:hover { background-color: rgba(255,255,255,0.16); }
+.glass-island-button:active { background-color: rgba(255,255,255,0.28); }
 
-/* Widgets auf dem Desktop (widgets.js) */
-.glas-widget-sonne { color: #ffd27a; }
-.glas-widget-regen { color: #8fc7ff; }
-.glas-widget-schnee { color: #fff; }
-.glas-widget-wolke { color: #d5deea; }
-.glas-widget-tag { width: 28px; padding: 4px 0; border-radius: 999px; text-align: center; font-size: 13px; font-feature-settings: "tnum"; }
-.glas-widget-tag.kopf { color: rgba(255,255,255,0.62); font-size: 12px; }
-.glas-widget-tag.fremd { color: rgba(255,255,255,0.36); }
-.glas-widget-tag.heute { background-color: rgba(255,255,255,0.90); color: #12161f; font-weight: 700; }
+/* Widgets on the desktop (widgets.js) */
+.glass-widget-sun { color: #ffd27a; }
+.glass-widget-rain { color: #8fc7ff; }
+.glass-widget-snow { color: #fff; }
+.glass-widget-cloud { color: #d5deea; }
+.glass-widget-day { width: 28px; padding: 4px 0; border-radius: 999px; text-align: center; font-size: 13px; font-feature-settings: "tnum"; }
+.glass-widget-day.head { color: rgba(255,255,255,0.62); font-size: 12px; }
+.glass-widget-day.other { color: rgba(255,255,255,0.36); }
+.glass-widget-day.today { background-color: rgba(255,255,255,0.90); color: #12161f; font-weight: 700; }
 
-/* Fensterauswahl beim Screenshot: Glas wie in der Uebersicht statt Grau */
+/* Window picker of the screenshot tool: glass like in the overview instead of gray */
 .screenshot-ui-window-selector { background-color: transparent; }
 
-/* Trennstrich in den Schaltern ohne Akzentfarbe */
+/* Separator in the toggles without accent color */
 .quick-toggle-has-menu .quick-toggle-separator { background-color: rgba(0,0,0,0.14); }
 
-/* Widgets im Hintergrundbild (widgets.js, szene.js) */
-.glas-szene { color: rgba(238,245,255,0.94); text-shadow: 0 1px 10px rgba(0,8,30,0.45); }
-.glas-szene-datum { font-size: 27px; font-weight: 600; padding-left: 114px; }
-.glas-szene-reihe { spacing: 14px; }
-.glas-szene-grad { font-size: 42px; font-weight: 700; }
-.glas-szene-text { font-size: 15px; font-weight: 500; color: rgba(226,238,255,0.86); }
-.glas-szene-wetter { spacing: 8px; }
-.glas-szene-tage { spacing: 11px; }
-.glas-szene-tag { spacing: 7px; }
-.glas-szene-klein { font-size: 13px; font-weight: 500; color: rgba(226,238,255,0.74); font-feature-settings: "tnum"; }
-.glas-szene-klein.hell { font-weight: 700; color: rgba(238,245,255,0.95); }
-.glas-szene-lied { font-size: 15px; font-weight: 600; color: rgba(238,245,255,0.88); }
-.glas-szene-limits { spacing: 5px; }
-.glas-szene-konto { font-size: 14px; font-weight: 700; padding-top: 6px; }
-.glas-szene-werte { spacing: 20px; }
-.glas-szene-wert { spacing: 5px; }
-.glas-szene-tagezahl { font-size: 42px; font-weight: 700; font-feature-settings: "tnum"; }
-.glas-szene-stern { width: 210px; height: 4px; border-radius: 2px; background-gradient-direction: horizontal; background-gradient-start: rgba(255,255,255,1); background-gradient-end: rgba(170,210,255,0); }
-.glas-szene-aufgaben { spacing: 2px; }
-.glas-szene-aufgabe { spacing: 10px; padding: 5px 0; color: rgba(238,245,255,0.94); }
-.glas-szene-aufgabentext { font-size: 16px; font-weight: 500; max-width: 380px; }
-.glas-szene-aufgabe.fertig { color: rgba(238,245,255,0.45); }
-.glas-szene-aufgabe.fertig .glas-szene-aufgabentext { text-decoration: line-through; }
-.glas-szene-aufgabe.neu { color: rgba(226,238,255,0.6); }
-.glas-szene-dienst { spacing: 8px; }
-.glas-szene-punkt { width: 9px; height: 9px; border-radius: 5px; background-color: #8ff0b0; box-shadow: 0 0 6px rgba(120,255,170,0.8); }
-.glas-szene-punkt.aus { background-color: #ff9a8f; box-shadow: 0 0 6px rgba(255,120,110,0.8); }
-.glas-szene-punkt.aktiv { background-color: #ffd27a; box-shadow: 0 0 6px rgba(255,200,90,0.8); }
-.glas-szene-lichter { spacing: 8px; height: 150px; }
-.glas-szene-licht { width: 10px; height: 150px; border-radius: 5px; background-gradient-direction: vertical; background-gradient-start: rgba(214,232,255,0.85); background-gradient-end: rgba(150,190,255,0.05); }
-.glas-szene-musikzeile { spacing: 14px; padding-bottom: 10px; }
-.glas-szene-taste { color: rgba(238,245,255,0.9); padding: 4px; }
-.glas-szene-schild { font-size: 18px; font-weight: 800; text-align: center; color: #fff; padding: 5px 0; text-shadow: 0 0 12px rgba(120,190,255,0.95); font-feature-settings: "tnum"; }
-.glas-szene-schild.cpu { text-shadow: 0 0 12px rgba(255,205,110,0.95); }
-.glas-szene-schild.ram { text-shadow: 0 0 12px rgba(255,110,110,0.95); }
-.glas-szene-spur { height: 4px; border-radius: 2px; background-color: rgba(255,255,255,0.22); }
-.glas-szene-strich { height: 4px; border-radius: 2px; background-color: #fff; }
-.glas-szene-strich.mittel { background-color: #ffd27a; }
-.glas-szene-strich.voll { background-color: #ff9a8f; }
-.glas-szene-server, .glas-szene-speicher { spacing: 8px; }
-.glas-szene-titel { font-size: 13px; font-weight: 700; color: rgba(214,230,255,0.78); }
-.glas-szene-wertgross { font-size: 25px; font-weight: 700; font-feature-settings: "tnum"; }
-.glas-szene-liste { spacing: 6px; padding-top: 6px; }
-.glas-szene-eintrag { spacing: 4px; }
-.glas-szene-notiz { font-size: 17px; font-weight: 500; max-width: 260px; }
-.glas-szene-spruch { font-size: 20px; font-weight: 600; max-width: 300px; }
-.glas-szene-cover { border-radius: 16px; box-shadow: 0 6px 24px rgba(0,8,30,0.5); }
-.glas-szene-flaechen { spacing: 8px; padding-top: 6px; }
-.glas-szene-flaeche { width: 42px; height: 26px; border-radius: 7px; background-color: rgba(255,255,255,0.16); }
-.glas-szene-flaeche.aktiv { background-color: rgba(255,255,255,0.45); }
-.glas-szene-ram { spacing: 12px; }
-.glas-szene-gpu { spacing: 12px; }
-.glas-szene-vram { spacing: 12px; }
-.glas-szene-tag { spacing: 12px; }
-.glas-szene-lautstaerke { spacing: 12px; }
-.glas-szene-wind { spacing: 12px; }
-.glas-szene-pomodoro { spacing: 12px; }
+/* Widgets in the wallpaper (widgets.js, scene.js) */
+.glass-scene { color: rgba(238,245,255,0.94); text-shadow: 0 1px 10px rgba(0,8,30,0.45); }
+.glass-scene-date { font-size: 27px; font-weight: 600; padding-left: 114px; }
+.glass-scene-row { spacing: 14px; }
+.glass-scene-degrees { font-size: 42px; font-weight: 700; }
+.glass-scene-text { font-size: 15px; font-weight: 500; color: rgba(226,238,255,0.86); }
+.glass-scene-weather { spacing: 8px; }
+.glass-scene-days { spacing: 11px; }
+.glass-scene-day { spacing: 7px; }
+.glass-scene-small { font-size: 13px; font-weight: 500; color: rgba(226,238,255,0.74); font-feature-settings: "tnum"; }
+.glass-scene-small.bright { font-weight: 700; color: rgba(238,245,255,0.95); }
+.glass-scene-song { font-size: 15px; font-weight: 600; color: rgba(238,245,255,0.88); }
+.glass-scene-limits { spacing: 5px; }
+.glass-scene-account { font-size: 14px; font-weight: 700; padding-top: 6px; }
+.glass-scene-values { spacing: 20px; }
+.glass-scene-value { spacing: 5px; }
+.glass-scene-dayszahl { font-size: 42px; font-weight: 700; font-feature-settings: "tnum"; }
+.glass-scene-star { width: 210px; height: 4px; border-radius: 2px; background-gradient-direction: horizontal; background-gradient-start: rgba(255,255,255,1); background-gradient-end: rgba(170,210,255,0); }
+.glass-scene-tasks { spacing: 2px; }
+.glass-scene-task { spacing: 10px; padding: 5px 0; color: rgba(238,245,255,0.94); }
+.glass-scene-tasktext { font-size: 16px; font-weight: 500; max-width: 380px; }
+.glass-scene-task.done { color: rgba(238,245,255,0.45); }
+.glass-scene-task.done .glass-scene-tasktext { text-decoration: line-through; }
+.glass-scene-task.new { color: rgba(226,238,255,0.6); }
+.glass-scene-service { spacing: 8px; }
+.glass-scene-dot { width: 9px; height: 9px; border-radius: 5px; background-color: #8ff0b0; box-shadow: 0 0 6px rgba(120,255,170,0.8); }
+.glass-scene-dot.off { background-color: #ff9a8f; box-shadow: 0 0 6px rgba(255,120,110,0.8); }
+.glass-scene-dot.current { background-color: #ffd27a; box-shadow: 0 0 6px rgba(255,200,90,0.8); }
+.glass-scene-lights { spacing: 8px; height: 150px; }
+.glass-scene-light { width: 10px; height: 150px; border-radius: 5px; background-gradient-direction: vertical; background-gradient-start: rgba(214,232,255,0.85); background-gradient-end: rgba(150,190,255,0.05); }
+.glass-scene-musicrow { spacing: 14px; padding-bottom: 10px; }
+.glass-scene-key { color: rgba(238,245,255,0.9); padding: 4px; }
+.glass-scene-sign { font-size: 18px; font-weight: 800; text-align: center; color: #fff; padding: 5px 0; text-shadow: 0 0 12px rgba(120,190,255,0.95); font-feature-settings: "tnum"; }
+.glass-scene-sign.cpu { text-shadow: 0 0 12px rgba(255,205,110,0.95); }
+.glass-scene-sign.ram { text-shadow: 0 0 12px rgba(255,110,110,0.95); }
+.glass-scene-track { height: 4px; border-radius: 2px; background-color: rgba(255,255,255,0.22); }
+.glass-scene-line { height: 4px; border-radius: 2px; background-color: #fff; }
+.glass-scene-line.medium { background-color: #ffd27a; }
+.glass-scene-line.full { background-color: #ff9a8f; }
+.glass-scene-server, .glass-scene-storage { spacing: 8px; }
+.glass-scene-title { font-size: 13px; font-weight: 700; color: rgba(214,230,255,0.78); }
+.glass-scene-big { font-size: 25px; font-weight: 700; font-feature-settings: "tnum"; }
+.glass-scene-list { spacing: 6px; padding-top: 6px; }
+.glass-scene-entry { spacing: 4px; }
+.glass-scene-note { font-size: 17px; font-weight: 500; max-width: 260px; }
+.glass-scene-quote { font-size: 20px; font-weight: 600; max-width: 300px; }
+.glass-scene-cover { border-radius: 16px; box-shadow: 0 6px 24px rgba(0,8,30,0.5); }
+.glass-scene-workspaces { spacing: 8px; padding-top: 6px; }
+.glass-scene-tile { width: 42px; height: 26px; border-radius: 7px; background-color: rgba(255,255,255,0.16); }
+.glass-scene-tile.current { background-color: rgba(255,255,255,0.45); }
+.glass-scene-ram { spacing: 12px; }
+.glass-scene-gpu { spacing: 12px; }
+.glass-scene-vram { spacing: 12px; }
+.glass-scene-day { spacing: 12px; }
+.glass-scene-volume { spacing: 12px; }
+.glass-scene-wind { spacing: 12px; }
+.glass-scene-pomodoro { spacing: 12px; }
 
 /* Soundboard (sounds.js) */
-.glas-sounds { border-radius: 32px; padding: 22px; spacing: 16px; color: #fff; width: 820px; }
-.glas-sounds-kopf { spacing: 14px; }
-.glas-sounds-titel { font-size: 21px; font-weight: 700; }
-.glas-sounds-rolle { max-height: 470px; }
-.glas-sounds-gitter, .glas-sounds-reihe { spacing: 10px; }
-.glas-sounds-taste { width: 165px; height: 58px; padding: 0 16px; border-radius: 18px; background-color: rgba(255,255,255,0.13); color: #fff; font-size: 15px; font-weight: 600; transition-duration: 120ms; }
-.glas-sounds-taste:hover, .glas-sounds-taste:focus { background-color: rgba(255,255,255,0.24); }
-.glas-sounds-taste:active { background-color: rgba(255,255,255,0.36); }
-.glas-sounds-taste:checked { background-color: rgba(255,255,255,0.92); color: #12161f; }
-.glas-sounds-inhalt { spacing: 8px; }
-.glas-sounds-zahl { font-size: 13px; font-weight: 700; opacity: 0.6; }
-.glas-sounds-text { border-radius: 999px; padding: 10px 18px; background-color: rgba(255,255,255,0.13); border: none; box-shadow: none; color: #fff; }
-.glas-sounds-regler { spacing: 28px; }
-.glas-sounds-regler .slider { height: 16px; color: #fff; -barlevel-height: 4px; -barlevel-background-color: rgba(255,255,255,0.32); -barlevel-active-background-color: #fff; }
+.glass-sounds { border-radius: 32px; padding: 22px; spacing: 16px; color: #fff; width: 820px; }
+.glass-sounds-head { spacing: 14px; }
+.glass-sounds-title { font-size: 21px; font-weight: 700; }
+.glass-sounds-scroll { max-height: 470px; }
+.glass-sounds-grid, .glass-sounds-row { spacing: 10px; }
+.glass-sounds-key { width: 165px; height: 58px; padding: 0 16px; border-radius: 18px; background-color: rgba(255,255,255,0.13); color: #fff; font-size: 15px; font-weight: 600; transition-duration: 120ms; }
+.glass-sounds-key:hover, .glass-sounds-key:focus { background-color: rgba(255,255,255,0.24); }
+.glass-sounds-key:active { background-color: rgba(255,255,255,0.36); }
+.glass-sounds-key:checked { background-color: rgba(255,255,255,0.92); color: #12161f; }
+.glass-sounds-content { spacing: 8px; }
+.glass-sounds-count { font-size: 13px; font-weight: 700; opacity: 0.6; }
+.glass-sounds-text { border-radius: 999px; padding: 10px 18px; background-color: rgba(255,255,255,0.13); border: none; box-shadow: none; color: #fff; }
+.glass-sounds-slider { spacing: 28px; }
+.glass-sounds-slider .slider { height: 16px; color: #fff; -barlevel-height: 4px; -barlevel-background-color: rgba(255,255,255,0.32); -barlevel-active-background-color: #fff; }

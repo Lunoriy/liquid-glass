@@ -1,5 +1,5 @@
 [Icon Theme]
-Name=GlasIcons
+Name=GlassIcons
 Comment=White logos on clear glass
 Inherits=Adwaita,hicolor
 Directories=scalable/apps

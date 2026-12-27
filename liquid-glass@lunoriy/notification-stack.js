@@ -1,12 +1,12 @@
-// Gestapelte Nachrichten im Benachrichtigungs-Menue. GNOME legt die Karten uebereinander und verlaesst sich darauf, dass sie
-// deckend sind. Unsere sind durchsichtig, deshalb zeigt jede hintere Karte nur den Rand, der unter der vorderen hervorschaut.
+// Stacked messages in the notification menu. GNOME puts the cards on top of each other and relies on them
+// being solid. Ours are see-through, so every card further back only shows the edge that sticks out below the front one.
 import Clutter from 'gi://Clutter';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {NotificationMessageGroup} from 'resource:///org/gnome/shell/ui/messageList.js';
 
 const FADE = 160;
 
-export class Nachrichten {
+export class NotificationStack {
     enable() {
         this._items = new Map();
         const self = this, proto = NotificationMessageGroup.prototype;
@@ -60,7 +60,7 @@ export class Nachrichten {
         });
     }
 
-    // Sichtbar ist nur, was unterhalb der Karte davor liegt. Aufgeklappt ist das die ganze Karte.
+    // Only what lies below the card in front is visible. When expanded, that is the whole card.
     _clip(group, item) {
         const messages = this._messages(group), before = messages[messages.indexOf(item) - 1];
         const covered = before?.child ? before.y + before.child.height - item.y : 0;

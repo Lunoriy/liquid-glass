@@ -1,4 +1,4 @@
-<schemalist><schema id="org.gnome.shell.extensions.glas-leiste" path="/org/gnome/shell/extensions/glas-leiste/">
+<schemalist><schema id="org.gnome.shell.extensions.glass-top-bar" path="/org/gnome/shell/extensions/glass-top-bar/">
   <key name="workspace-menu" type="as"><default>['&lt;Super&gt;W']</default></key>
   <key name="workspace-left" type="as"><default>['&lt;Control&gt;&lt;Alt&gt;&lt;Super&gt;Left']</default></key>
   <key name="workspace-right" type="as"><default>['&lt;Control&gt;&lt;Alt&gt;&lt;Super&gt;Right']</default></key>

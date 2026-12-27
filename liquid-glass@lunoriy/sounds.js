@@ -1,6 +1,6 @@
-// Soundboard: Glasfenster mit allen Sounds aus ~/Music/Soundboard, geht auch ueber Vollbildspielen auf.
-// Jeder Sound laeuft zweimal: in soundboard_mix (hoeren die anderen, siehe Projekt soundboard/) und leise in die eigenen Kopfhoerer.
-// Super+B oeffnet, Strg+Alt+1 bis 9 spielen direkt, Strg+Alt+0 stoppt alles.
+// Soundboard: glass window with all sounds from ~/Music/Soundboard, also opens above fullscreen games.
+// Every sound plays twice: into soundboard_mix (what the others hear, needs a separate service) and quietly into the own headphones.
+// Super+B opens it, Ctrl+Alt+1 to 9 play directly, Ctrl+Alt+0 stops everything.
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
@@ -15,21 +15,21 @@ import {Slider} from 'resource:///org/gnome/shell/ui/slider.js';
 
 const MIX = 'soundboard_mix', COLUMNS = 4, MAX_AT_ONCE = 6;
 const TYPES = /\.(wav|mp3|ogg|oga|opus|flac|m4a|aac|webm|mp4|mkv|mov)$/i;
-const TOOL = `${GLib.get_user_data_dir()}/soundboard/bereiten.sh`;
+const TOOL = `${GLib.get_user_data_dir()}/soundboard/prepare.sh`;
 const CACHE = `${GLib.get_user_cache_dir()}/soundboard`;
-const CONFIG = `${GLib.get_user_config_dir()}/glas-sounds.json`;
+const CONFIG = `${GLib.get_user_config_dir()}/glass-sounds.json`;
 const V = Clutter.Orientation.VERTICAL, MID = {y_align: Clutter.ActorAlign.CENTER};
 
 export class Sounds {
-    // glass(actor) legt Glas hinter das Fenster
+    // glass(actor) puts glass behind the window
     constructor(glass, dir) {
         this._glass = glass;
         this._dir = dir;
     }
 
     enable() {
-        this._running = new Map();   // Taste: Set laufender Prozesse
-        this._ready = new Map();     // Datei: Promise auf die vorbereitete Fassung
+        this._running = new Map();   // key: set of running processes
+        this._ready = new Map();     // file: promise of the prepared version
         this._timers = new Map();
         this._config = {others: 0.9, me: 0.5};
         try {
@@ -48,10 +48,10 @@ export class Sounds {
             this.toggle();
             return Clutter.EVENT_STOP;
         });
-        Main.panel.addToStatusArea('glas-sounds', this._button, 0, 'right');
+        Main.panel.addToStatusArea('glass-sounds', this._button, 0, 'right');
 
         const source = Gio.SettingsSchemaSource.new_from_directory(`${this._dir}/schemas`, Gio.SettingsSchemaSource.get_default(), false);
-        const settings = new Gio.Settings({settings_schema: source.lookup('org.gnome.shell.extensions.glas-sounds', true)});
+        const settings = new Gio.Settings({settings_schema: source.lookup('org.gnome.shell.extensions.glass-sounds', true)});
         this._keys = [];
         const key = (name, callback) => {
             Main.wm.addKeybinding(name, settings, Meta.KeyBindingFlags.IGNORE_AUTOREPEAT, Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW | Shell.ActionMode.SYSTEM_MODAL, callback);
@@ -89,7 +89,7 @@ export class Sounds {
         this._later('save', 600, () => GLib.file_set_contents(CONFIG, JSON.stringify(this._config)));
     }
 
-    // ---------------------------------------------------------------- Dateien
+    // ---------------------------------------------------------------- Files
     _scan() {
         const found = [];
         try {
@@ -101,7 +101,7 @@ export class Sounds {
         found.sort((a, b) => a.localeCompare(b, 'en', {numeric: true}));
         this.sounds = found.map(n => ({path: `${this.folder}/${n}`, name: n.replace(TYPES, '').replace(/^\d+[ ._-]+/, '')}));
         this._fill();
-        // der Reihe nach vorbereiten, damit nichts auf einmal losrechnet
+        // prepare one after the other, so they do not all compute at once
         this.sounds.reduce((p, s) => p.then(() => !this._off && this._prepare(s)).catch(() => {}), Promise.resolve());
     }
 
@@ -118,7 +118,7 @@ export class Sounds {
         });
     }
 
-    // Gleich laute Fassung, einmal je Datei und Aenderung
+    // Version with even loudness, once per file and change
     _prepare(sound) {
         let stamp = '';
         try {
@@ -133,7 +133,7 @@ export class Sounds {
         return this._ready.get(out);
     }
 
-    // ---------------------------------------------------------------- Abspielen
+    // ---------------------------------------------------------------- Playback
     async play(sound) {
         let file;
         try {
@@ -178,7 +178,7 @@ export class Sounds {
         this._mark();
     }
 
-    // Laeuft der Dienst mit dem virtuellen Mikrofon? Ohne ihn wuerde pw-play in die Kopfhoerer ausweichen
+    // Is the service with the virtual microphone running? Without it pw-play would fall back to the headphones
     _others() {
         const now = GLib.get_monotonic_time();
         if (!this._checked || now - this._checked > 5e6) {
@@ -194,20 +194,20 @@ export class Sounds {
         this._mark();
     }
 
-    // Text vorlesen lassen
+    // Read text aloud
     async say(text) {
-        const out = `${CACHE}/sprache-${GLib.get_monotonic_time()}`;
+        const out = `${CACHE}/speech-${GLib.get_monotonic_time()}`;
         try {
-            await this._run(['espeak-ng', '-v', /[äöüß]|\b(ich|du|ist|der|die|das|und|nicht)\b/i.test(text) ? 'de' : 'en', '-s', '150', '-w', `${out}.roh`, '--', text]);
-            await this._run([TOOL, `${out}.roh`, `${out}.wav`]);
-            this._start('sprache', `${out}.wav`);
+            await this._run(['espeak-ng', '-v', /[äöüß]|\b(ich|du|ist|der|die|das|und|nicht)\b/i.test(text) ? 'de' : 'en', '-s', '150', '-w', `${out}.raw`, '--', text]);
+            await this._run([TOOL, `${out}.raw`, `${out}.wav`]);
+            this._start('speech', `${out}.wav`);
         } catch {
             Main.notify('Soundboard', 'Could not speak this text.');
         }
-        this._later('sprache', 60000, () => this._run(['find', CACHE, '-name', 'sprache-*', '-mmin', '+1', '-delete']).catch(() => {}));
+        this._later('speech', 60000, () => this._run(['find', CACHE, '-name', 'speech-*', '-mmin', '+1', '-delete']).catch(() => {}));
     }
 
-    // ---------------------------------------------------------------- Fenster
+    // ---------------------------------------------------------------- Window
     toggle() {
         this._win ? this.close() : this.open();
     }
@@ -224,7 +224,7 @@ export class Sounds {
             return;
         }
         this._grab = grab;
-        const card = this._card = new St.BoxLayout({orientation: V, style_class: 'glas-sounds', reactive: true, x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER, x_expand: true, y_expand: true});
+        const card = this._card = new St.BoxLayout({orientation: V, style_class: 'glass-sounds', reactive: true, x_align: Clutter.ActorAlign.CENTER, y_align: Clutter.ActorAlign.CENTER, x_expand: true, y_expand: true});
         shade.add_child(card);
         this._glass(card);
         shade.connect('button-press-event', (_a, e) => {
@@ -248,11 +248,11 @@ export class Sounds {
             return Clutter.EVENT_STOP;
         });
 
-        const head = new St.BoxLayout({style_class: 'glas-sounds-kopf'}), state = this._state = new St.Label({style_class: 'glas-insel-leise', x_expand: true, ...MID});
-        head.add_child(new St.Label({text: 'Soundboard', style_class: 'glas-sounds-titel', ...MID}));
+        const head = new St.BoxLayout({style_class: 'glass-sounds-head'}), state = this._state = new St.Label({style_class: 'glass-island-quiet', x_expand: true, ...MID});
+        head.add_child(new St.Label({text: 'Soundboard', style_class: 'glass-sounds-title', ...MID}));
         head.add_child(state);
         const small = (icon, name, act) => {
-            const b = new St.Button({style_class: 'glas-insel-knopf', accessible_name: name, child: new St.Icon({icon_name: icon, icon_size: 18})});
+            const b = new St.Button({style_class: 'glass-island-button', accessible_name: name, child: new St.Icon({icon_name: icon, icon_size: 18})});
             b.connect('clicked', act);
             head.add_child(b);
         };
@@ -262,11 +262,11 @@ export class Sounds {
             Gio.AppInfo.launch_default_for_uri(Gio.File.new_for_path(this.folder).get_uri(), global.create_app_launch_context(0, -1));
         });
         card.add_child(head);
-        this._scroll = new St.ScrollView({style_class: 'glas-sounds-rolle', hscrollbar_policy: St.PolicyType.NEVER, overlay_scrollbars: true});
-        this._grid = new St.BoxLayout({orientation: V, style_class: 'glas-sounds-gitter'});
+        this._scroll = new St.ScrollView({style_class: 'glass-sounds-scroll', hscrollbar_policy: St.PolicyType.NEVER, overlay_scrollbars: true});
+        this._grid = new St.BoxLayout({orientation: V, style_class: 'glass-sounds-grid'});
         this._scroll.set_child(this._grid);
         card.add_child(this._scroll);
-        this._entry = new St.Entry({hint_text: 'Type something to say it out loud, then press Enter', style_class: 'glas-sounds-text', can_focus: true, x_expand: true});
+        this._entry = new St.Entry({hint_text: 'Type something to say it out loud, then press Enter', style_class: 'glass-sounds-text', can_focus: true, x_expand: true});
         this._entry.clutter_text.connect('activate', () => {
             const text = this._entry.text.trim().slice(0, 300);
             this._entry.text = '';
@@ -274,7 +274,7 @@ export class Sounds {
                 this.say(text);
         });
         card.add_child(this._entry);
-        const levels = new St.BoxLayout({style_class: 'glas-sounds-regler'});
+        const levels = new St.BoxLayout({style_class: 'glass-sounds-slider'});
         for (const [name, id] of [['Others hear', 'others'], ['You hear', 'me']]) {
             const s = new Slider(this._config[id]);
             s.x_expand = true;
@@ -283,8 +283,8 @@ export class Sounds {
                 this._config[id] = s.value;
                 this._save();
             });
-            const row = new St.BoxLayout({style_class: 'glas-insel-zeile', x_expand: true});
-            row.add_child(new St.Label({text: name, style_class: 'glas-insel-leise', ...MID}));
+            const row = new St.BoxLayout({style_class: 'glass-island-row', x_expand: true});
+            row.add_child(new St.Label({text: name, style_class: 'glass-island-quiet', ...MID}));
             row.add_child(s);
             levels.add_child(row);
         }
@@ -317,19 +317,19 @@ export class Sounds {
         let row;
         this.sounds.forEach((s, i) => {
             if (i % COLUMNS === 0)
-                this._grid.add_child(row = new St.BoxLayout({style_class: 'glas-sounds-reihe'}));
-            const box = new St.BoxLayout({style_class: 'glas-sounds-inhalt', x_expand: true}), name = new St.Label({text: s.name, x_expand: true, ...MID});
+                this._grid.add_child(row = new St.BoxLayout({style_class: 'glass-sounds-row'}));
+            const box = new St.BoxLayout({style_class: 'glass-sounds-content', x_expand: true}), name = new St.Label({text: s.name, x_expand: true, ...MID});
             name.clutter_text.ellipsize = Pango.EllipsizeMode.END;
             box.add_child(name);
             if (i < 9)
-                box.add_child(new St.Label({text: `${i + 1}`, style_class: 'glas-sounds-zahl', ...MID}));
-            const tile = new St.Button({style_class: 'glas-sounds-taste', can_focus: true, child: box});
+                box.add_child(new St.Label({text: `${i + 1}`, style_class: 'glass-sounds-count', ...MID}));
+            const tile = new St.Button({style_class: 'glass-sounds-key', can_focus: true, child: box});
             tile.connect('clicked', () => this.play(s));
             row.add_child(tile);
             this._tiles.set(s.path, tile);
         });
         if (!this.sounds.length)
-            this._grid.add_child(new St.Label({text: 'Put sound files into Music/Soundboard', style_class: 'glas-insel-leise'}));
+            this._grid.add_child(new St.Label({text: 'Put sound files into Music/Soundboard', style_class: 'glass-island-quiet'}));
         this._mark();
     }
 

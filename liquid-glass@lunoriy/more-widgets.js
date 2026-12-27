@@ -1,6 +1,6 @@
-// Weitere Widgets fuer das Hintergrundbild. Jeder Eintrag in MORE beschreibt eins:
-// build(card, w) baut es auf und liefert die Funktion, die es auffrischt. every: Abstand in Sekunden, src: frischt zusaetzlich bei neuen Messwerten auf,
-// size: Platzbedarf fuer die Platzsuche, always: laeuft auch weiter, wenn ein Fenster den Bildschirm fuellt. Nur eingeschaltete Widgets kosten etwas.
+// More widgets for the wallpaper. Every entry in MORE describes one:
+// build(card, w) builds it and returns the function that refreshes it. every: interval in seconds, src: also refreshes with new measurements,
+// size: space needed when looking for a place, always: keeps running when a window fills the screen. Only widgets that are on cost anything.
 import Cairo from 'cairo';
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
@@ -30,13 +30,13 @@ const clock = s => `${s >= 3600 ? `${Math.floor(s / 3600)}:` : ''}${two(s / 60 %
 const span = s => s >= 86400 ? `${Math.floor(s / 86400)} d ${Math.floor(s / 3600) % 24} h` : s >= 3600 ? `${Math.floor(s / 3600)} h ${Math.floor(s / 60) % 60} min` : `${Math.floor(s / 60)} min`;
 const set = (l, text) => l.text === text || (l.text = text);
 
-// Fuellstand als Linie
+// Level as a line
 export function tube(width, percent, state = '') {
-    const track = new St.Widget({style_class: 'glas-szene-spur', width});
-    track.add_child(new St.Widget({style_class: `glas-szene-strich${state}`, width: Math.round(width * Math.max(0, Math.min(100, percent)) / 100)}));
+    const track = new St.Widget({style_class: 'glass-scene-track', width});
+    track.add_child(new St.Widget({style_class: `glass-scene-line${state}`, width: Math.round(width * Math.max(0, Math.min(100, percent)) / 100)}));
     return track;
 }
-const level = p => p >= 90 ? ' voll' : p >= 75 ? ' mittel' : '';
+const level = p => p >= 90 ? ' full' : p >= 75 ? ' medium' : '';
 
 export function draw(width, height, paint) {
     const area = new St.DrawingArea({width, height});
@@ -45,14 +45,14 @@ export function draw(width, height, paint) {
         try {
             paint(cr, ...area.get_surface_size());
         } catch (e) {
-            logError(e, 'Glas-Widget');
+            logError(e, 'Glass-Widget');
         }
         cr.$dispose();
     });
     return area;
 }
 
-// Verlaufslinie mit Lichtschein, lists() liefert [Werte, Farbe, Mindesthoehe, Untergrenze, alles auf volle Breite]
+// History line with a glow, lists() returns [values, color, minimum height, lower limit, stretch to full width]
 export function graph(width, height, lists) {
     return draw(width, height, (cr, w, h) => {
         for (const [values, rgb, top, low = 0, full] of lists()) {
@@ -99,19 +99,19 @@ function ring(cr, c, r, p, rgb, thick = 7) {
     }
 }
 
-// ---- Bausteine
+// ---- Building blocks
 const title = (card, text) => {
-    const l = label(text, 'glas-szene-titel');
+    const l = label(text, 'glass-scene-title');
     card.add_child(l);
     return l;
 };
-// Ring mit Wert in der Mitte und Zeile daneben. value() liefert [Prozent, Haupttext, Nebentext]
+// Ring with a value in the middle and a line next to it. value() returns [percent, main text, side text]
 const gauge = (name, value, rgb) => card => {
     card.orientation = Clutter.Orientation.HORIZONTAL;
     let now = [0, '–', ''];
     const area = draw(76, 76, (cr, w) => ring(cr, w / 2, w / 2 - 8, now[0], now[0] >= 90 ? [1, 0.6, 0.55] : rgb));
-    const box = new St.BoxLayout({orientation: V, ...MID}), big = label('', 'glas-szene-wertgross'), sub = label('', 'glas-szene-klein');
-    box.add_child(label(name, 'glas-szene-titel'));
+    const box = new St.BoxLayout({orientation: V, ...MID}), big = label('', 'glass-scene-big'), sub = label('', 'glass-scene-small');
+    box.add_child(label(name, 'glass-scene-title'));
     box.add_child(big);
     box.add_child(sub);
     card.add_child(area);
@@ -123,10 +123,10 @@ const gauge = (name, value, rgb) => card => {
         area.queue_repaint();
     };
 };
-// Ueberschrift, grosser Wert, Verlauf. value() liefert [Haupttext, Nebentext]
+// Heading, large value, history. value() returns [main text, side text]
 const trend = (name, value, lists) => (card, w) => {
-    const head = new St.BoxLayout({width: 250}), big = label('', 'glas-szene-klein hell');
-    const t = label(name, 'glas-szene-titel', {x_expand: true});
+    const head = new St.BoxLayout({width: 250}), big = label('', 'glass-scene-small bright');
+    const t = label(name, 'glass-scene-title', {x_expand: true});
     head.add_child(t);
     head.add_child(big);
     const area = graph(250, 60, () => lists(w));
@@ -137,10 +137,10 @@ const trend = (name, value, lists) => (card, w) => {
         area.queue_repaint();
     };
 };
-// Liste: rows(w) liefert (auch spaeter) [[links, rechts, Prozent?, beim Klick]]
+// List: rows(w) returns (also later) [[left, right, percent?, on click]]
 const list = (name, rows, empty, width = 240) => (card, w) => {
     title(card, name);
-    const body = new St.BoxLayout({orientation: V, style_class: 'glas-szene-liste'});
+    const body = new St.BoxLayout({orientation: V, style_class: 'glass-scene-list'});
     card.add_child(body);
     let dead = false, busy = false;
     card.connect('destroy', () => (dead = true));
@@ -156,17 +156,17 @@ const list = (name, rows, empty, width = 240) => (card, w) => {
         busy = false;
         if (dead)
             return;
-        const key = JSON.stringify(got);   // unveraendert: nicht neu aufbauen
+        const key = JSON.stringify(got);   // unchanged: do not build it again
         if (key === shown)
             return;
         shown = key;
         body.destroy_all_children();
         card._rows = [];
         for (const [left, right, percent, act] of got) {
-            const row = new St.BoxLayout({orientation: V, style_class: 'glas-szene-eintrag'}), head = new St.BoxLayout({width}), l = label(left, 'glas-szene-klein hell', {x_expand: true});
+            const row = new St.BoxLayout({orientation: V, style_class: 'glass-scene-entry'}), head = new St.BoxLayout({width}), l = label(left, 'glass-scene-small bright', {x_expand: true});
             l.clutter_text.ellipsize = 3;
             head.add_child(l);
-            head.add_child(label(right ?? '', 'glas-szene-klein'));
+            head.add_child(label(right ?? '', 'glass-scene-small'));
             row.add_child(head);
             if (percent !== undefined && percent !== null)
                 row.add_child(tube(width, percent));
@@ -174,12 +174,12 @@ const list = (name, rows, empty, width = 240) => (card, w) => {
             card._rows.push([row, act]);
         }
         if (!got.length)
-            body.add_child(label(empty, 'glas-szene-klein'));
+            body.add_child(label(empty, 'glass-scene-small'));
     };
 };
 const clickRow = (_w, hit, card) => card._rows?.find(([row]) => hit(row))?.[1]?.();
 const open = uri => Gio.AppInfo.launch_default_for_uri(uri, global.create_app_launch_context(0, -1));
-const stateFile = `${GLib.get_user_data_dir()}/glas-widgets-tag.json`;   // Bildschirmzeit und Wasser von heute, bleibt auf diesem Rechner
+const stateFile = `${GLib.get_user_data_dir()}/glass-widgets-today.json`;   // today's screen time and water, stays on this computer
 const today = w => {
     const key = new Date().toDateString();
     if (!w._today) {
@@ -188,7 +188,7 @@ const today = w => {
         } catch {}
     }
     if (w._today?.key !== key)
-        w._today = {key, wasser: 0, apps: {}};
+        w._today = {key, water: 0, apps: {}};
     return w._today;
 };
 const keep = w => Gio.File.new_for_path(stateFile).replace_contents_async(new TextEncoder().encode(JSON.stringify(today(w))), null, false, Gio.FileCreateFlags.REPLACE_DESTINATION | Gio.FileCreateFlags.PRIVATE, null, (f, r) => {
@@ -198,7 +198,7 @@ const keep = w => Gio.File.new_for_path(stateFile).replace_contents_async(new Te
 });
 const hist = (w, id) => w._hist[id] ?? [];
 const weather = w => w._forecast;
-// Stuendliche Werte ab jetzt
+// Hourly values from now on
 const hours = (w, key, n) => {
     const f = weather(w);
     if (!f?.hourly)
@@ -214,7 +214,7 @@ export const GROUPS = Object.values(G);
 export const MORE = {
     // ------------------------------------------------ System
     cpu: {name: 'CPU history', group: G.S, src: 'live', size: [250, 86], build: trend('CPU', w => `${w._now.cpu ?? '–'} %`, w => [[hist(w, 'cpu'), ICE, 40]])},
-    kerne: {name: 'CPU cores', group: G.S, every: 2, size: [250, 86], build(card) {
+    cores: {name: 'CPU cores', group: G.S, every: 2, size: [250, 86], build(card) {
         title(card, 'Cores');
         let last = null, load = [];
         const area = draw(250, 60, (cr, w, h) => load.forEach((p, i) => {
@@ -240,7 +240,7 @@ export const MORE = {
     ram: {name: 'Memory', group: G.S, src: 'live', size: [190, 76], build: (card, w) => gauge('Memory', () => w._now.ramTotal && [100 * w._now.ram / w._now.ramTotal, `${Math.round(100 * w._now.ram / w._now.ramTotal)} %`, `${(w._now.ram / 2 ** 30).toFixed(1)} of ${Math.round(w._now.ramTotal / 2 ** 30)} GB`], ICE)(card)},
     gpu: {name: 'Graphics card', group: G.S, src: 'live', size: [190, 76], build: (card, w) => gauge('GPU', () => w._now.gpu !== undefined && [w._now.gpu, `${w._now.gpu} %`, `${w._now.gpuTemp} °C`] || undefined, MINT)(card)},
     vram: {name: 'Video memory', group: G.S, src: 'live', size: [190, 76], build: (card, w) => gauge('VRAM', () => w._now.vramTotal && [100 * w._now.vramUsed / w._now.vramTotal, `${Math.round(100 * w._now.vramUsed / w._now.vramTotal)} %`, `${(w._now.vramUsed / 1024).toFixed(1)} of ${Math.round(w._now.vramTotal / 1024)} GB`], ROSE)(card)},
-    temperatur: {name: 'Temperatures', group: G.S, every: 6, size: [180, 130], build: list('Temperatures', w => {
+    temperature: {name: 'Temperatures', group: G.S, every: 6, size: [180, 130], build: list('Temperatures', w => {
         const rows = [['CPU', w._now.temp], ['GPU', w._now.gpuTemp]];
         for (let i = 0, ssd = 1; i < 20; i++) {
             if (read(`/sys/class/hwmon/hwmon${i}/name`).trim() === 'nvme')
@@ -248,13 +248,13 @@ export const MORE = {
         }
         return rows.filter(([, t]) => t > 0).map(([n, t]) => [n, `${t} °C`, t]);
     }, 'No sensors found', 180)},
-    laufzeit: {name: 'Uptime', group: G.S, every: 60, size: [160, 60], build(card) {
+    uptime: {name: 'Uptime', group: G.S, every: 60, size: [160, 60], build(card) {
         title(card, 'Up for');
-        const big = label('', 'glas-szene-wertgross');
+        const big = label('', 'glass-scene-big');
         card.add_child(big);
         return () => set(big, span(Number(read('/proc/uptime').split(' ')[0])));
     }},
-    prozesse: {at: [1832, 500], name: 'Top apps by CPU', group: G.S, every: 10, size: [240, 150], build: list('Busiest apps', async w => {
+    processes: {at: [1832, 500], name: 'Top apps by CPU', group: G.S, every: 10, size: [240, 150], build: list('Busiest apps', async w => {
         const out = (await w._run(['top', '-b', '-n', '2', '-d', '1.5', '-w', '200'])).split(/^top - /m).at(-1), sum = new Map();
         for (const l of out.split('\n')) {
             const f = l.trim().split(/\s+/);
@@ -263,7 +263,7 @@ export const MORE = {
         }
         return [...sum].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, p]) => [n, `${p.toFixed(p < 10 ? 1 : 0)} %`]);
     }, 'Measuring…')},
-    speicherfresser: {name: 'Top apps by memory', group: G.S, every: 20, size: [240, 150], build: list('Memory hogs', async w => {
+    hogs: {name: 'Top apps by memory', group: G.S, every: 20, size: [240, 150], build: list('Memory hogs', async w => {
         const sum = new Map();
         for (const l of (await w._run(['ps', '-eo', 'rss=,comm='])).split('\n')) {
             const [, kb, name] = /^\s*(\d+)\s+(.+)$/.exec(l) ?? [];
@@ -273,9 +273,9 @@ export const MORE = {
         const top = [...sum].sort((a, b) => b[1] - a[1]).slice(0, 5);
         return top.map(([n, b]) => [n, size(b)]);
     }, 'Measuring…')},
-    platte: {name: 'Disk activity', group: G.S, every: 2, size: [250, 86], build(card, w) {
+    disk: {name: 'Disk activity', group: G.S, every: 2, size: [250, 86], build(card, w) {
         let last = null, text = '–';
-        const show = trend('Disk', () => text, () => [[hist(w, 'lesen'), ICE, 2e6], [hist(w, 'schreiben'), GOLD, 2e6]])(card, w);
+        const show = trend('Disk', () => text, () => [[hist(w, 'read'), ICE, 2e6], [hist(w, 'write'), GOLD, 2e6]])(card, w);
         return () => {
             const now = [0, 0, GLib.get_monotonic_time() / 1e6];
             for (const l of read('/proc/diskstats').split('\n')) {
@@ -287,22 +287,22 @@ export const MORE = {
             }
             if (last) {
                 const [r, s] = [0, 1].map(i => Math.max(0, (now[i] - last[i]) / (now[2] - last[2])));
-                w._push('lesen', r);
-                w._push('schreiben', s);
+                w._push('read', r);
+                w._push('write', s);
                 text = `R ${size(r)}/s   W ${size(s)}/s`;
             }
             last = now;
             show();
         };
     }},
-    rechner: {name: 'This computer', group: G.S, every: 3600, size: [270, 130], build: list('This computer', () => {
+    computer: {name: 'This computer', group: G.S, every: 3600, size: [270, 130], build: list('This computer', () => {
         const os = /^PRETTY_NAME="?([^"\n]+)/m.exec(read('/etc/os-release'))?.[1] ?? 'Linux';
         return [['System', os], ['Kernel', read('/proc/sys/kernel/osrelease').trim()], ['Desktop', `GNOME ${Config.PACKAGE_VERSION}`],
             ['Processor', (/^model name\s*:\s*(.+)$/m.exec(read('/proc/cpuinfo'))?.[1] ?? '').replace(/\(R\)|\(TM\)|CPU|\d+th Gen|Intel|AMD|@.*/g, '').trim()]];
     }, '', 270)},
     updates: {name: 'Updates', group: G.S, every: 3600, size: [170, 76], build(card, w) {
         title(card, 'Updates');
-        const big = label('–', 'glas-szene-wertgross'), sub = label('since the last sync', 'glas-szene-klein');
+        const big = label('–', 'glass-scene-big'), sub = label('since the last sync', 'glass-scene-small');
         card.add_child(big);
         card.add_child(sub);
         return async () => {
@@ -327,8 +327,8 @@ export const MORE = {
             show();
         };
     }},
-    // ------------------------------------------------ Zeit
-    zeiger: {name: 'Analog clock', group: G.T, every: 1, size: [170, 170], build(card) {
+    // ------------------------------------------------ Time
+    analog: {name: 'Analog clock', group: G.T, every: 1, size: [170, 170], build(card) {
         const area = draw(170, 170, (cr, w) => {
             const c = w / 2, r = c - 6, now = new Date(), s = now.getSeconds(), m = now.getMinutes() + s / 60, h = now.getHours() % 12 + m / 60;
             cr.setLineCap(Cairo.LineCap.ROUND);
@@ -351,7 +351,7 @@ export const MORE = {
         card.add_child(area);
         return () => area.queue_repaint();
     }},
-    binaer: {name: 'Binary clock', group: G.T, every: 1, size: [150, 100], build(card) {
+    binary: {name: 'Binary clock', group: G.T, every: 1, size: [150, 100], build(card) {
         const area = draw(150, 100, (cr, w, h) => {
             const digits = new Date().toTimeString().slice(0, 8).replace(/:/g, '');
             [...digits].forEach((d, x) => {
@@ -366,19 +366,19 @@ export const MORE = {
         card.add_child(area);
         return () => area.queue_repaint();
     }},
-    weltzeit: {name: 'World clock', group: G.T, every: 20, size: [200, 110], build: list('World', () => [['New York', 'America/New_York'], ['London', 'Europe/London'], ['Tokyo', 'Asia/Tokyo'], ['Shanghai', 'Asia/Shanghai']].map(([n, timeZone]) =>
+    world: {name: 'World clock', group: G.T, every: 20, size: [200, 110], build: list('World', () => [['New York', 'America/New_York'], ['London', 'Europe/London'], ['Tokyo', 'Asia/Tokyo'], ['Shanghai', 'Asia/Shanghai']].map(([n, timeZone]) =>
         [n, new Date().toLocaleTimeString('en-GB', {timeZone, hour: '2-digit', minute: '2-digit'})]), '', 180)},
-    jahr: {name: 'Year progress', group: G.T, every: 600, size: [250, 50], build: list('Year', () => {
+    year: {name: 'Year progress', group: G.T, every: 600, size: [250, 50], build: list('Year', () => {
         const now = new Date(), y = now.getFullYear(), a = new Date(y, 0, 1), b = new Date(y + 1, 0, 1), p = 100 * (now - a) / (b - a);
         return [[`${y}`, `${p.toFixed(1)} %`, p]];
     }, '', 250)},
-    tag: {name: 'Day progress', group: G.T, every: 60, size: [190, 76], build: gauge('Today', () => {
+    day: {name: 'Day progress', group: G.T, every: 60, size: [190, 76], build: gauge('Today', () => {
         const now = new Date(), min = now.getHours() * 60 + now.getMinutes();
         return [min / 14.4, `${Math.round(min / 14.4)} %`, `${span((1440 - min) * 60)} left`];
     }, GOLD)},
-    stoppuhr: {name: 'Stopwatch', group: G.T, every: 1, size: [190, 76], build(card, w) {
+    stopwatch: {name: 'Stopwatch', group: G.T, every: 1, size: [190, 76], build(card, w) {
         w._watch ??= {sum: 0, from: 0};
-        const big = label('', 'glas-szene-wertgross tnum'), sub = label('', 'glas-szene-klein');
+        const big = label('', 'glass-scene-big tnum'), sub = label('', 'glass-scene-small');
         title(card, 'Stopwatch');
         card.add_child(big);
         card.add_child(sub);
@@ -413,11 +413,11 @@ export const MORE = {
     }, click(w) {
         w._focus = {end: w._focus.end ? 0 : Date.now() + 1500000, rest: false};
     }},
-    termine: {name: 'Upcoming events', group: G.T, every: 300, size: [240, 110], build: list('Coming up', w => {
+    events: {name: 'Upcoming events', group: G.T, every: 300, size: [240, 110], build: list('Coming up', w => {
         const now = new Date();
         return (w._events?.getEvents(now, new Date(+now + 14 * 86400000)) ?? []).slice(0, 4).map(e => [e.summary, `${day(e.date, {weekday: 'short'})} ${e.date.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'})}`]);
     }, 'Nothing planned')},
-    sonne: {at: [2190, 648], name: 'Sun path', group: G.T, every: 300, src: 'wetter', size: [230, 110], build(card, w) {
+    sun: {at: [2190, 648], name: 'Sun path', group: G.T, every: 300, src: 'weather', size: [230, 110], build(card, w) {
         title(card, 'Sun');
         const area = draw(230, 78, (cr, wide, h) => {
             const d = weather(w)?.daily;
@@ -444,7 +444,7 @@ export const MORE = {
                 cr.fill();
             }
         });
-        const foot = label('', 'glas-szene-klein');
+        const foot = label('', 'glass-scene-small');
         card.add_child(area);
         card.add_child(foot);
         return () => {
@@ -454,22 +454,22 @@ export const MORE = {
             area.queue_repaint();
         };
     }},
-    // ------------------------------------------------ Wetter
-    stunden: {at: [1832, 372], name: 'Next 24 hours', group: G.W, src: 'wetter', size: [250, 100], build(card, w) {
+    // ------------------------------------------------ Weather
+    hours: {at: [1832, 372], name: 'Next 24 hours', group: G.W, src: 'weather', size: [250, 100], build(card, w) {
         const show = trend('Next 24 hours', () => {
             const t = hours(w, 'temperature_2m', 24).map(([, v]) => v);
             return t.length ? `${Math.round(Math.min(...t))}° to ${Math.round(Math.max(...t))}°` : '–';
         }, () => {
             const t = hours(w, 'temperature_2m', 24).map(([, v]) => v), low = Math.min(...t) - 1;
             return [[t, GOLD, low + 4, low, true]];
-        })(card, w), foot = label('', 'glas-szene-klein');
+        })(card, w), foot = label('', 'glass-scene-small');
         card.add_child(foot);
         return () => {
             show();
             set(foot, hours(w, 'temperature_2m', 24).filter((_h, i) => i % 6 === 0).map(([h]) => `${h}:00`).join('            '));
         };
     }},
-    regen: {name: 'Chance of rain', group: G.W, src: 'wetter', size: [250, 96], build(card, w) {
+    rain: {name: 'Chance of rain', group: G.W, src: 'weather', size: [250, 96], build(card, w) {
         const head = title(card, 'Rain'), area = draw(250, 66, (cr, wide, h) => hours(w, 'precipitation_probability', 12).forEach(([hour, p], i) => {
             const step = wide / 12, tall = Math.max(3, (h - 16) * p / 100);
             cr.setSourceRGBA(...ICE, 0.3 + 0.65 * p / 100);
@@ -489,7 +489,7 @@ export const MORE = {
             area.queue_repaint();
         };
     }},
-    wind: {name: 'Wind', group: G.W, src: 'wetter', size: [190, 86], build(card, w) {
+    wind: {name: 'Wind', group: G.W, src: 'weather', size: [190, 86], build(card, w) {
         card.orientation = Clutter.Orientation.HORIZONTAL;
         const area = draw(84, 84, (cr, wide) => {
             const c = wide / 2, a = ((weather(w)?.current.wind_direction_10m ?? 0) + 180) * Math.PI / 180, r = c - 6;
@@ -511,8 +511,8 @@ export const MORE = {
             cr.closePath();
             cr.fill();
         });
-        const box = new St.BoxLayout({orientation: V, ...MID}), big = label('–', 'glas-szene-wertgross'), sub = label('', 'glas-szene-klein');
-        [label('Wind', 'glas-szene-titel'), big, sub].forEach(a => box.add_child(a));
+        const box = new St.BoxLayout({orientation: V, ...MID}), big = label('–', 'glass-scene-big'), sub = label('', 'glass-scene-small');
+        [label('Wind', 'glass-scene-title'), big, sub].forEach(a => box.add_child(a));
         card.add_child(area);
         card.add_child(box);
         return () => {
@@ -524,14 +524,14 @@ export const MORE = {
             area.queue_repaint();
         };
     }},
-    luft: {name: 'Air', group: G.W, every: 3600, src: 'wetter', size: [220, 130], build: list('Air', async w => {
-        const c = weather(w)?.current, {ort} = w._config;
-        if (!c || !ort)
+    air: {name: 'Air', group: G.W, every: 3600, src: 'weather', size: [220, 130], build: list('Air', async w => {
+        const c = weather(w)?.current, {town} = w._config;
+        if (!c || !town)
             return [];
         if (!w._air || Date.now() - w._air.at > 3000000) {
             w._air = {at: Date.now()};
             try {
-                w._air.v = (await w._get(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${ort.lat}&longitude=${ort.lon}&current=european_aqi,pm2_5`)).current;
+                w._air.v = (await w._get(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${town.lat}&longitude=${town.lon}&current=european_aqi,pm2_5`)).current;
             } catch {}
         }
         const q = w._air.v?.european_aqi;
@@ -540,12 +540,12 @@ export const MORE = {
     }, 'Set your city first', 200)},
     // ------------------------------------------------ Desktop
     cover: {name: 'Album cover', group: G.D, every: 3, size: [190, 190], build(card, w) {
-        const art = new St.Widget({style_class: 'glas-szene-cover', width: 190, height: 190}), none = label('Nothing playing', 'glas-szene-klein');
+        const art = new St.Widget({style_class: 'glass-scene-cover', width: 190, height: 190}), none = label('Nothing playing', 'glass-scene-small');
         card.add_child(art);
         card.add_child(none);
         let shown;
         return () => {
-            const insel = w._insel(), path = insel?._player ? insel.coverPath : null;
+            const island = w._island(), path = island?._player ? island.coverPath : null;
             if (path === shown)
                 return;
             shown = path;
@@ -553,8 +553,8 @@ export const MORE = {
             none.visible = !path;
             art.style = path ? `background-image: url("file://${path}"); background-size: cover;` : '';
         };
-    }, click: w => w._insel()?._player?.playPause()},
-    lautstaerke: {name: 'Volume', group: G.D, every: 1, size: [190, 76], build: gauge('Volume', () => {
+    }, click: w => w._island()?._player?.playPause()},
+    volume: {name: 'Volume', group: G.D, every: 1, size: [190, 76], build: gauge('Volume', () => {
         const m = getMixerControl(), s = m.get_default_sink();
         if (!s)
             return [0, '–', ''];
@@ -570,9 +570,9 @@ export const MORE = {
             s.push_volume();
         }
     }},
-    flaechen: {name: 'Workspaces', group: G.D, every: 1, size: [250, 60], build(card) {
+    workspaces: {name: 'Workspaces', group: G.D, every: 1, size: [250, 60], build(card) {
         title(card, 'Workspaces');
-        const row = new St.BoxLayout({style_class: 'glas-szene-flaechen'});
+        const row = new St.BoxLayout({style_class: 'glass-scene-workspaces'});
         card.add_child(row);
         let key;
         return () => {
@@ -583,13 +583,13 @@ export const MORE = {
             key = k;
             row.destroy_all_children();
             card._rows = counts.map((c, i) => {
-                const box = new St.Bin({style_class: `glas-szene-flaeche${i === now ? ' aktiv' : ''}`, child: label(c ? `${c}` : '', 'glas-szene-klein hell', {x_align: Clutter.ActorAlign.CENTER, ...MID})});
+                const box = new St.Bin({style_class: `glass-scene-tile${i === now ? ' current' : ''}`, child: label(c ? `${c}` : '', 'glass-scene-small bright', {x_align: Clutter.ActorAlign.CENTER, ...MID})});
                 row.add_child(box);
                 return [box, () => ws.get_workspace_by_index(i)?.activate(global.get_current_time())];
             });
         };
     }, click: clickRow},
-    dateien: {name: 'Recent files', group: G.D, every: 120, size: [240, 150], build: list('Recent files', async w => {
+    files: {name: 'Recent files', group: G.D, every: 120, size: [240, 150], build: list('Recent files', async w => {
         const text = await w._run(['tail', '-c', '60000', `${GLib.get_user_data_dir()}/recently-used.xbel`]), found = [];
         for (const [, uri, at] of text.matchAll(/<bookmark href="([^"]+)"[^>]*? modified="([^"]+)"/g))
             found.push([uri.replace(/&amp;/g, '&').replace(/&apos;/g, "'"), at]);
@@ -598,31 +598,31 @@ export const MORE = {
             return [Gio.File.new_for_uri(uri).get_basename(), s < 60 ? 'now' : span(s).split(' ').slice(0, 2).join(' '), null, () => open(uri)];
         });
     }, 'No recent files'), click: clickRow},
-    notiz: {name: 'Note', group: G.D, every: 3600, size: [260, 90], build(card, w) {
+    note: {name: 'Note', group: G.D, every: 3600, size: [260, 90], build(card, w) {
         title(card, 'Note');
-        const text = label('', 'glas-szene-notiz');
+        const text = label('', 'glass-scene-note');
         text.clutter_text.set({line_wrap: true, ellipsize: 0});
         card.add_child(text);
-        return () => set(text, w._config.notiz || 'Click to write something');
+        return () => set(text, w._config.note || 'Click to write something');
     }, click(w) {
         const entry = w._ask('Note', 'Write something', t => {
-            w._config.notiz = t;
+            w._config.note = t;
             w._save();
-            w._refresh('notiz');
+            w._refresh('note');
         });
-        entry.text = w._config.notiz ?? '';
+        entry.text = w._config.note ?? '';
     }},
-    spruch: {at: [196, 1130], name: 'Thought of the day', group: G.D, every: 600, size: [300, 70], build(card, w) {
+    quote: {at: [196, 1130], name: 'Thought of the day', group: G.D, every: 600, size: [300, 70], build(card, w) {
         w._quote ??= Math.floor(Date.now() / 86400000);
-        const text = label('', 'glas-szene-spruch');
+        const text = label('', 'glass-scene-quote');
         text.clutter_text.set({line_wrap: true, ellipsize: 0});
         card.add_child(text);
         return () => set(text, QUOTES[w._quote % QUOTES.length]);
     }, click: w => w._quote++},
-    wasser: {name: 'Water', group: G.D, every: 60, size: [220, 80], build(card, w) {
+    water: {name: 'Water', group: G.D, every: 60, size: [220, 80], build(card, w) {
         const head = title(card, 'Water'), area = draw(208, 34, (cr, wide, h) => {
             for (let i = 0; i < 8; i++) {
-                const x = 13 + i * (wide - 26) / 7, on = i < today(w).wasser;
+                const x = 13 + i * (wide - 26) / 7, on = i < today(w).water;
                 cr.moveTo(x, 3);
                 cr.curveTo(x + 3, 12, x + 10, 15, x + 10, h - 12);
                 cr.curveTo(x + 10, h - 1, x - 10, h - 1, x - 10, h - 12);
@@ -633,13 +633,13 @@ export const MORE = {
         });
         card.add_child(area);
         return () => {
-            set(head, `Water   ${today(w).wasser} of 8 glasses`);
+            set(head, `Water   ${today(w).water} of 8 glasses`);
             area.queue_repaint();
         };
     }, click(w) {
-        today(w).wasser = (today(w).wasser + 1) % 9;
+        today(w).water = (today(w).water + 1) % 9;
         keep(w);
-        if (today(w).wasser === 8)
+        if (today(w).water === 8)
             w._fireworks(2);
     }},
     commits: {at: [740, 1150], name: 'Commits', group: G.D, every: 600, size: [250, 110], build(card, w) {
@@ -658,8 +658,8 @@ export const MORE = {
         });
         card.add_child(area);
         return async () => {
-            // eigene Projekte: Ordner mit .git unter claude-workspace-neu, oder "repos" in glas-widgets.json
-            const repos = w._config.repos ?? (await w._run(['find', `${HOME}/claude-workspace-neu`, '-maxdepth', '2', '-name', '.git', '-type', 'd'])).split('\n').filter(Boolean).map(p => GLib.path_get_dirname(p));
+            // own projects: folders with .git below ~/Projects, or "repos" in glass-widgets.json
+            const repos = w._config.repos ?? (await w._run(['find', `${HOME}/Projects`, '-maxdepth', '2', '-name', '.git', '-type', 'd'])).split('\n').filter(Boolean).map(p => GLib.path_get_dirname(p));
             const out = await Promise.all(repos.slice(0, 8).map(r => w._run(['git', '-C', r, 'log', '--all', '--since=18.weeks', '--format=%cd', '--date=short'])));
             if (w._off || !area.get_stage())
                 return;
@@ -669,7 +669,7 @@ export const MORE = {
             area.queue_repaint();
         };
     }},
-    spiele: {at: [1045, 1160], name: 'Recently played', group: G.D, every: 900, size: [260, 130], build: list('Recently played', async w => {
+    games: {at: [1045, 1160], name: 'Recently played', group: G.D, every: 900, size: [260, 130], build: list('Recently played', async w => {
         const base = `${GLib.get_user_data_dir()}/Steam/steamapps`, dirs = [...read(`${base}/libraryfolders.vdf`).matchAll(/"path"\s+"([^"]+)"/g)].map(m => `${m[1]}/steamapps`);
         const text = await w._run(['grep', '-rhsE', '--include=appmanifest_*.acf', '--exclude-dir=common', '--exclude-dir=workshop', '--exclude-dir=compatdata', '--exclude-dir=shadercache', '"(appid|name|LastPlayed)"', ...new Set([base, ...dirs])]), games = new Map();
         for (const part of text.split('"appid"').slice(1)) {
@@ -682,7 +682,7 @@ export const MORE = {
             return [name, s < 86400 ? 'today' : `${Math.floor(s / 86400)} d ago`, null, () => open(`steam://rungameid/${id}`)];
         });
     }, 'No games found', 260), click: clickRow},
-    bildschirmzeit: {at: [1045, 1290], name: 'Screen time', group: G.D, every: 15, always: true, size: [240, 160], build(card, w) {
+    screentime: {at: [1045, 1290], name: 'Screen time', group: G.D, every: 15, always: true, size: [240, 160], build(card, w) {
         const show = list('Screen time today', () => {
             const apps = Object.entries(today(w).apps).sort((a, b) => b[1] - a[1]), top = apps[0]?.[1] ?? 1, all = apps.reduce((s, [, n]) => s + n, 0);
             return all ? [['Total', span(all)], ...apps.slice(0, 4).map(([n, s]) => [n, span(s), 100 * s / top])] : [];
@@ -691,7 +691,7 @@ export const MORE = {
         return () => {
             const s = (Date.now() - last) / 1000, app = Shell.WindowTracker.get_default().focus_app;
             last = Date.now();
-            // nur zaehlen, wenn wirklich jemand davor sitzt
+            // only count when someone is really there
             if (app && s < 60 && s > 1 && global.backend.get_core_idle_monitor().get_idletime() < 180000) {
                 const {apps} = today(w), n = app.get_name();
                 apps[n] = (apps[n] ?? 0) + s;
@@ -701,8 +701,8 @@ export const MORE = {
             w._root.visible && show();
         };
     }},
-    foto: {name: 'Photo', group: G.D, every: 1800, size: [240, 160], build(card, w) {
-        const icon = new St.Icon({icon_size: 240, style_class: 'glas-szene-foto'}), none = label('Put pictures into your Pictures folder', 'glas-szene-klein');
+    photo: {name: 'Photo', group: G.D, every: 1800, size: [240, 160], build(card, w) {
+        const icon = new St.Icon({icon_size: 240, style_class: 'glass-scene-photo'}), none = label('Put pictures into your Pictures folder', 'glass-scene-small');
         card.add_child(icon);
         card.add_child(none);
         return () => {
@@ -720,8 +720,8 @@ export const MORE = {
                 icon.gicon = new Gio.FileIcon({file: Gio.File.new_for_path(pick)});
         };
     }, click: () => {}},
-    akkus: {at: [1350, 1180], name: 'Device batteries', group: G.D, every: 300, size: [240, 130], build: list('Batteries', async w => {
-        const rows = new Map();   // dasselbe Geraet kann ueber Kabel und Bluetooth da sein: der frischere Wert zaehlt
+    batteries: {at: [1350, 1180], name: 'Device batteries', group: G.D, every: 300, size: [240, 130], build: list('Batteries', async w => {
+        const rows = new Map();   // the same device can be there by cable and Bluetooth: the fresher value counts
         const fresh = (name, age, row) => (rows.get(name)?.age ?? Infinity) > age && rows.set(name, {age, row});
         for (const part of (await w._run(['upower', '-d'])).split(/^Device: /m).slice(1)) {
             const name = /^\s*model:\s*(.+)$/m.exec(part)?.[1]?.trim(), p = /^\s*percentage:\s*(\d+)%(.*)$/m.exec(part);
@@ -731,6 +731,6 @@ export const MORE = {
         return [...rows].map(([n, v]) => [n, ...v.row]);
     }, 'No devices with a battery')},
 };
-// Diese sind von Anfang an zu sehen, der Rest wartet in der Galerie
-export const MORE_ON = ['stunden', 'sonne', 'prozesse', 'spiele', 'bildschirmzeit', 'akkus', 'spruch', 'commits'];
+// These are visible from the start, the rest waits in the gallery
+export const MORE_ON = ['hours', 'sun', 'processes', 'games', 'screentime', 'batteries', 'quote', 'commits'];
 export {level};

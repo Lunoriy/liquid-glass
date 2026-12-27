@@ -1,5 +1,5 @@
-// Eigenes Dock am rechten Rand des Hauptmonitors, ersetzt Dash to Dock. Nutzt GNOMEs App-Icons samt Menue und Ziehen.
-// Eingefahren ist es komplett ausgeblendet und kostet nichts.
+// Own dock at the right edge of the primary monitor, replaces Dash to Dock. Uses GNOME's app icons with their menu and dragging.
+// When it is slid out it is fully hidden and costs nothing.
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
@@ -14,14 +14,14 @@ import * as Layout from 'resource:///org/gnome/shell/ui/layout.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
-const SIZES = [64, 56, 48, 40, 32, 24];   // groesste Icon-Groesse, die in 90 % der Hoehe passt
-const GAP = 12;          // Abstand zwischen Icons
-const EDGE = 8;          // Abstand zum Bildschirmrand
-const PAD = 10;          // Innenabstand
-const ROOM = 70;         // Platz links fuer herausgleitende Icons
-const SLIDE = 200;       // Ein- und Ausfahren in ms
-const PRESSURE = 100;    // so fest muss die Maus gegen den Rand druecken
-// Icons gleiten beim Ueberfahren nach vorn wie bei macOS: [Groesse, nach vorn in px, zur Seite in px]
+const SIZES = [64, 56, 48, 40, 32, 24];   // largest icon size that fits into 90 % of the height
+const GAP = 12;          // gap between icons
+const EDGE = 8;          // distance to the screen edge
+const PAD = 10;          // padding
+const ROOM = 70;         // room on the left for icons that slide out
+const SLIDE = 200;       // slide in and out in ms
+const PRESSURE = 100;    // how hard the mouse has to push against the edge
+// Icons slide forward on hover like on macOS: [size, forward in px, sideways in px]
 const ZOOM = [[1.32, 12, 0], [1.12, 4, 7]];
 const ZOOM_TIME = 190;
 
@@ -30,15 +30,15 @@ const tracker = Shell.WindowTracker.get_default();
 const windowsOf = app => app.get_windows().filter(w => !w.skip_taskbar);
 
 const AppButton = GObject.registerClass({
-    GTypeName: `GlasDockApp${id}`,
-}, class GlasDockApp extends Dash.DashIcon {
+    GTypeName: `GlassDockApp${id}`,
+}, class GlassDockApp extends Dash.DashIcon {
     _init(app) {
         super._init(app);
         this._popupMenuSide = St.Side.RIGHT;
     }
 
     _updateRunningStyle() {
-        this._dot.hide();   // eigene Punkte, einer je Fenster
+        this._dot.hide();   // own dots, one per window
     }
 
     activate(button) {
@@ -54,9 +54,9 @@ const AppButton = GObject.registerClass({
 });
 
 const PlaceButton = GObject.registerClass({
-    GTypeName: `GlasDockPlace${id}`,
+    GTypeName: `GlassDockPlace${id}`,
     Signals: {'menu-state-changed': {param_types: [GObject.TYPE_BOOLEAN]}},
-}, class GlasDockPlace extends St.Button {
+}, class GlassDockPlace extends St.Button {
     _init(name, icon, activate, actions) {
         super._init({style_class: 'overview-tile', reactive: true, can_focus: true, track_hover: true,
             button_mask: St.ButtonMask.ONE | St.ButtonMask.THREE, accessible_name: name});
@@ -106,7 +106,7 @@ const launch = uri => {
 };
 
 export class Dock {
-    // glass(actor, live) legt das Glas auf eine Flaeche; live(): das echte Bild dahinter nehmen
+    // glass(actor, live) puts the glass on a surface; live(): use the real picture behind it
     constructor(glass) {
         this._glass = glass;
     }
@@ -119,14 +119,14 @@ export class Dock {
         this._sources = [];
         this._remote = new Map();
         this._counts = new Map();
-        this._holds = new Set();   // Gruende, warum das Dock offen bleibt
+        this._holds = new Set();   // Reasons why the dock stays open
         this._shown = null;
 
-        this.root = new St.Widget({name: 'glasDock', reactive: false, clip_to_allocation: true});
-        this.strip = new St.Widget({style_class: 'glas-dock', reactive: true, track_hover: true, layout_manager: new Clutter.BinLayout()});
-        this.background = new St.Widget({style_class: 'glas-dock-flaeche', x_expand: true, y_expand: true});
+        this.root = new St.Widget({name: 'glassDock', reactive: false, clip_to_allocation: true});
+        this.strip = new St.Widget({style_class: 'glass-dock', reactive: true, track_hover: true, layout_manager: new Clutter.BinLayout()});
+        this.background = new St.Widget({style_class: 'glass-dock-surface', x_expand: true, y_expand: true});
         this.box = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, y_align: Clutter.ActorAlign.CENTER, x_align: Clutter.ActorAlign.CENTER});
-        this.marker = new St.Widget({style_class: 'glas-dock-marke', visible: false});
+        this.marker = new St.Widget({style_class: 'glass-dock-badge', visible: false});
         this.label = new St.Label({style_class: 'dash-label', visible: false});
         this.box._delegate = this;
         this.strip.add_child(this.background);
@@ -135,10 +135,10 @@ export class Dock {
         this.root.add_child(this.marker);
         Main.layoutManager.addChrome(this.root, {affectsStruts: false, trackFullscreen: false});
         Main.uiGroup.add_child(this.label);
-        // Liegt ein Fenster dahinter, zeigt das Glas dieses, sonst nur den Bildschirmhintergrund
+        // If a window is behind it, the glass shows that window, otherwise only the wallpaper
         this._glass(this.background, () => this._over && !Main.overview.visible);
 
-        // GNOMEs eigenes Dash in der Uebersicht weicht unserem Dock
+        // GNOME's own dash in the overview makes way for our dock
         this._controls = Main.overview._overview._controls;
         this._oldDash = Main.overview.dash;
         this._oldDash.get_preferred_height = () => [0, 0];
@@ -232,7 +232,7 @@ export class Dock {
         this._pressure = new Layout.PressureBarrier(PRESSURE, 1000, Shell.ActionMode.NORMAL);
         this._pressure.connect('trigger', () => {
             if (!Main.layoutManager.primaryMonitor?.inFullscreen)
-                this._hold('peek', 700);   // danach haelt nur noch die Maus darauf
+                this._hold('peek', 700);   // after that only the mouse on it keeps it open
         });
         this._sync();
         this._count();
@@ -268,7 +268,7 @@ export class Dock {
     _later(name, ms, callback) {
         if (this._timers.has(name)) {
             if (ms < 100)
-                return;   // schon geplant
+                return;   // already planned
             GLib.source_remove(this._timers.get(name));
         }
         this._timers.set(name, GLib.timeout_add(GLib.PRIORITY_DEFAULT, ms, () => {
@@ -278,7 +278,7 @@ export class Dock {
         }));
     }
 
-    // ------------------------------------------------------------ Inhalt
+    // ------------------------------------------------------------ Content
     _sync() {
         const monitor = Main.layoutManager.primaryMonitor;
         if (!monitor || this._off)
@@ -307,7 +307,7 @@ export class Dock {
         }
         list.push(['apps', () => new PlaceButton('Show Apps', {icon_name: 'view-app-grid-symbolic'}, () => this._toggleApps())]);
 
-        // Icon-Groesse
+        // Icon size
         const area = Main.layoutManager.getWorkAreaForMonitor(monitor.index);
         const icons = list.filter(([, make]) => make).length, seps = list.length - icons;
         const fits = s => icons * (s + GAP) + seps * (1 + GAP) + 2 * PAD <= area.height * 0.9;
@@ -318,7 +318,7 @@ export class Dock {
         list.forEach(([key, make], index) => {
             let item = this._items.get(key);
             if (!item) {
-                item = make ? this._item(key, make()) : new St.Widget({style_class: 'glas-dock-trenner', x_align: Clutter.ActorAlign.CENTER});
+                item = make ? this._item(key, make()) : new St.Widget({style_class: 'glass-dock-separator', x_align: Clutter.ActorAlign.CENTER});
                 this._items.set(key, item);
                 this.box.add_child(item);
                 if (key === 'trash')
@@ -338,7 +338,7 @@ export class Dock {
             }
         });
 
-        // Lage: rechts, mittig
+        // Position: right, centered
         const width = size + 2 * PAD, height = icons * (size + GAP) + seps * (1 + GAP) + 2 * PAD;
         const span = width + EDGE;
         this._rect = {x: monitor.x + monitor.width - span, y: area.y + Math.round((area.height - height) / 2), width: span, height};
@@ -375,21 +375,21 @@ export class Dock {
             open ? this._hold('menu') : this._release('menu');
         });
         if (button.app) {
-            item.dots = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, style_class: 'glas-dock-punkte',
+            item.dots = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, style_class: 'glass-dock-dots',
                 x_align: Clutter.ActorAlign.END, y_align: Clutter.ActorAlign.CENTER, x_expand: true, y_expand: true, translation_x: PAD - 2});
             item.add_child(item.dots);
-            item.badge = new St.Label({style_class: 'glas-dock-zahl', visible: false, x_align: Clutter.ActorAlign.END, y_align: Clutter.ActorAlign.START, x_expand: true, y_expand: true});
+            item.badge = new St.Label({style_class: 'glass-dock-count', visible: false, x_align: Clutter.ActorAlign.END, y_align: Clutter.ActorAlign.START, x_expand: true, y_expand: true});
             button._iconContainer.add_child(item.badge);
             button.app.connectObject('windows-changed', () => this._later('sync', 30, () => this._sync()), item);
         }
         return item;
     }
 
-    // Vom Desktop aus: App-Liste auf und wieder zu. In der Uebersicht: zwischen Fenstern und App-Liste wechseln
+    // From the desktop: open and close the app list. In the overview: switch between windows and app list
     _toggleApps() {
         const now = GLib.get_monotonic_time() / 1000;
         if (now < (this._toggled ?? 0) + 400)
-            return;   // Doppelklick soll nicht gleich wieder schliessen
+            return;   // a double click should not close it again at once
         this._toggled = now;
         const {showAppsButton} = this._oldDash;
         if (!Main.overview.visible || Main.overview.closing) {
@@ -420,7 +420,7 @@ export class Dock {
             while (item.dots.get_n_children() > n)
                 item.dots.get_last_child().destroy();
             while (item.dots.get_n_children() < n)
-                item.dots.add_child(new St.Widget({style_class: 'glas-dock-punkt'}));
+                item.dots.add_child(new St.Widget({style_class: 'glass-dock-dot'}));
             item.dots.opacity = tracker.focus_app === app ? 255 : 150;
         }
     }
@@ -435,12 +435,12 @@ export class Dock {
                 if (!this._off && this._items.get('trash') === item)
                     item.button._icon.gicon = icon;
             } catch {
-                // Papierkorb gerade nicht lesbar, Icon bleibt
+                // Trash cannot be read right now, keep the icon
             }
         });
     }
 
-    // Nautilus fragt selbst nach, bevor es leert
+    // Nautilus asks by itself before it empties the trash
     _emptyTrash() {
         Gio.DBus.session.call('org.gnome.Nautilus', '/org/gnome/Nautilus/FileOperations2', 'org.gnome.Nautilus.FileOperations2', 'EmptyTrash',
             new GLib.Variant('(ba{sv})', [true, {}]), null, Gio.DBusCallFlags.NONE, -1, null, (c, result) => {
@@ -463,7 +463,7 @@ export class Dock {
         });
     }
 
-    // ------------------------------------------------------------ Zaehler
+    // ------------------------------------------------------------ Counters
     _count() {
         this._sources.forEach(([object, sid]) => object.disconnect(sid));
         this._sources = [];
@@ -500,7 +500,7 @@ export class Dock {
         }
     }
 
-    // ------------------------------------------------------------ Ein- und Ausfahren
+    // ------------------------------------------------------------ Slide in and out
     _hold(why, ms = 0) {
         this._holds.add(why);
         if (ms)
@@ -584,7 +584,7 @@ export class Dock {
         this._barrier = this._barrierKey = null;
     }
 
-    // ------------------------------------------------------------ Maus
+    // ------------------------------------------------------------ Mouse
     _zoomTo(hovered) {
         this._hovered = hovered;
         const items = this.box.get_children().filter(item => item.button);
@@ -624,7 +624,7 @@ export class Dock {
         return Clutter.EVENT_STOP;
     }
 
-    // ------------------------------------------------------------ Icons ziehen: anheften und umsortieren
+    // ------------------------------------------------------------ Drag icons: pin and reorder
     _target(source, y) {
         const app = source?.app;
         if (!(app instanceof Shell.App) || app.is_window_backed() || !global.settings.is_writable('favorite-apps'))

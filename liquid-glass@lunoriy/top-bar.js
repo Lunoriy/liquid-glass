@@ -1,6 +1,6 @@
-// Schlanke obere Leiste: Logo-Menue, Apps, Places, Workspaces und Messwerte in einem.
-// Ersetzt logomenu, apps-menu, places-menu, space-bar und Vitals. Grundregeln: Menues entstehen erst beim Oeffnen
-// und werden danach verworfen, Beschriftungen aendern sich nur bei neuem Text, ein einziger Zeitgeber fuer alles.
+// Slim top bar: logo menu, apps, places, workspaces and system stats in one.
+// Replaces logomenu, apps-menu, places-menu, space-bar and Vitals. Ground rules: menus are only built when opened
+// and thrown away afterwards, labels only change with new text, one single timer for everything.
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
@@ -14,8 +14,8 @@ import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import * as Util from 'resource:///org/gnome/shell/misc/util.js';
 
-const TICK = 2;       // Sekunden zwischen zwei Messungen
-const GPU_TICK = 4;   // nvidia-smi laeuft einmal dauerhaft und meldet sich in diesem Abstand
+const TICK = 2;       // seconds between two measurements
+const GPU_TICK = 4;   // nvidia-smi runs once permanently and reports at this interval
 const wm = global.workspace_manager;
 const decoder = new TextDecoder();
 
@@ -28,10 +28,10 @@ function read(path) {
 }
 const size = b => b >= 1073741824 ? `${(b / 1073741824).toFixed(1)} GB` : b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.round(b / 1024)} KB`;
 
-// Menue, dessen Inhalt nur existiert, solange es offen ist
+// Menu whose content only exists while it is open
 const LazyButton = GObject.registerClass({
-    GTypeName: `GlasLeisteButton${import.meta.url.split("?v=")[1] ?? ""}`,   // je Ladevorgang eindeutig, sonst scheitert das Neuladen
-}, class GlasLeisteButton extends PanelMenu.Button {
+    GTypeName: `GlassTopBarButton${import.meta.url.split("?v=")[1] ?? ""}`,   // unique per load, otherwise reloading fails
+}, class GlassTopBarButton extends PanelMenu.Button {
     _init(name, build) {
         super._init(0.5, name);
         const {menu} = this;
@@ -68,7 +68,7 @@ function add(menu, text, callback) {
 const line = menu => menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
 const label = text => new St.Label({text, y_expand: true, y_align: Clutter.ActorAlign.CENTER});
 
-export class Leiste {
+export class TopBar {
     constructor(dir) {
         this._dir = dir;
     }
@@ -86,7 +86,7 @@ export class Leiste {
     }
 
     disable() {
-        this._off = true;   // Aufraeumen loest selbst noch Signale aus
+        this._off = true;   // Cleaning up still triggers signals itself
         this._selection?.stop();
         for (const key of ['workspace-menu', 'workspace-left', 'workspace-right'])
             Main.wm.removeKeybinding(key);
@@ -109,7 +109,7 @@ export class Leiste {
     }
 
     _icon(name, size, style) {
-        return new St.Icon({gicon: Gio.icon_new_for_string(`${this._dir}/bilder/${name}-symbolic.svg`), icon_size: size, style_class: style});
+        return new St.Icon({gicon: Gio.icon_new_for_string(`${this._dir}/images/${name}-symbolic.svg`), icon_size: size, style_class: style});
     }
 
     _place(name, button, index, box) {
@@ -132,7 +132,7 @@ export class Leiste {
             add(menu, 'Force Quit App', () => this._forceQuit());
         });
         button.add_child(this._icon('arch-logo', 30, 'system-status-icon'));
-        // Mittelklick oeffnet die Uebersicht
+        // Middle click opens the overview
         button.connect('captured-event', (_a, event) => {
             if (event.type() !== Clutter.EventType.BUTTON_PRESS || event.get_button() !== Clutter.BUTTON_MIDDLE)
                 return Clutter.EVENT_PROPAGATE;
@@ -140,11 +140,11 @@ export class Leiste {
             Main.overview.toggle();
             return Clutter.EVENT_STOP;
         });
-        this._place('glas-logo', button, 0, 'left');
+        this._place('glass-logo', button, 0, 'left');
     }
 
     async _forceQuit() {
-        const {SelectionWindow} = await import('./beenden.js');
+        const {SelectionWindow} = await import('./force-quit.js');
         this._selection?.stop();
         this._selection = new SelectionWindow();
         this._selection.connect('stop', () => (this._selection = null));
@@ -154,7 +154,7 @@ export class Leiste {
     _apps() {
         const button = new LazyButton('Apps', menu => this._buildApps(menu));
         button.add_child(label('Apps'));
-        this._place('glas-apps', button, 1, 'left');
+        this._place('glass-apps', button, 1, 'left');
     }
 
     _groups() {
@@ -182,17 +182,17 @@ export class Leiste {
     _buildApps(menu) {
         const section = new PopupMenu.PopupMenuSection();
         menu.addMenuItem(section);
-        const row = new St.BoxLayout({style_class: 'glas-apps'});
+        const row = new St.BoxLayout({style_class: 'glass-apps'});
         const left = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL});
         const right = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, x_expand: true});
-        const scroll = new St.ScrollView({child: right, style_class: 'glas-apps-liste', hscrollbar_policy: St.PolicyType.NEVER, x_expand: true});
+        const scroll = new St.ScrollView({child: right, style_class: 'glass-apps-list', hscrollbar_policy: St.PolicyType.NEVER, x_expand: true});
         row.add_child(left);
         row.add_child(scroll);
         section.actor.add_child(row);
 
         const items = [];
         const show = (item, apps) => {
-            items.forEach(other => other[other === item ? 'add_style_class_name' : 'remove_style_class_name']('glas-gewaehlt'));
+            items.forEach(other => other[other === item ? 'add_style_class_name' : 'remove_style_class_name']('glass-selected'));
             right.destroy_all_children();
             scroll.vadjustment.value = 0;
             for (const app of apps) {
@@ -220,7 +220,7 @@ export class Leiste {
     _places() {
         const button = new LazyButton('Places', menu => this._buildPlaces(menu));
         button.add_child(label('Places'));
-        this._place('glas-places', button, 2, 'left');
+        this._place('glass-places', button, 2, 'left');
     }
 
     _buildPlaces(menu) {
@@ -251,7 +251,7 @@ export class Leiste {
         }
         go('Trash', 'user-trash-symbolic', 'trash:///');
 
-        // Laufwerke und Netzwerk: nur beim Oeffnen nachgesehen, keine Dauerueberwachung
+        // Drives and network: only checked when opened, no permanent monitoring
         const monitor = Gio.VolumeMonitor.get();
         line(menu);
         go('Computer', 'drive-harddisk-symbolic', 'file:///');
@@ -273,7 +273,7 @@ export class Leiste {
             const item = go(mount.get_name(), mount.get_symbolic_icon(), uri);
             if (!mount.can_eject() && !mount.can_unmount())
                 continue;
-            const eject = new St.Button({style_class: 'button glas-auswerfen', x_expand: true, x_align: Clutter.ActorAlign.END,
+            const eject = new St.Button({style_class: 'button glass-eject', x_expand: true, x_align: Clutter.ActorAlign.END,
                 child: new St.Icon({icon_name: 'media-eject-symbolic', style_class: 'popup-menu-icon'})});
             eject.connect('clicked', () => {
                 const how = mount.can_eject() ? 'eject' : 'unmount';
@@ -306,10 +306,10 @@ export class Leiste {
         const button = this._bar = new LazyButton('Workspaces', menu => this._buildWorkspaceMenu(menu));
         button._clickGesture?.set_enabled(false);
         button.track_hover = false;
-        button.add_style_class_name('glas-workspaces');
+        button.add_style_class_name('glass-workspaces');
         this._row = new St.BoxLayout();
         button.add_child(this._row);
-        this._place('glas-workspaces', button, 3, 'left');
+        this._place('glass-workspaces', button, 3, 'left');
 
         const refresh = () => this._refreshSoon();
         for (const signal of ['active-workspace-changed', 'workspaces-reordered', 'workspace-added', 'workspace-removed'])
@@ -324,7 +324,7 @@ export class Leiste {
         this._on(Main.panel, 'scroll-event', (_a, event) => this._scroll(event));
 
         const source = Gio.SettingsSchemaSource.new_from_directory(`${this._dir}/schemas`, Gio.SettingsSchemaSource.get_default(), false);
-        const settings = new Gio.Settings({settings_schema: source.lookup('org.gnome.shell.extensions.glas-leiste', true)});
+        const settings = new Gio.Settings({settings_schema: source.lookup('org.gnome.shell.extensions.glass-top-bar', true)});
         const key = (name, callback) => Main.wm.addKeybinding(name, settings, Meta.KeyBindingFlags.NONE, Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW, callback);
         key('workspace-menu', () => button.menu.toggle());
         key('workspace-left', () => this._move(wm.get_active_workspace_index(), wm.get_active_workspace_index() - 1));
@@ -354,7 +354,7 @@ export class Leiste {
             const used = wm.get_workspace_by_index(i).list_windows().some(w => !w.skip_taskbar && !w.on_all_workspaces);
             const extra = i > 0 && i === n - 1 && !used && Meta.prefs_get_dynamic_workspaces();
             const text = extra ? '+' : names[i] || `${i + 1}`;
-            const style = `glas-ws${i === active ? ' aktiv' : used ? '' : ' leer'}`;
+            const style = `glass-ws${i === active ? ' current' : used ? '' : ' empty'}`;
             const {child} = this._boxes[i];
             if (child.text !== text)
                 child.text = text;
@@ -365,7 +365,7 @@ export class Leiste {
 
     _box(index) {
         const box = new St.Bin({reactive: true, can_focus: true, track_hover: true,
-            child: new St.Label({y_align: Clutter.ActorAlign.CENTER, style_class: 'glas-ws'})});
+            child: new St.Label({y_align: Clutter.ActorAlign.CENTER, style_class: 'glass-ws'})});
         this._row.add_child(box);
         let pressed = 0;
         box.connect('button-press-event', (_a, event) => {
@@ -383,16 +383,16 @@ export class Leiste {
             this._go(index);
             return Clutter.EVENT_STOP;
         });
-        // Ziehen auf einen anderen Workspace sortiert um
+        // Dragging onto another workspace reorders them
         box._delegate = {
-            glasWorkspace: index,
-            getDragActor: () => new St.Label({text: box.child.text, style_class: 'glas-ws aktiv'}),
+            glassWorkspace: index,
+            getDragActor: () => new St.Label({text: box.child.text, style_class: 'glass-ws current'}),
             getDragActorSource: () => box,
-            handleDragOver: source => source.glasWorkspace === undefined ? DND.DragMotionResult.CONTINUE : DND.DragMotionResult.MOVE_DROP,
+            handleDragOver: source => source.glassWorkspace === undefined ? DND.DragMotionResult.CONTINUE : DND.DragMotionResult.MOVE_DROP,
             acceptDrop: source => {
-                if (source.glasWorkspace === undefined)
+                if (source.glassWorkspace === undefined)
                     return false;
-                this._move(source.glasWorkspace, index);
+                this._move(source.glassWorkspace, index);
                 return true;
             },
         };
@@ -412,7 +412,7 @@ export class Leiste {
         if (!workspace || from === to || to < 0 || to >= wm.n_workspaces)
             return;
         wm.reorder_workspace(workspace, to);
-        // eigene Namen wandern mit
+        // own names move along
         const names = this._names.get_strv('workspace-names');
         if (names[from] || names[to]) {
             while (names.length <= Math.max(from, to))
@@ -468,18 +468,18 @@ export class Leiste {
         add(menu, 'Remove current workspace', () => wm.n_workspaces > 1 && wm.remove_workspace(wm.get_active_workspace(), global.get_current_time()));
     }
 
-    // ---------------------------------------------------------------- Messwerte
+    // ---------------------------------------------------------------- System stats
     _sensors() {
         const button = this._meter = new LazyButton('Sensors', menu => this._buildSensorMenu(menu));
-        const row = new St.BoxLayout({style_class: 'glas-werte'});
+        const row = new St.BoxLayout({style_class: 'glass-values'});
         button.add_child(row);
         this._labels = {};
         for (const [name, icon] of [['cpu', 'cpu'], ['ram', 'memory'], ['vram', 'gpu'], ['temp', 'temperature'], ['net', 'network-download']]) {
             row.add_child(this._icon(icon, 16, 'system-status-icon'));
-            this._labels[name] = new St.Label({text: '…', y_align: Clutter.ActorAlign.CENTER, style_class: `glas-wert glas-wert-${name}`});
+            this._labels[name] = new St.Label({text: '…', y_align: Clutter.ActorAlign.CENTER, style_class: `glass-value glass-value-${name}`});
             row.add_child(this._labels[name]);
         }
-        this._place('glas-werte', button, 0, 'right');
+        this._place('glass-values', button, 0, 'right');
 
         this._chips = [];
         for (let i = 0; i < 24; i++) {
@@ -504,7 +504,7 @@ export class Leiste {
                 this._measure();
             return GLib.SOURCE_CONTINUE;
         });
-        this._gpu().catch(e => e.matches?.(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED) || console.log(`Glas: ${e.message}`));
+        this._gpu().catch(e => e.matches?.(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED) || console.log(`Glass: ${e.message}`));
     }
 
     async _gpu() {
@@ -569,7 +569,7 @@ export class Leiste {
             this._set('net', `${size(v.down)}/s`);
         }
         this._net = net;
-        this.onValues?.(v);   // fuer die Fenster der Hochhaeuser (widgets.js)
+        this.onValues?.(v);   // for the windows of the skyscrapers (widgets.js)
         if (this._rows && this._meter.menu.isOpen)
             this._fill();
     }
@@ -577,7 +577,7 @@ export class Leiste {
     _buildSensorMenu(menu) {
         this._rows = new Map();
         const row = name => {
-            const item = new PopupMenu.PopupBaseMenuItem({reactive: false, can_focus: false, style_class: 'glas-messzeile'});
+            const item = new PopupMenu.PopupBaseMenuItem({reactive: false, can_focus: false, style_class: 'glass-meter'});
             item.add_child(new St.Label({text: name, x_expand: true}));
             const value = new St.Label({text: '–'});
             item.add_child(value);

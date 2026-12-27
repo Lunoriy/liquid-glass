@@ -30,8 +30,8 @@ PY
   echo "shell: installed. Log out and in once. Turn off other dock, blur or panel extensions, they do the same job."
 }
 gtk() {
-  put gtk/gtk4.css "$CONF/gtk-4.0/gtk.css"; put gtk/farben-gtk4.css "$CONF/gtk-4.0/farben.css"
-  put gtk/gtk3.css "$CONF/gtk-3.0/gtk.css"; put gtk/farben-gtk3.css "$CONF/gtk-3.0/farben.css"
+  put gtk/gtk4.css "$CONF/gtk-4.0/gtk.css"; put gtk/accent-gtk4.css "$CONF/gtk-4.0/accent.css"
+  put gtk/gtk3.css "$CONF/gtk-3.0/gtk.css"; put gtk/accent-gtk3.css "$CONF/gtk-3.0/accent.css"
   echo "gtk: installed. Restart open apps. The see-through menus need the extension."
 }
 firefox() {
@@ -39,14 +39,14 @@ firefox() {
   for p in "$HOME"/.mozilla/firefox/*.default-release "$CONF"/mozilla/firefox/*.default-release; do
     [ -d "$p" ] || continue; found=1
     put firefox/userChrome.css "$p/chrome/userChrome.css"; put firefox/userContent.css "$p/chrome/userContent.css"
-    put firefox/farben.css "$p/chrome/farben.css"; put firefox/user.js "$p/user.js"
+    put firefox/accent.css "$p/chrome/accent.css"; put firefox/user.js "$p/user.js"
   done
   [ $found = 1 ] && echo "firefox: installed. Restart Firefox." || echo "firefox: no profile found, skipped."
 }
 kitty() { put kitty/kitty.conf "$CONF/kitty/kitty.conf"; put kitty/colors.conf "$CONF/kitty/colors.conf"; echo "kitty: installed (font: JetBrainsMono Nerd Font)."; }
 icons() {
-  mkdir -p "$DATA/icons/GlasIcons/scalable/apps" "$BACKUP"; cp icons/GlasIcons/index.theme "$DATA/icons/GlasIcons/"; cp icons/GlasIcons/scalable/apps/*.svg "$DATA/icons/GlasIcons/scalable/apps/"
+  mkdir -p "$DATA/icons/GlassIcons/scalable/apps" "$BACKUP"; cp icons/GlassIcons/index.theme "$DATA/icons/GlassIcons/"; cp icons/GlassIcons/scalable/apps/*.svg "$DATA/icons/GlassIcons/scalable/apps/"
   [ -e "$BACKUP/icon-theme" ] || gsettings get org.gnome.desktop.interface icon-theme > "$BACKUP/icon-theme"
-  gsettings set org.gnome.desktop.interface icon-theme GlasIcons; echo "icons: installed."
+  gsettings set org.gnome.desktop.interface icon-theme GlassIcons; echo "icons: installed."
 }
 for p in "${PARTS[@]}"; do case "$p" in shell|gtk|firefox|kitty|icons) "$p";; *) echo "unknown part: $p"; exit 1;; esac; done

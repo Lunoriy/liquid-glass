@@ -1,5 +1,5 @@
-// Glas in freien Formen: die Ziffern der Uhr brechen das laufende Video dahinter,
-// in einem Zeichendurchgang aus dem gemeinsamen kleinen Hintergrundbild (glass.js).
+// Glass in free shapes: the digits of the clock refract the running video behind them,
+// in one draw pass from the shared small background picture (glass.js).
 import Cairo from 'cairo';
 import Clutter from 'gi://Clutter';
 import Cogl from 'gi://Cogl';
@@ -14,10 +14,10 @@ const {wallImage} = await import(`./glass.js?v=${version}`);
 const box = new Clutter.ActorBox(), color = new Cogl.Color();
 
 const DECL = `
-uniform vec2 k_size;     // Flaeche in Pixeln
-uniform vec2 k_origin;   // Lage auf dem Monitor
-uniform vec2 k_wall;     // Groesse des Monitors
-uniform float k_plain;   // kein Video da: nur weiss
+uniform vec2 k_size;     // Area in pixels
+uniform vec2 k_origin;   // Position on the monitor
+uniform vec2 k_wall;     // Size of the monitor
+uniform float k_plain;   // no video: plain white
 vec3 k_bg(vec2 p) { return texture2D(cogl_sampler0, clamp((k_origin + p) / k_wall, 0.002, 0.998)).rgb; }
 vec3 k_soft(vec2 p, float r) {
     vec3 c = k_bg(p) * 2.0;
@@ -29,7 +29,7 @@ vec3 k_soft(vec2 p, float r) {
 }
 `;
 
-const Form = GObject.registerClass({GTypeName: `GlasForm${version}`}, class Form extends Clutter.Effect {
+const Form = GObject.registerClass({GTypeName: `GlassForm${version}`}, class Form extends Clutter.Effect {
     make(context, decl, body) {
         const p = Cogl.Pipeline.new(context);
         for (let i = 0; i < 2; i++) {
@@ -43,7 +43,7 @@ const Form = GObject.registerClass({GTypeName: `GlasForm${version}`}, class Form
         return p;
     }
 
-    // nur setzen, was sich geaendert hat: laeuft mit jedem Bild
+    // only set what has changed: runs with every frame
     vec(name, v) {
         const key = v.join();
         if (this.sent[name] === key)
@@ -81,13 +81,13 @@ const Form = GObject.registerClass({GTypeName: `GlasForm${version}`}, class Form
             node.add_child(paint);
         } catch (e) {
             this.failed = true;
-            logError(e, 'Glas-Form');
+            logError(e, 'Glass-Form');
         }
     }
 });
 
-// Schrift aus Glas. Die Form wird nur gemalt, wenn sich der Text aendert
-export const GlasText = GObject.registerClass({GTypeName: `GlasText${version}`}, class GlasText extends Form {
+// Text made of glass. The shape is only painted when the text changes
+export const GlassText = GObject.registerClass({GTypeName: `GlassText${version}`}, class GlassText extends Form {
     _init(size, weight, spacing) {
         super._init();
         Object.assign(this, {size, weight, spacing, text: ''});
@@ -116,7 +116,7 @@ export const GlasText = GObject.registerClass({GTypeName: `GlasText${version}`},
         cr.moveTo(pad, pad - ink.y);
         PangoCairo.show_layout(cr, lay(cr));
         surface.flush();
-        const path = `${GLib.get_user_runtime_dir()}/glas-uhr.png`;
+        const path = `${GLib.get_user_runtime_dir()}/glass-clock.png`;
         surface.writeToPNG(path);
         cr.$dispose();
         probe.$dispose();
@@ -153,7 +153,7 @@ export const GlasText = GObject.registerClass({GTypeName: `GlasText${version}`},
             col.b = mix(col.b, k_bg(q + n * 9.0).b, lens * 0.6);
             float l = dot(col, vec3(0.2126, 0.7152, 0.0722));
             col = mix(vec3(l), col, 1.35) * 1.12;
-            // Milchiger Kern, damit die Zeit immer lesbar bleibt, klarer Rand
+            // Milky core so the time is always readable, clear edge
             col = mix(col, vec3(0.90, 0.95, 1.0), mix(0.56, 0.26, lens));
             float light = dot(n, normalize(vec2(-0.5, -0.86)));
             float line = a * (1.0 - smoothstep(0.62, 0.99, near));

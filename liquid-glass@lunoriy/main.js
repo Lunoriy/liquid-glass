@@ -10,33 +10,33 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 const version = import.meta.url.split('?v=')[1];
 const {GlassEffect, hooks, inUse, releaseUnmapped, setWallpaper, shutdown, startup, stats} = await import(`./glass.js?v=${version}`);
 
-// Schlanke obere Leiste (leiste.js). Eine Datei "ohne-leiste" im Ordner schaltet sie ab. Nach Aenderungen an leiste.js auch main.js neu speichern.
+// Slim top bar (top-bar.js). A file "no-top-bar" in the folder turns it off. Save main.js again after changing top-bar.js.
 const DIR = GLib.path_get_dirname(GLib.filename_from_uri(import.meta.url.split('?')[0])[0]);
-const LEISTE = !GLib.file_test(`${DIR}/ohne-leiste`, GLib.FileTest.EXISTS);
-const {Leiste} = LEISTE ? await import(`./leiste.js?v=${version}`) : {};
-// Bewegter Hintergrund (hintergrund.js). Eine Datei "ohne-hintergrund" schaltet ihn ab.
-const {Hintergrund} = GLib.file_test(`${DIR}/ohne-hintergrund`, GLib.FileTest.EXISTS) ? {} : await import(`./hintergrund.js?v=${version}`);
-// Eigenes Dock und Feinschliff der Uebersicht. Dateien "ohne-dock" bzw. "ohne-uebersicht" schalten sie ab.
-const {Dock} = GLib.file_test(`${DIR}/ohne-dock`, GLib.FileTest.EXISTS) ? {} : await import(`./dock.js?v=${version}`);
-const {Uebersicht} = GLib.file_test(`${DIR}/ohne-uebersicht`, GLib.FileTest.EXISTS) ? {} : await import(`./uebersicht.js?v=${version}`);
-const {Schweben} = await import(`./schweben.js?v=${version}`);
-const {Menues, grow} = await import(`./menues.js?v=${version}`);
-const {Nachrichten} = await import(`./nachrichten.js?v=${version}`);
-// Dynamic Island und Widgets auf dem Desktop. Dateien "ohne-insel" bzw. "ohne-widgets" schalten sie ab.
-const {Insel} = GLib.file_test(`${DIR}/ohne-insel`, GLib.FileTest.EXISTS) ? {} : await import(`./insel.js?v=${version}`);
-const {Widgets} = GLib.file_test(`${DIR}/ohne-widgets`, GLib.FileTest.EXISTS) ? {} : await import(`./widgets.js?v=${version}`);
+const TOP_BAR = !GLib.file_test(`${DIR}/no-top-bar`, GLib.FileTest.EXISTS);
+const {TopBar} = TOP_BAR ? await import(`./top-bar.js?v=${version}`) : {};
+// Video wallpaper (video-wallpaper.js). A file "no-video-wallpaper" turns it off.
+const {VideoWallpaper} = GLib.file_test(`${DIR}/no-video-wallpaper`, GLib.FileTest.EXISTS) ? {} : await import(`./video-wallpaper.js?v=${version}`);
+// Own dock and polish for the overview. The files "no-dock" and "no-overview" turn them off.
+const {Dock} = GLib.file_test(`${DIR}/no-dock`, GLib.FileTest.EXISTS) ? {} : await import(`./dock.js?v=${version}`);
+const {OverviewTweaks} = GLib.file_test(`${DIR}/no-overview`, GLib.FileTest.EXISTS) ? {} : await import(`./overview-tweaks.js?v=${version}`);
+const {HoverMenus} = await import(`./hover-menus.js?v=${version}`);
+const {Menus, grow} = await import(`./menus.js?v=${version}`);
+const {NotificationStack} = await import(`./notification-stack.js?v=${version}`);
+// Dynamic Island and widgets on the desktop. The files "no-island" and "no-widgets" turn them off.
+const {Island} = GLib.file_test(`${DIR}/no-island`, GLib.FileTest.EXISTS) ? {} : await import(`./island.js?v=${version}`);
+const {Widgets} = GLib.file_test(`${DIR}/no-widgets`, GLib.FileTest.EXISTS) ? {} : await import(`./widgets.js?v=${version}`);
 const {Desktop} = await import(`./desktop.js?v=${version}`);
-// Soundboard, Datei "ohne-sounds" schaltet es ab
-const {Sounds} = GLib.file_test(`${DIR}/ohne-sounds`, GLib.FileTest.EXISTS) ? {} : await import(`./sounds.js?v=${version}`);
+// Soundboard, the file "no-sounds" turns it off
+const {Sounds} = GLib.file_test(`${DIR}/no-sounds`, GLib.FileTest.EXISTS) ? {} : await import(`./sounds.js?v=${version}`);
 
-const {KlarEffect, palette, shutdown: shutdownKlar} = await import(`./klar.js?v=${version}`);
+const {ClearEffect, palette, shutdown: shutdownClear} = await import(`./clear.js?v=${version}`);
 
-const NAME = 'glas', KLAR = 'glas-klar';
+const NAME = 'glass', CLEAR = 'glass-clear';
 
-// Flaechen der Shell und ihre Werte
+// Surfaces of the shell and their values
 const MENU = {blur: 20, tint: 0.42};
-const APP_MENU = {blur: 24, tint: 0.46, rim: 0.45};   // Rechtsklick auf App-Icons: ruhigerer Rand
-// Hintergrundbild in der Uebersicht und in der Fensterauswahl beim Screenshot
+const APP_MENU = {blur: 24, tint: 0.46, rim: 0.45};   // Right click on app icons: calmer edge
+// Wallpaper in the overview and in the window picker of the screenshot tool
 const OVERVIEW = {blur: 64, tint: 0.34, edge: 1, bend: 0, rim: 0, down: 8, radius: () => 0, coarse: true};
 const SURFACES = new Map([
     ['quick-settings', MENU], ['popup-menu-content', MENU], ['candidate-popup-content', MENU],
@@ -48,32 +48,32 @@ const SURFACES = new Map([
 ]);
 const PANEL = {blur: 14, tint: 0.28, edge: 6, bend: 0, rim: 0};
 const ISLAND = {blur: 18, tint: 0.2, rim: 0.6};
-const DOCK = {blur: 14, tint: 0.24, edge: 1, bend: 0, rim: 0};   // bewusst ohne Umrandung
+const DOCK = {blur: 14, tint: 0.24, edge: 1, bend: 0, rim: 0};   // no border on purpose
 
-// Dock-Icons gleiten beim Ueberfahren nach vorn wie bei macOS: [Groesse, nach vorn in px, zur Seite in px].
-// Bewegt nur vorhandene Actors, legt keine Texturen an und rechnet nur beim Wechsel des Icons.
+// Dock icons slide forward on hover like on macOS: [size, forward in px, sideways in px].
+// Only moves existing actors, creates no textures and only computes when the icon changes.
 const ZOOM = [[1.32, 12, 0], [1.12, 4, 7]];
 const ZOOM_TIME = 190;
 
-// Nur Fenster, die selbst durchsichtig zeichnen.
+// Only windows that draw themselves see-through.
 const WINDOW = {blur: 28, tint: 0.3, edge: 10, bend: 8, rim: 0.55};
-// Alle GTK-Apps (auch Flatpaks) nutzen dieselbe Vorlage und melden sich mit einer GTK-Kennung.
+// All GTK apps (Flatpaks too) use the same template and report a GTK id.
 const APPS = [/^org\.gnome\./i, /^firefox$/i, /^org\.mozilla\.firefox$/i, /^ca\.desrt\.dconf-editor$/i,
     /^org\.xfce\./i, /^thunar$/i, /^mousepad$/i, /pavucontrol/i, /^nwg-/i, /qalculate/i, /gparted/i, /^blueman/i,
     /hidamari/i, /bobby/i, /easyeffects/i, /^waypaper$/i, /^file-roller$/i];
-// Terminals zeichnen sich selbst durchsichtig, aber mit eckigen Ecken
+// Terminals draw themselves see-through, but with square corners
 const TERMINALS = [/kitty/i, /^alacritty$/i, /^foot$/i];
-const NEVER = [/^nachtglas/i];   // eigene Transparenz
+const NEVER = [/^nachtglas/i];   // own transparency
 const APP_RADIUS = 15;
 
-// Menues, Auswahllisten und Hinweise von Firefox. Radius und Rand muessen zu design/userChrome.css passen.
+// Menus, select lists and tooltips of Firefox. Radius and margin must match firefox/userChrome.css.
 const FIREFOX = /^(org\.mozilla\.)?firefox$/i;
-const POPUP = {blur: 24, tint: 0.42, edge: 8, bend: 0, rim: 0.3, live: () => !Main.overview.visible};   // liegt immer ueber seinem Fenster
+const POPUP = {blur: 24, tint: 0.42, edge: 8, bend: 0, rim: 0.3, live: () => !Main.overview.visible};   // always lies above its window
 const POPUP_RADIUS = 14;
-const POPUP_MIN = 20;   // kleinere Flaechen (z. B. Punkt beim Autoscroll) bekommen kein Glas
+const POPUP_MIN = 20;   // smaller surfaces (e.g. the autoscroll dot) get no glass
 
-// Menues von GTK-Apps sind eigene Fenster. Radius und Durchsichtigkeit stehen in design/gtk4.css.
-const GTK_POPUP = {...POPUP, tint: 0.5, rim: 0};   // den Rand zeichnet GTK
+// Menus of GTK apps are windows of their own. Radius and transparency are set in gtk/gtk4.css.
+const GTK_POPUP = {...POPUP, tint: 0.5, rim: 0};   // GTK draws the edge
 const GTK_RADIUS = 18;
 function isGtkPopup(w) {
     const T = Meta.WindowType;
@@ -98,17 +98,17 @@ function isFirefoxPopup(w) {
     return false;
 }
 
-// Alle uebrigen Apps (Claude, Steam, Heroic, Discord ...) zeichnen sich selbst deckend. Ihr Inhalt wird leicht
-// durchsichtig (nur dunkle Flaechen, siehe klar.js), dahinter liegt staerkeres Glas. Im Vollbild bleibt alles deckend.
-// Ausgenommen: Spiele, Videos, Bilder, virtuelle Maschinen und alles, wo Farben stimmen muessen.
+// All other apps (Claude, Steam, Heroic, Discord ...) paint themselves solid. Their content becomes slightly
+// see-through (dark surfaces only, see clear.js), with stronger glass behind it. In fullscreen everything stays solid.
+// Left out: games, videos, pictures, virtual machines and everything where colors must be right.
 const SOLID = [/^steam_app_/i, /^steam_proton/i, /\.exe$/i, /^wine/i, /^explorer$/i, /^gamescope/i, /^minecraft/i, /labymod/i, /^osu/i, /^sh\.ppy/i,
     /^mpv$/i, /^vlc$/i, /showtime/i, /totem/i, /celluloid/i, /jellyfin/i, /^feh$/i, /loupe/i, /snapshot/i, /^gimp/i, /krita/i, /inkscape/i,
     /blender/i, /kdenlive/i, /resolve/i, /^obs$/i, /obsproject/i, /blockbench/i, /pinta/i, /^qemu/i, /virt-manager/i, /virt-viewer/i, /virtualbox/i,
     /^unity/i, /^godot/i, /^ue4/i, /swappy/i, /teamviewer/i];
-const SOFT_OPACITY = 214;    // von 255, fuer Apps ohne bekannte Flaechenfarben
+const SOFT_OPACITY = 214;    // of 255, for apps without known surface colors
 const SOFT_WINDOW = {...WINDOW, blur: 36, tint: 0.42};
 
-// Spiele melden sich mit beliebigen Namen, erkennbar sind sie am Pfad ihres Programms
+// Games report any name they like, they are recognized by the path of their program
 const GAME = /steamapps[/\\]common|\.exe\b|net\.minecraft|net\.labymod|\/GamesLocal\/|\/\.minecraft\//i;
 function isGame(w) {
     try {
@@ -122,7 +122,7 @@ function isGame(w) {
     }
 }
 
-// Liegt hinter dieser Flaeche ein Fenster? Dann zeigt das Glas dieses, sonst genuegt der Bildschirmhintergrund (viel billiger).
+// Is there a window behind this surface? Then the glass shows it, otherwise the wallpaper is enough (much cheaper).
 function overWindow(actor) {
     if (Main.overview.visible)
         return false;
@@ -149,7 +149,7 @@ function isAppMenu(actor) {
     return false;
 }
 
-export class Glas {
+export class Glass {
     enable() {
         startup();
         this._signals = [];
@@ -171,7 +171,7 @@ export class Glas {
         this._connect(global.display, 'in-fullscreen-changed', () => this._stack());
         this._stack();
 
-        hooks.keep = () => Main.overview._shown || Main.overview.visible;   // _shown gilt schon vor dem Ausblenden der Fenster
+        hooks.keep = () => Main.overview._shown || Main.overview.visible;   // _shown is already set before the windows fade out
         this._connect(Main.overview, 'showing', () => this._showBackdrop());
         this._connect(Main.overview, 'hidden', () => {
             this._hideBackdrop();
@@ -184,56 +184,56 @@ export class Glas {
         if (Main.overview.visible)
             this._showBackdrop();
 
-        globalThis.glasStats = stats;
+        globalThis.glassStats = stats;
         this._colors();
-        // Datei "debug" im Ordner: einmal melden, bei welchen Apps klar.js wirkt
+        // File "debug" in the folder: report once for which apps clear.js works
         if (GLib.file_test(`${DIR}/debug`, GLib.FileTest.EXISTS)) {
             this._debug = GLib.timeout_add_seconds(GLib.PRIORITY_LOW, 5, () => {
                 this._debug = 0;
                 const r = this._widgets?._root;
-                console.log(`Glas Widgets: ${r ? `sichtbar ${r.visible} gemalt ${r.mapped} Karten ${[...this._widgets._cards].map(([k, c]) => `${k} ${c.x},${c.y} ${c.width}x${c.height}`).join('; ')}` : 'keine'}`);
-                console.log(`Glas Stapel: ${global.window_group.get_children().map(c => c === r ? 'WIDGETS' : c.meta_window ? `${c.meta_window.get_wm_class()}/${c.meta_window.get_window_type()}/${c.visible ? 'an' : 'aus'}/M${c.meta_window.get_monitor()}${c.meta_window.is_maximized() ? '/max' : ''}${c.meta_window.is_fullscreen() ? '/voll' : ''}${c.meta_window.minimized ? '/min' : ''}${c.meta_window.showing_on_its_workspace() ? '' : '/versteckt'}` : c.constructor.name).join(' < ')}`);
-                console.log(`Glas Sounds: ${this._sounds ? `${this._sounds.sounds.length} Sounds, virtuelles Mikro ${this._sounds._others()}` : 'aus'}`);
-                console.log(`Glas Monitore: ${Main.layoutManager.monitors.map((m, i) => `${i}:${m.x},${m.y} ${m.width}x${m.height}${i === Main.layoutManager.primaryIndex ? ' Haupt' : ''}`).join(' | ')}`);
+                console.log(`Glass Widgets: ${r ? `visible ${r.visible} painted ${r.mapped} cards ${[...this._widgets._cards].map(([k, c]) => `${k} ${c.x},${c.y} ${c.width}x${c.height}`).join('; ')}` : 'none'}`);
+                console.log(`Glass stack: ${global.window_group.get_children().map(c => c === r ? 'WIDGETS' : c.meta_window ? `${c.meta_window.get_wm_class()}/${c.meta_window.get_window_type()}/${c.visible ? 'on' : 'off'}/M${c.meta_window.get_monitor()}${c.meta_window.is_maximized() ? '/max' : ''}${c.meta_window.is_fullscreen() ? '/full' : ''}${c.meta_window.minimized ? '/min' : ''}${c.meta_window.showing_on_its_workspace() ? '' : '/hidden'}` : c.constructor.name).join(' < ')}`);
+                console.log(`Glass Sounds: ${this._sounds ? `${this._sounds.sounds.length} Sounds, virtual microphone ${this._sounds._others()}` : 'off'}`);
+                console.log(`Glass monitors: ${Main.layoutManager.monitors.map((m, i) => `${i}:${m.x},${m.y} ${m.width}x${m.height}${i === Main.layoutManager.primaryIndex ? ' primary' : ''}`).join(' | ')}`);
                 for (const [w, {soft}] of this._windows) {
                     try {
-                        soft?.surface?.get_effect(KLAR).colors(text => console.log(`Glas Farben: ${w.get_wm_class()} ${text}`));
+                        soft?.surface?.get_effect(CLEAR).colors(text => console.log(`Glass colors: ${w.get_wm_class()} ${text}`));
                     } catch (e) {
-                        console.log(`Glas Farben: ${e.message}`);
+                        console.log(`Glass colors: ${e.message}`);
                     }
                 }
                 for (const [w, {soft}] of this._windows)
-                    soft && console.log(`Glas klar: ${w.get_wm_class()} ${soft.surface?.get_effect(KLAR)?.drawn ? 'aktiv' : w.minimized ? 'minimiert' : 'nicht gezeichnet'}, ${soft.surface?.get_effect(KLAR)?.info ?? 'nie gemalt'}, sichtbar ${soft.surface?.mapped}, Arbeitsflaeche ${w.get_workspace()?.index()} von ${global.workspace_manager.get_active_workspace_index()}`);
+                    soft && console.log(`Glass clear: ${w.get_wm_class()} ${soft.surface?.get_effect(CLEAR)?.drawn ? 'active' : w.minimized ? 'minimized' : 'not drawn'}, ${soft.surface?.get_effect(CLEAR)?.info ?? 'never painted'}, visible ${soft.surface?.mapped}, workspace ${w.get_workspace()?.index()} of ${global.workspace_manager.get_active_workspace_index()}`);
                 return GLib.SOURCE_REMOVE;
             });
         }
 
-        if (Leiste && Main.sessionMode.currentMode === 'user') {
-            this._leiste = new Leiste(DIR);
+        if (TopBar && Main.sessionMode.currentMode === 'user') {
+            this._topBar = new TopBar(DIR);
             try {
-                this._leiste.enable();
+                this._topBar.enable();
             } catch (e) {
-                logError(e, 'Glas-Leiste');
+                logError(e, 'Glass-TopBar');
             }
         }
         if (Main.sessionMode.currentMode === 'user') {
-            for (const [key, make] of [['_dock_', Dock && (() => new Dock((actor, live) => this._add(actor, {...DOCK, live})))], ['_uebersicht', Uebersicht && (() => new Uebersicht())],
-                ['_menues', () => new Menues()], ['_schweben', () => new Schweben()], ['_nachrichten', () => new Nachrichten()], ['_insel', Insel && (() => new Insel(actor => this._add(actor, {...ISLAND, live: () => overWindow(actor)})))],
+            for (const [key, make] of [['_dock_', Dock && (() => new Dock((actor, live) => this._add(actor, {...DOCK, live})))], ['_overviewTweaks', OverviewTweaks && (() => new OverviewTweaks())],
+                ['_menus', () => new Menus()], ['_hoverMenus', () => new HoverMenus()], ['_notificationStack', () => new NotificationStack()], ['_island', Island && (() => new Island(actor => this._add(actor, {...ISLAND, live: () => overWindow(actor)})))],
                 ['_sounds', Sounds && (() => new Sounds(actor => this._add(actor, {...MENU, live: () => overWindow(actor)}), DIR))],
                 ['_desktop', () => new Desktop(() => this._widgets?._root)],
-                ['_widgets', Widgets && (() => new Widgets(() => this._insel, () => this._leiste))]]) {
+                ['_widgets', Widgets && (() => new Widgets(() => this._island, () => this._topBar))]]) {
                 try {
                     this[key] = make?.();
                     this[key]?.enable();
                 } catch (e) {
-                    logError(e, `Glas ${key}`);
+                    logError(e, `Glass ${key}`);
                 }
             }
         }
-        if (Hintergrund?.vorhanden() && Main.sessionMode.currentMode === 'user') {
-            this._hintergrund = new Hintergrund(setWallpaper, inUse);
-            hooks.changed = () => this._hintergrund?.check();
-            this._hintergrund.enable();
+        if (VideoWallpaper?.available() && Main.sessionMode.currentMode === 'user') {
+            this._videoWallpaper = new VideoWallpaper(setWallpaper, inUse);
+            hooks.changed = () => this._videoWallpaper?.check();
+            this._videoWallpaper.enable();
         }
     }
 
@@ -245,15 +245,15 @@ export class Glas {
         this._unloadColors?.();
         if (this._debug)
             GLib.source_remove(this._debug);
-        this._hintergrund?.disable();
-        this._hintergrund = null;
-        this._leiste?.disable();
-        this._leiste = null;
-        for (const key of ['_desktop', '_sounds', '_widgets', '_insel', '_schweben', '_menues', '_nachrichten', '_uebersicht', '_dock_']) {
+        this._videoWallpaper?.disable();
+        this._videoWallpaper = null;
+        this._topBar?.disable();
+        this._topBar = null;
+        for (const key of ['_desktop', '_sounds', '_widgets', '_island', '_hoverMenus', '_menus', '_notificationStack', '_overviewTweaks', '_dock_']) {
             try {
                 this[key]?.disable();
             } catch (e) {
-                logError(e, `Glas ${key}`);
+                logError(e, `Glass ${key}`);
             }
             this[key] = null;
         }
@@ -280,14 +280,14 @@ export class Glas {
             a.offscreen_redirect = Clutter.OffscreenRedirect.ALWAYS;
         }
         this._uncached.clear();
-        delete globalThis.glasStats;
+        delete globalThis.glassStats;
         shutdown();
-        shutdownKlar();
+        shutdownClear();
     }
 
-    // Akzentfarben aus dem Hintergrund (farben/farben.sh). Neue Farben gelten sofort.
+    // Accent colors from the wallpaper (accent/accent.sh). New colors work at once.
     _colors() {
-        const file = Gio.File.new_for_path(`${GLib.get_user_data_dir()}/glas-hintergrund/farben.css`);
+        const file = Gio.File.new_for_path(`${GLib.get_user_data_dir()}/glass-wallpaper/accent.css`);
         const theme = () => St.ThemeContext.get_for_stage(global.stage).get_theme();
         const load = () => {
             this._unloadColors?.();
@@ -303,7 +303,7 @@ export class Glas {
         try {
             load();
         } catch (e) {
-            logError(e, 'Glas-Farben');
+            logError(e, 'Glass-Colors');
         }
         this._colorMonitor = file.monitor_file(Gio.FileMonitorFlags.WATCH_MOVES, null);
         this._colorMonitor.connect('changed', () => {
@@ -314,17 +314,17 @@ export class Glas {
                 try {
                     load();
                 } catch (e) {
-                    logError(e, 'Glas-Farben');
+                    logError(e, 'Glass-Colors');
                 }
                 return GLib.SOURCE_REMOVE;
             });
         });
     }
 
-    // Existiert nur, solange die Uebersicht offen ist, und nutzt das schon geladene Hintergrundbild
+    // Only exists while the overview is open, and uses the wallpaper that is already loaded
     _showBackdrop() {
         this._hideBackdrop();
-        const container = new St.Widget({name: 'glasBackdrop', reactive: false});
+        const container = new St.Widget({name: 'glassBackdrop', reactive: false});
         Main.layoutManager.overviewGroup.insert_child_at_index(container, 0);
         const managers = Main.layoutManager.monitors.map((monitor, monitorIndex) => {
             const manager = new Background.BackgroundManager({container, monitorIndex, vignette: false});
@@ -351,7 +351,7 @@ export class Glas {
     _add(actor, options) {
         if (this._actors.has(actor))
             return;
-        // Dock und Menues zeichnen sich sonst aus einem Zwischenspeicher, das Glas darin bliebe stehen
+        // Dock and menus are drawn from a cache otherwise, the glass in them would freeze
         for (let a = actor; a; a = a.get_parent()) {
             if (a.offscreen_redirect !== Clutter.OffscreenRedirect.ALWAYS)
                 continue;
@@ -423,7 +423,7 @@ export class Glas {
         this._zooms.set(dash, zoom);
         const on = (object, signal, callback) => zoom.ids.push([object, object.connect(signal, callback)]);
 
-        // Icons duerfen ueber den Rand des Docks hinausragen
+        // Icons may stick out over the edge of the dock
         for (let a = dash.get_parent(); a && !zoom.slider; a = a.get_parent()) {
             if ('slide_x' in a || 'slideX' in a)
                 zoom.slider = a;
@@ -433,7 +433,7 @@ export class Glas {
             zoom.child = child;
             const setClip = child.set_clip;
             const {slider} = zoom;
-            child.set_clip = (...box) => {   // beim Ein- und Ausfahren weiter abschneiden
+            child.set_clip = (...box) => {   // keep clipping while sliding in and out
                 if ((slider.slideX ?? slider.slide_x) >= 1)
                     child.remove_clip();
                 else
@@ -453,7 +453,7 @@ export class Glas {
                 else if (zoom.hovered === item)
                     this._zoomTo(zoom, null);
             });
-            // Offenes Menue: Icon zurueck an seinen Platz, sonst schneidet das Menue es an
+            // Open menu: put the icon back in its place, otherwise the menu cuts it off
             if (GObject.signal_lookup('menu-state-changed', button.constructor.$gtype)) {
                 on(button, 'menu-state-changed', (_b, open) => {
                     menuOpen = open;
@@ -480,7 +480,7 @@ export class Glas {
     _zoomTo(zoom, hovered) {
         const {dash} = zoom;
         zoom.hovered = hovered;
-        // Nur wenn alle Icons ins Dock passen, sonst liefen gescrollte Icons ueber den Rand
+        // Only if all icons fit into the dock, otherwise scrolled icons would run over the edge
         const adjustment = dash._isHorizontal ? dash._scrollView.hadjustment : dash._scrollView.vadjustment;
         dash._boxContainer.clip_to_view = adjustment.upper > adjustment.page_size + 1;
 
@@ -544,11 +544,11 @@ export class Glas {
         update();
     }
 
-    // Merkt sich, welche Fenster komplett unter einem Vollbild auf ihrem Monitor liegen
+    // Remembers which windows lie completely below a fullscreen window on their monitor
     _stack() {
         const full = new Set();
         const windows = global.display.sort_windows_by_stacking([...this._windows.keys()].filter(w => w.get_compositor_private()));
-        for (const w of windows.reverse()) {   // von oben nach unten
+        for (const w of windows.reverse()) {   // from top to bottom
             const entry = this._windows.get(w), monitor = w.get_monitor();
             entry.covered = full.has(monitor);
             if (w.is_fullscreen() && !w.minimized && w.showing_on_its_workspace())
@@ -557,7 +557,7 @@ export class Glas {
         hooks.changed();
     }
 
-    // Ganzes Fenster leicht durchsichtig
+    // Whole window slightly see-through
     _fade(entry, on) {
         if (on && !entry.faded) {
             const actor = entry.actor;
@@ -576,8 +576,8 @@ export class Glas {
         }
     }
 
-    // Macht die dunklen Flaechen einer App durchsichtig (klar.js). GNOME gibt nur das Bild der Hauptebene heraus,
-    // weitere Ebenen (Videos) zeichnet es selbst und deckend darueber.
+    // Makes the dark surfaces of an app see-through (clear.js). GNOME only hands out the picture of the main layer,
+    // it draws further layers (videos) itself, solid and above it.
     _soften(entry, on, colors) {
         if (!on || !colors)
             this._fade(entry, on);
@@ -595,13 +595,13 @@ export class Glas {
                 if (!surface)
                     return;
                 soft.surface = surface;
-                surface.add_effect_with_name(KLAR, new KlarEffect(() => actor.get_texture()?.get_texture(), colors));
+                surface.add_effect_with_name(CLEAR, new ClearEffect(() => actor.get_texture()?.get_texture(), colors));
                 soft.gone = surface.connect('destroy', () => (soft.surface = null));
             }, clear: () => {
                 if (!soft.surface)
                     return;
                 soft.surface.disconnect(soft.gone);
-                soft.surface.remove_effect_by_name(KLAR);
+                soft.surface.remove_effect_by_name(CLEAR);
                 soft.surface = null;
             }};
             soft.ids = [actor.connect('child-added', () => soft.apply()), actor.connect('child-removed', () => soft.apply())];
@@ -614,8 +614,8 @@ export class Glas {
         }
     }
 
-    // Auswahllisten und Hinweise haengt Firefox als Unterflaechen in sein Fenster, immer als Paar gleicher Groesse.
-    // Das erste Paar ist das Fenster selbst, einzelne Unterflaechen (Videos) bleiben unberuehrt.
+    // Firefox adds select lists and tooltips to its window as subsurfaces, always as a pair of the same size.
+    // The first pair is the window itself, single subsurfaces (videos) stay untouched.
     _watchPopups(w, entry, actor) {
         if (entry.popups === actor)
             return;
@@ -653,7 +653,7 @@ export class Glas {
             }
         };
         const later = () => {
-            if (off)   // beim Abbau des Fensters melden sich die Unterflaechen noch einmal
+            if (off)   // the subsurfaces report once more while the window is being removed
                 return;
             idle ||= GLib.idle_add(GLib.PRIORITY_HIGH, () => {
                 scan();
@@ -674,7 +674,7 @@ export class Glas {
             } else {
                 ids.push(object.connect('notify::allocation', later));
             }
-            object._glasIds = ids;
+            object._glassIds = ids;
             ids.push(object.connect('destroy', () => {
                 seen.delete(object);
                 glass.delete(object);
@@ -691,7 +691,7 @@ export class Glas {
             if (destroyed)
                 return;
             glass.forEach(a => a.remove_effect_by_name(NAME));
-            seen.forEach(object => object._glasIds.forEach(id => object.disconnect(id)));
+            seen.forEach(object => object._glassIds.forEach(id => object.disconnect(id)));
         };
         actor.connect('destroy', () => entry.unwatch?.(true));
     }
@@ -720,7 +720,7 @@ export class Glas {
                 if (gtkPopup) {
                     const start = () => {
                         const f = w.get_frame_rect(), [, y] = global.get_pointer();
-                        grow([actor], f.y + f.height <= y + 4 ? 1 : 0);   // nach oben aufgeklappt
+                        grow([actor], f.y + f.height <= y + 4 ? 1 : 0);   // opened upwards
                     };
                     actor.mapped ? start() : actor.connect('notify::mapped', () => actor.mapped && start());
                 }

@@ -1,6 +1,6 @@
-// Dynamic Island: Pille neben der Uhr mit Cover, Titel und Musikbalken. Beim Hovern klappt eine Karte mit Steuerung
-// und Lautstaerke auf. Die Karte ist kein Menue, damit sie der App darunter nicht den Fokus nimmt.
-// Die Balken kommen von cava; der Prozess laeuft nur, solange Musik spielt und die Pille zu sehen ist.
+// Dynamic Island: a pill next to the clock with cover, title and music bars. On hover a card opens with controls
+// and volume. The card is not a menu, so it does not take the focus from the app below.
+// The bars come from cava; the process only runs while music plays and the pill is visible.
 import Clutter from 'gi://Clutter';
 import GdkPixbuf from 'gi://GdkPixbuf';
 import Gio from 'gi://Gio';
@@ -15,22 +15,22 @@ import {Slider} from 'resource:///org/gnome/shell/ui/slider.js';
 import {getMixerControl} from 'resource:///org/gnome/shell/ui/status/volume.js';
 
 const BARS = 5, BANDS = 40, FPS = 25, WIDTH = 380;
-const OPEN_DELAY = 180, CLOSE_DELAY = 280, PAUSE_HIDE = 300;   // ms, ms, Sekunden
-const CACHE = `${GLib.get_user_runtime_dir()}/glas-insel`;
-const MAX_COVER = 8 * 1024 * 1024, SIZE = 256, KEEP = 12, RETRY = [400, 1500, 4000, 10000, 30000];   // Byte, Pixel, Bilder, ms
+const OPEN_DELAY = 180, CLOSE_DELAY = 280, PAUSE_HIDE = 300;   // ms, ms, seconds
+const CACHE = `${GLib.get_user_runtime_dir()}/glass-island`;
+const MAX_COVER = 8 * 1024 * 1024, SIZE = 256, KEEP = 12, RETRY = [400, 1500, 4000, 10000, 30000];   // bytes, pixels, frames, ms
 
 const time = us => {
     const s = Math.max(0, Math.floor(us / 1e6)), m = Math.floor(s / 60);
     return `${m >= 60 ? `${Math.floor(m / 60)}:${`${m % 60}`.padStart(2, '0')}` : m}:${`${s % 60}`.padStart(2, '0')}`;
 };
 const button = (icon, size, callback) => {
-    const b = new St.Button({style_class: 'glas-insel-knopf', can_focus: false, child: new St.Icon({icon_name: icon, icon_size: size})});
+    const b = new St.Button({style_class: 'glass-island-button', can_focus: false, child: new St.Icon({icon_name: icon, icon_size: size})});
     b.connect('clicked', callback);
     return b;
 };
 
-export class Insel {
-    // glass(actor) legt Glas hinter die Karte
+export class Island {
+    // glass(actor) puts glass behind the card
     constructor(glass) {
         this._glass = glass;
     }
@@ -39,11 +39,11 @@ export class Insel {
         this._ids = [];
         this._timers = new Map();
         this._players = new Map();
-        this._last = new Map();      // wann ein Player zuletzt spielte
+        this._last = new Map();      // when a player last played
         this._cover = this._coverUrl = this._coverTitle = '';
-        this._covers = new Map();    // Adresse: {path, tint}, die letzten Bilder
+        this._covers = new Map();    // address: {path, tint}, the latest pictures
         GLib.mkdir_with_parents(CACHE, 0o700);
-        try {   // Reste vom letzten Mal
+        try {   // leftovers from last time
             const dir = GLib.Dir.open(CACHE, 0);
             for (let n; (n = dir.read_name());)
                 n !== 'cava.conf' && GLib.unlink(`${CACHE}/${n}`);
@@ -51,20 +51,20 @@ export class Insel {
         } catch {}
 
         const pill = this._pill = new PanelMenu.Button(0.5, 'Island', true);
-        pill.add_style_class_name('glas-insel');
-        const row = this._row = new St.BoxLayout({style_class: 'glas-insel-pille', y_align: Clutter.ActorAlign.CENTER});
-        this._thumb = new St.Bin({style_class: 'glas-insel-bild', y_align: Clutter.ActorAlign.CENTER, child: new St.Icon({icon_name: 'audio-x-generic-symbolic', icon_size: 12})});
-        this._title = new St.Label({style_class: 'glas-insel-titel', y_align: Clutter.ActorAlign.CENTER});
+        pill.add_style_class_name('glass-island');
+        const row = this._row = new St.BoxLayout({style_class: 'glass-island-pill', y_align: Clutter.ActorAlign.CENTER});
+        this._thumb = new St.Bin({style_class: 'glass-island-image', y_align: Clutter.ActorAlign.CENTER, child: new St.Icon({icon_name: 'audio-x-generic-symbolic', icon_size: 12})});
+        this._title = new St.Label({style_class: 'glass-island-title', y_align: Clutter.ActorAlign.CENTER});
         this._title.clutter_text.ellipsize = Pango.EllipsizeMode.END;
-        this._bars = new St.BoxLayout({style_class: 'glas-insel-balken', y_align: Clutter.ActorAlign.CENTER});
+        this._bars = new St.BoxLayout({style_class: 'glass-island-bars', y_align: Clutter.ActorAlign.CENTER});
         for (let i = 0; i < BARS; i++) {
-            const bar = new St.Widget({style_class: 'glas-insel-strich', y_align: Clutter.ActorAlign.CENTER, scale_y: 0.2});
+            const bar = new St.Widget({style_class: 'glass-island-line', y_align: Clutter.ActorAlign.CENTER, scale_y: 0.2});
             bar.set_pivot_point(0.5, 0.5);
             this._bars.add_child(bar);
         }
         [this._thumb, this._title, this._bars].forEach(a => row.add_child(a));
         pill.add_child(row);
-        Main.panel.addToStatusArea('glas-insel', pill, 1, 'center');
+        Main.panel.addToStatusArea('glass-island', pill, 1, 'center');
         pill.hide();
         this._on(pill, 'notify::hover', () => this._hover());
         this._on(pill, 'button-press-event', (_a, e) => {
@@ -90,7 +90,7 @@ export class Insel {
             this._close();
             this._spectrum();
         });
-        // auch in der Uebersicht offen, solange die Maus darauf steht; ueber einem Vollbild danach nicht
+        // also open in the overview while the mouse is on it; not above a fullscreen window afterwards
         this._on(Main.overview, 'showing', () => this._hover());
         this._on(Main.overview, 'hidden', () => Main.layoutManager.primaryMonitor?.inFullscreen ? this._close() : this._hover());
         this._update();
@@ -130,9 +130,9 @@ export class Insel {
         this._timers.delete(name);
     }
 
-    // ---------------------------------------------------------------- Quellen
+    // ---------------------------------------------------------------- Sources
     _add(player) {
-        if (this._off || this._players.has(player) || player._busName?.endsWith('.playerctld'))   // spiegelt nur andere Player
+        if (this._off || this._players.has(player) || player._busName?.endsWith('.playerctld'))   // only mirrors other players
             return;
         this._players.set(player, player.connect('changed', () => this._soon()));
         this._soon();
@@ -182,12 +182,12 @@ export class Insel {
     }
 
     // ---------------------------------------------------------------- Cover
-    // Laedt, prueft und verkleinert das Bild. Klappt es nicht, wird es ein paar Mal neu versucht statt aufgegeben.
+    // Loads, checks and reduces the picture. If that fails, it is tried again a few times instead of giving up.
     _loadCover(url, title) {
         const key = `${url}\n${title}`;
         if (key === this._cover)
             return;
-        // Manche Player melden erst den neuen Titel und kurz danach das neue Bild: ein leeres Bild noch nicht glauben
+        // Some players report the new title first and the new picture shortly after: do not trust an empty picture yet
         if (!url && this._coverUrl && title === this._coverTitle)
             return;
         this._cover = key;
@@ -202,7 +202,7 @@ export class Insel {
             this._setCover(known);
             return;
         }
-        // altes Bild noch kurz stehen lassen, damit nichts blinkt, dann neutrales Notenzeichen
+        // keep the old picture for a moment so nothing flickers, then a neutral note symbol
         this._later('old', url ? 500 : 60, () => this._setCover(null));
         if (/^(file|https?|data):/.test(url))
             this._fetch(url, 0);
@@ -235,7 +235,7 @@ export class Insel {
             if (attempt < RETRY.length)
                 this._later('cover', RETRY[attempt], () => this._fetch(url, attempt + 1));
             else
-                console.warn(`Glas-Cover: ${url.slice(0, 120)}: ${e.message}`);
+                console.warn(`Glass-Cover: ${url.slice(0, 120)}: ${e.message}`);
         } finally {
             GLib.source_remove(slow);
         }
@@ -260,7 +260,7 @@ export class Insel {
             this._session ??= new Soup.Session({timeout: 8});
             const message = Soup.Message.new('GET', url);
             if (!message)
-                throw new Error('ungueltige Adresse');
+                throw new Error('invalid address');
             this._session.send_and_read_async(message, GLib.PRIORITY_DEFAULT, cancel, (session, r) => {
                 try {
                     const bytes = session.send_and_read_finish(r);
@@ -274,11 +274,11 @@ export class Insel {
         });
     }
 
-    // Bild pruefen, verkleinern und unter neuem Namen ablegen. Kaputte oder halbe Bilder fallen hier auf
+    // Check the picture, reduce it and store it under a new name. Broken or half pictures are noticed here
     _store(bytes) {
         const size = bytes.get_size();
         if (!size || size > MAX_COVER)
-            throw new Error('Bild leer oder zu gross');
+            throw new Error('picture empty or too large');
         let pic = GdkPixbuf.Pixbuf.new_from_stream(Gio.MemoryInputStream.new_from_bytes(bytes), null);
         const k = SIZE / Math.min(pic.width, pic.height);
         if (k < 1)
@@ -288,10 +288,10 @@ export class Insel {
         return {path, tint: this._tint(pic.scale_simple(24, 24, GdkPixbuf.InterpType.BILINEAR))};
     }
 
-    // cover: {path, tint} oder null
+    // cover: {path, tint} or null
     _setCover(cover) {
         this._clear('old');
-        this.coverPath = cover?.path ?? null;   // auch fuer das Cover-Widget
+        this.coverPath = cover?.path ?? null;   // also for the cover widget
         const image = cover ? `background-image: url("file://${cover.path}"); background-size: cover;` : '';
         for (const actor of [this._thumb, this._big]) {
             if (!actor)
@@ -302,7 +302,7 @@ export class Insel {
         this._bars.get_children().forEach(bar => (bar.style = `background-color: ${cover?.tint ?? '#ffffff'};`));
     }
 
-    // kraeftigste Farbe des Covers, aufgehellt, damit sie auf dem dunklen Glas gut zu sehen ist
+    // strongest color of the cover, brightened so it is easy to see on the dark glass
     _tint(pixbuf) {
         const data = pixbuf.get_pixels(), n = pixbuf.n_channels, row = pixbuf.rowstride;
         let sum = [0, 0, 0], weight = 0.001;
@@ -315,13 +315,13 @@ export class Insel {
             }
         }
         if (weight < 3)
-            return '#ffffff';   // graues Cover
+            return '#ffffff';   // gray cover
         const c = sum.map(s => s / weight), max = Math.max(...c);
         const out = c.map(v => Math.round(Math.min(255, v / max * 255 * 0.78 + 255 * 0.22)));
         return `#${out.map(v => v.toString(16).padStart(2, '0')).join('')}`;
     }
 
-    // ---------------------------------------------------------------- Balken
+    // ---------------------------------------------------------------- Bars
     _spectrum() {
         const wanted = !this._off && this._player?.status === 'Playing' && !Main.layoutManager.primaryMonitor?.inFullscreen;
         if (wanted === Boolean(this._cava))
@@ -339,8 +339,8 @@ export class Insel {
         GLib.file_set_contents(config, `[general]\nbars=${BANDS}\nframerate=${FPS}\nautosens=1\n[input]\nmethod=pulse\nsource=auto\n` +
             '[output]\nmethod=raw\nchannels=mono\nraw_target=/dev/stdout\ndata_format=ascii\nascii_max_range=100\nbar_delimiter=59\n[smoothing]\nnoise_reduction=60\n');
         const launcher = new Gio.SubprocessLauncher({flags: Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_SILENCE});
-        // cava hoert nur mit, was aus den Lautsprechern kommt. Mit dieser Kennung zeigt GNOME dafuer kein Mikrofon-Symbol an.
-        launcher.setenv('PULSE_PROP', 'application.id=org.gnome.VolumeControl application.name=Glas', true);
+        // cava only listens to what comes out of the speakers. With this name GNOME shows no microphone icon for it.
+        launcher.setenv('PULSE_PROP', 'application.id=org.gnome.VolumeControl application.name=Glass', true);
         const cava = this._cava = launcher.spawnv(['cava', '-p', config]);
         const cancel = this._cavaCancel = new Gio.Cancellable();
         const stream = new Gio.DataInputStream({base_stream: cava.get_stdout_pipe()});
@@ -359,16 +359,16 @@ export class Insel {
                 return;
             count++;
             this._levels = text;
-            if (GLib.get_monotonic_time() - this._drawn > 100000)   // gerade zeichnet niemand sonst
+            if (GLib.get_monotonic_time() - this._drawn > 100000)   // nothing else is drawing right now
                 this._draw();
         }
         if (this._cava === cava) {
-            this._cavaBroken = count < FPS;   // stirbt sofort: nicht endlos neu starten
+            this._cavaBroken = count < FPS;   // dies at once: do not restart forever
             this._stopSpectrum();
         }
     }
 
-    // Laeuft mit den Bildern mit, die fuer das Video ohnehin gezeichnet werden. Eigene Bilder dazwischen waeren teuer.
+    // Runs along with the frames that are drawn for the video anyway. Extra frames in between would be expensive.
     _draw() {
         if (!this._levels)
             return;
@@ -396,7 +396,7 @@ export class Insel {
             this._bars.get_children().forEach(bar => (bar.scale_y = 0.2));
     }
 
-    // ---------------------------------------------------------------- Lautstaerke
+    // ---------------------------------------------------------------- Volume
     _volume() {
         const sink = this._mixer.get_default_sink();
         const v = sink && !sink.is_muted ? sink.volume / this._mixer.get_vol_max_norm() : 0;
@@ -416,14 +416,14 @@ export class Insel {
             this._show(this._slider, v);
     }
 
-    // Wert setzen, ohne dass der Regler ihn als Eingabe versteht
+    // Set the value without the slider taking it as input
     _show(slider, value) {
         this._quietly = true;
         slider.value = Number.isFinite(value) ? value : 0;
         this._quietly = false;
     }
 
-    // ---------------------------------------------------------------- Karte
+    // ---------------------------------------------------------------- Card
     _hover() {
         const over = this._pill.hover || this._card?.hover || this._sliding;
         if (over) {
@@ -437,18 +437,18 @@ export class Insel {
     }
 
     _build() {
-        const card = this._card = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, style_class: 'glas-insel-karte', reactive: true, track_hover: true,
+        const card = this._card = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, style_class: 'glass-island-card', reactive: true, track_hover: true,
             visible: false, width: WIDTH});
         card.set_pivot_point(0.5, 0);
         card.connect('notify::hover', () => this._hover());
 
-        const music = this._music = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, style_class: 'glas-insel-musik'});
-        const head = new St.BoxLayout({style_class: 'glas-insel-kopf'});
-        this._big = new St.Bin({style_class: 'glas-insel-cover', style: this._thumb.style, child: new St.Icon({icon_name: 'audio-x-generic-symbolic', icon_size: 36, visible: !this.coverPath})});
+        const music = this._music = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, style_class: 'glass-island-music'});
+        const head = new St.BoxLayout({style_class: 'glass-island-head'});
+        this._big = new St.Bin({style_class: 'glass-island-cover', style: this._thumb.style, child: new St.Icon({icon_name: 'audio-x-generic-symbolic', icon_size: 36, visible: !this.coverPath})});
         const texts = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, x_expand: true, y_align: Clutter.ActorAlign.CENTER});
-        this._name = new St.Label({style_class: 'glas-insel-name'});
-        this._artist = new St.Label({style_class: 'glas-insel-leise'});
-        this._app = new St.Label({style_class: 'glas-insel-leise'});
+        this._name = new St.Label({style_class: 'glass-island-name'});
+        this._artist = new St.Label({style_class: 'glass-island-quiet'});
+        this._app = new St.Label({style_class: 'glass-island-quiet'});
         for (const l of [this._name, this._artist, this._app]) {
             l.clutter_text.ellipsize = Pango.EllipsizeMode.END;
             texts.add_child(l);
@@ -469,19 +469,19 @@ export class Insel {
             s.connect('notify::value', () => this._quietly || callback(s.value, !this._sliding));
             return s;
         };
-        const line = this._line = new St.BoxLayout({style_class: 'glas-insel-zeile'});
-        this._at = new St.Label({style_class: 'glas-insel-zeit', y_align: Clutter.ActorAlign.CENTER});
-        this._end = new St.Label({style_class: 'glas-insel-zeit', y_align: Clutter.ActorAlign.CENTER});
+        const line = this._line = new St.BoxLayout({style_class: 'glass-island-row'});
+        this._at = new St.Label({style_class: 'glass-island-time', y_align: Clutter.ActorAlign.CENTER});
+        this._end = new St.Label({style_class: 'glass-island-time', y_align: Clutter.ActorAlign.CENTER});
         this._progress = slider((v, done) => done && this._seek(v));
         [this._at, this._progress, this._end].forEach(a => line.add_child(a));
 
-        const keys = new St.BoxLayout({style_class: 'glas-insel-knoepfe', x_align: Clutter.ActorAlign.CENTER});
+        const keys = new St.BoxLayout({style_class: 'glass-island-buttons', x_align: Clutter.ActorAlign.CENTER});
         this._prev = button('media-skip-backward-symbolic', 20, () => this._player?.previous());
         this._play = button('media-playback-start-symbolic', 28, () => this._player?.playPause());
         this._next = button('media-skip-forward-symbolic', 20, () => this._player?.next());
         [this._prev, this._play, this._next].forEach(a => keys.add_child(a));
 
-        const volume = new St.BoxLayout({style_class: 'glas-insel-zeile'});
+        const volume = new St.BoxLayout({style_class: 'glass-island-row'});
         this._slider = slider(v => this._setVolume(v));
         volume.add_child(new St.Icon({icon_name: 'audio-volume-low-symbolic', icon_size: 16, y_align: Clutter.ActorAlign.CENTER}));
         volume.add_child(this._slider);
@@ -510,12 +510,12 @@ export class Insel {
         if (!card.visible)
             card.set({scale_x: 0.5, scale_y: 0.25, opacity: 0});
         card.show();
-        // ohne Ueberschwingen: Deckkraft ueber 255 springt auf 0 und die Karte verschwindet kurz
+        // no overshoot: opacity above 255 jumps to 0 and the card disappears for a moment
         card.ease({scale_x: 1, scale_y: 1, opacity: 255, duration: 280, mode: Clutter.AnimationMode.EASE_OUT_QUINT});
         this._tick();
     }
 
-    // unter der Leiste, bei einer gerade eingeblendeten Benachrichtigung unter dieser
+    // below the top bar, or below a notification that is showing right now
     _top() {
         const top = Main.panel.get_transformed_position()[1] + Main.panel.height + 6;
         const banner = Main.messageTray._banner;
@@ -557,7 +557,7 @@ export class Insel {
         }
     }
 
-    // Position wird nur abgefragt, solange die Karte offen ist
+    // The position is only queried while the card is open
     _tick() {
         const p = this._player, card = this._card;
         if (this._off || !card?.visible || this._closing)

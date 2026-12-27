@@ -1,6 +1,6 @@
-// Widgets, die zum Hintergrundbild gehoeren: hier Technik, Galerie und die grossen Widgets, die vielen kleinen stehen in mehr.js.
-// Ohne Karten direkt ins Bild geschrieben und hinter der Figur (szene.js), nur die Uhr ist aus Glas (glasform.js).
-// Ziehen verschiebt, Rechtsklick oeffnet die Galerie, Mausrad auf der Uhr stellt einen Timer. Fuellt ein Fenster den Bildschirm, ruhen sie.
+// Widgets that belong to the wallpaper: the machinery, the gallery and the large widgets are here, the many small ones are in more-widgets.js.
+// Written straight into the picture without cards and behind the figure (scene.js), only the clock is made of glass (glass-shapes.js).
+// Dragging moves them, right click opens the gallery, the wheel on the clock sets a timer. They rest while a window fills the screen.
 import Cairo from 'cairo';
 import Clutter from 'gi://Clutter';
 import GdkPixbuf from 'gi://GdkPixbuf';
@@ -15,19 +15,19 @@ import * as BoxPointer from 'resource:///org/gnome/shell/ui/boxpointer.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
-const CONFIG = `${GLib.get_user_config_dir()}/glas-widgets.json`;
-const LIMITS = `${GLib.get_user_data_dir()}/glas-limits.json`;   // schreibt die Firefox-Startseite, enthaelt nur Prozentwerte und Zeiten
-const FIGURE = `${GLib.get_user_data_dir()}/glas-hintergrund/figur.png`;
-// Plaetze fuer 2560x1440, andere Groessen werden umgerechnet. size: Platzbedarf, bis die Daten da sind
+const CONFIG = `${GLib.get_user_config_dir()}/glass-widgets.json`;
+const LIMITS = `${GLib.get_user_data_dir()}/glass-limits.json`;   // optional file with usage limits, contains only percentages and times
+const FIGURE = `${GLib.get_user_data_dir()}/glass-wallpaper/figure.png`;
+// Places for 2560x1440, other sizes are converted. size: space needed until the data is there
 const ITEMS = {
-    uhr: {name: 'Clock', at: [1352, 26]}, wetter: {name: 'Weather', at: [1462, 372], size: [362, 80]}, mond: {name: 'Moon', at: [2290, 56]},
-    musik: {name: 'Music', at: [1690, 1262], size: [712, 180]}, limits: {name: 'Claude and Codex', at: [196, 1190], size: [330, 190]}, kalender: {name: 'Calendar', at: [1462, 484], size: [232, 200]},
-    stadt: {name: 'System in the city', at: [1690, 770]}, countdown: {name: 'Countdown', at: [2190, 300], size: [140, 72]}, aufgaben: {name: 'Tasks', at: [1462, 704], size: [200, 60]},
-    server: {name: 'Server', at: [2190, 404], size: [235, 110]}, speicher: {name: 'Storage', at: [2190, 540], size: [235, 100]}, netz: {name: 'Network', at: [740, 1290], size: [270, 95]},
+    clock: {name: 'Clock', at: [1352, 26]}, weather: {name: 'Weather', at: [1462, 372], size: [362, 80]}, moon: {name: 'Moon', at: [2290, 56]},
+    music: {name: 'Music', at: [1690, 1262], size: [712, 180]}, limits: {name: 'Claude and Codex', at: [196, 1190], size: [330, 190]}, calendar: {name: 'Calendar', at: [1462, 484], size: [232, 200]},
+    city: {name: 'System in the city', at: [1690, 770]}, countdown: {name: 'Countdown', at: [2190, 300], size: [140, 72]}, tasks: {name: 'Tasks', at: [1462, 704], size: [200, 60]},
+    server: {name: 'Server', at: [2190, 404], size: [235, 110]}, storage: {name: 'Storage', at: [2190, 540], size: [235, 100]}, network: {name: 'Network', at: [740, 1290], size: [270, 95]},
 };
-const LINE = 150, SNAP = 12, WEATHER_EVERY = 1800, BANDS = 40, TIMER_STEP = 5;   // px, Sekunden, Balken, Minuten
+const LINE = 150, SNAP = 12, WEATHER_EVERY = 1800, BANDS = 40, TIMER_STEP = 5;   // px, seconds, bars, minutes
 
-// Hochhaeuser im Bild, deren Fenster mit der Auslastung leuchten: Fensterflaeche relativ zum Widget, Farbe
+// Skyscrapers in the picture whose windows light up with the load: window area relative to the widget, color
 const TOWERS = [
     {id: 'cpu', name: 'CPU', x: 22, y: 160, w: 112, h: 316, sign: 74, rgb: [1, 0.86, 0.55]},
     {id: 'ram', name: 'RAM', x: 264, y: 260, w: 134, h: 212, sign: 10, rgb: [1, 0.66, 0.5]},
@@ -36,19 +36,19 @@ const TOWERS = [
 const SPARKS = [[255, 214, 140], [255, 130, 150], [140, 205, 255], [190, 255, 210], [225, 170, 255]];
 
 const CGROUPS = '/sys/fs/cgroup/system.slice', SERVICES = {jellyfin: 'Jellyfin', nginx: 'nginx'}, KNOWN = {apache2: 'Apache', mariadbd: 'MariaDB', postgres: 'Postgres', 'redis-server': 'Redis', node: 'Node'};
-const SERVER_EVERY = 4, DISK_EVERY = 60;   // Sekunden
+const SERVER_EVERY = 4, DISK_EVERY = 60;   // seconds
 
-const {MORE, MORE_ON, GROUPS, HISTORY, label, day, size, read, tube, graph} = await import(`./mehr.js?v=${import.meta.url.split('?v=')[1] ?? ''}`);
-const {GlasText} = await import(`./glasform.js?v=${import.meta.url.split('?v=')[1] ?? ''}`);
-const {FigurEffect, StillEffect} = await import(`./szene.js?v=${import.meta.url.split('?v=')[1] ?? ''}`);
+const {MORE, MORE_ON, GROUPS, HISTORY, label, day, size, read, tube, graph} = await import(`./more-widgets.js?v=${import.meta.url.split('?v=')[1] ?? ''}`);
+const {GlassText} = await import(`./glass-shapes.js?v=${import.meta.url.split('?v=')[1] ?? ''}`);
+const {FigureEffect, StillEffect} = await import(`./scene.js?v=${import.meta.url.split('?v=')[1] ?? ''}`);
 const V = Clutter.Orientation.VERTICAL;
-// WMO-Wettercode: Symbol, Text, Farbklasse
-const icon = code => code <= 0 ? ['weather-clear', 'Clear', 'sonne'] : code <= 2 ? ['weather-few-clouds', 'Partly cloudy', 'sonne'] : code <= 3 ? ['weather-overcast', 'Cloudy', 'wolke']
-    : code <= 48 ? ['weather-fog', 'Fog', 'wolke'] : code <= 67 || (code >= 80 && code <= 82) ? ['weather-showers', 'Rain', 'regen']
-        : code <= 77 || (code >= 85 && code <= 86) ? ['weather-snow', 'Snow', 'schnee'] : ['weather-storm', 'Thunderstorm', 'sonne'];
-const weatherIcon = (code, size, more = {}) => new St.Icon({icon_name: `${icon(code)[0]}-symbolic`, icon_size: size, style_class: `glas-widget-${icon(code)[2]}`, ...more});
+// WMO weather code: icon, text, color class
+const icon = code => code <= 0 ? ['weather-clear', 'Clear', 'sun'] : code <= 2 ? ['weather-few-clouds', 'Partly cloudy', 'sun'] : code <= 3 ? ['weather-overcast', 'Cloudy', 'cloud']
+    : code <= 48 ? ['weather-fog', 'Fog', 'cloud'] : code <= 67 || (code >= 80 && code <= 82) ? ['weather-showers', 'Rain', 'rain']
+        : code <= 77 || (code >= 85 && code <= 86) ? ['weather-snow', 'Snow', 'snow'] : ['weather-storm', 'Thunderstorm', 'sun'];
+const weatherIcon = (code, size, more = {}) => new St.Icon({icon_name: `${icon(code)[0]}-symbolic`, icon_size: size, style_class: `glass-widget-${icon(code)[2]}`, ...more});
 
-// Mond in seiner heutigen Phase, 0 Neumond, 0.5 Vollmond
+// Moon in today's phase, 0 new moon, 0.5 full moon
 const moonPhase = () => ((Date.now() / 86400000 + 2440587.5 - 2451550.1) / 29.530588) % 1;
 function moon(size) {
     const area = new St.DrawingArea({width: size, height: size});
@@ -93,46 +93,46 @@ function json(path) {
 }
 
 export class Widgets {
-    // insel() liefert die Pille, von ihr kommen die Musikwerte. leiste() misst CPU, RAM und GPU
-    constructor(insel, leiste) {
-        this._now = {};    // letzte Messwerte der Leiste
-        this._hist = {};   // Verlaeufe
+    // island() returns the pill, the music levels come from it. topBar() measures CPU, RAM and GPU
+    constructor(island, topBar) {
+        this._now = {};    // latest measurements of the top bar
+        this._hist = {};   // histories
         this._updates = new Map();
         this._units = new Map();
-        this._leiste = leiste;
+        this._topBar = topBar;
         this._extra = new Set();
-        this._insel = insel;
+        this._island = island;
     }
 
     enable() {
         this._ids = [];
         this._timers = new Map();
         this._cards = new Map();
-        this._config = {ort: null, szene: {}, ...json(CONFIG)};
-        if (!this._config.an) {   // frueher stand dort, was aus ist
-            const off = this._config.aus ?? ['kalender'];
-            this._config.an = [...Object.keys(ITEMS).filter(id => !off.includes(id)), ...MORE_ON];
+        this._config = {town: null, scene: {}, ...json(CONFIG)};
+        if (!this._config.on) {   // in the past this listed what is off
+            const off = this._config.off ?? ['calendar'];
+            this._config.on = [...Object.keys(ITEMS).filter(id => !off.includes(id)), ...MORE_ON];
         }
-        delete this._config.aus;
-        delete this._config.wo;
-        this._config.ort ??= this._gnomeCity();
+        delete this._config.off;
+        delete this._config.where;
+        this._config.town ??= this._gnomeCity();
         this._cancel = new Gio.Cancellable();
-        this._root = new St.Widget({name: 'glasWidgets', reactive: false});
+        this._root = new St.Widget({name: 'glassWidgets', reactive: false});
         global.window_group.add_child(this._root);
-        // Reihenfolge: was hinter der Figur liegt, die Figur, der Rest
+        // Order: what lies behind the figure, the figure, the rest
         this._back = new Clutter.Actor();
         this._figure = new Clutter.Actor({visible: GLib.file_test(FIGURE, GLib.FileTest.EXISTS)});
         this._front = new Clutter.Actor();
-        // Ruhige Widgets werden zu je einem fertigen Bild zusammengefasst, das nur bei Aenderungen neu entsteht statt mit jedem Videobild.
+        // Calm widgets are combined into one finished picture each, which is only made again on changes instead of with every video frame.
         this._still = new Clutter.Actor();
         this._back.add_child(this._still);
         for (const group of [this._still, this._front])
             group.add_effect(new StillEffect());
         [this._back, this._figure, this._front].forEach(a => this._root.add_child(a));
-        const effect = this._cut = new FigurEffect(FIGURE, () => this._rects());
+        const effect = this._cut = new FigureEffect(FIGURE, () => this._rects());
         this._figure.add_effect(effect);
         this._figureFile = Gio.File.new_for_path(FIGURE).monitor_file(Gio.FileMonitorFlags.WATCH_MOVES, null);
-        this._on(this._figureFile, 'changed', () => this._later('figur', 500, () => {
+        this._on(this._figureFile, 'changed', () => this._later('figure', 500, () => {
             effect.reload();
             this._shape = undefined;
             this._place();
@@ -153,16 +153,16 @@ export class Widgets {
         const events = this._events = Main.panel.statusArea.dateMenu?._eventSource;
         if (events)
             this._on(events, 'changed', () => this._time(true));
-        this._now = this._leiste()?._value ?? {};
-        for (const id of this._config.an)
+        this._now = this._topBar()?._value ?? {};
+        for (const id of this._config.on)
             this._make(id);
         this._weather();
-        const insel = this._insel();
-        if (insel)
-            insel.onLevels = (values, player) => this._levels(values, player);
-        const leiste = this._leiste();
-        if (leiste)
-            leiste.onValues = v => {
+        const island = this._island();
+        if (island)
+            island.onLevels = (values, player) => this._levels(values, player);
+        const topBar = this._topBar();
+        if (topBar)
+            topBar.onValues = v => {
                 this._now = v;
                 for (const [id, value] of [['cpu', v.cpu], ['gpu', v.gpu]])
                     Number.isFinite(value) && this._push(id, value);
@@ -173,7 +173,7 @@ export class Widgets {
         this._watchMessages();
         this._raise();
         this._place();
-        // Die Schriftgroessen stehen erst kurz nach dem Start fest: dann endgueltig platzieren und weich einblenden
+        // Font sizes are only known shortly after the start: then place everything for good and fade in softly
         this._root.opacity = 0;
         this._later('start', 500, () => {
             this._cards.forEach(card => (card._placed = false));
@@ -190,12 +190,12 @@ export class Widgets {
         this._ids.forEach(([object, id]) => object.disconnect(id));
         this._monitor.cancel();
         this._figureFile.cancel();
-        const insel = this._insel();
-        if (insel)
-            insel.onLevels = null;
-        const leiste = this._leiste();
-        if (leiste)
-            leiste.onValues = null;
+        const island = this._island();
+        if (island)
+            island.onLevels = null;
+        const topBar = this._topBar();
+        if (topBar)
+            topBar.onValues = null;
         this._sources.forEach((id, source) => source.disconnect(id));
         this._sources.clear();
         this._grab?.dismiss();
@@ -205,7 +205,7 @@ export class Widgets {
         this._session?.abort();
     }
 
-    // Ort aus GNOME Wetter, falls dort einer eingestellt ist
+    // City from GNOME Weather, if one is set there
     _gnomeCity() {
         try {
             const settings = new Gio.Settings({schema_id: 'org.gnome.shell.weather'});
@@ -235,7 +235,7 @@ export class Widgets {
         Gio.File.new_for_path(CONFIG).replace_contents(new TextEncoder().encode(JSON.stringify(this._config, null, 1)), null, false, Gio.FileCreateFlags.REPLACE_DESTINATION, null);
     }
 
-    // direkt ueber die Hintergrundfenster des Players, unter alle anderen
+    // directly above the wallpaper windows of the player, below all others
     _raise() {
         const top = global.window_group.get_children().filter(a => a.meta_window?.get_window_type() === Meta.WindowType.DESKTOP).at(-1) ?? Main.layoutManager._backgroundGroup;
         if (top?.get_parent() === global.window_group && this._root.get_previous_sibling() !== top)
@@ -254,7 +254,7 @@ export class Widgets {
             !w.minimized && w.located_on_workspace(workspace) && (w.is_fullscreen() || w.is_maximized()));
         const visible = !full || Main.overview._shown || Main.overview.visible, back = visible && !this._root.visible;
         this._root.visible = visible;
-        if (back) {   // war verdeckt und hat geruht: sofort aktuelle Werte
+        if (back) {   // was covered and resting: current values at once
             this._time();
             for (const id of this._updates.keys())
                 (MORE[id].src === 'live' || (MORE[id].every && MORE[id].every < 60)) && this._refresh(id);
@@ -270,7 +270,7 @@ export class Widgets {
         this._figure.set_size(m.width, m.height);
         const k = m.width / 2560, waiting = [];
         for (const [id, card] of this._cards) {
-            const home = ITEMS[id]?.at, at = this._config.szene[id] ?? (home && [home[0] * k, home[1] * m.height / 1440]);
+            const home = ITEMS[id]?.at, at = this._config.scene[id] ?? (home && [home[0] * k, home[1] * m.height / 1440]);
             if (at)
                 card.set_position(...this._keep(card, m.x + at[0], m.y + at[1]));
             else
@@ -288,7 +288,7 @@ export class Widgets {
     }
 
     _size(id, card) {
-        if (MORE[id])   // feste Masse, gemessene stimmen kurz nach dem Anmelden noch nicht
+        if (MORE[id])   // fixed sizes, measured ones are not right yet shortly after logging in
             return MORE[id].size;
         const [w, h] = (ITEMS[id] ?? MORE[id]).size ?? [0, 0];
         return [Math.max(w, card.get_preferred_width(-1)[1]), Math.max(h, card.get_preferred_height(-1)[1])];
@@ -302,7 +302,7 @@ export class Widgets {
         });
     }
 
-    // Freier Platz: zuerst am Himmel, dann auf der Jacke, zuletzt irgendwo
+    // Free place: first in the sky, then on the jacket, finally anywhere
     _free(id, m, k) {
         const [w, h] = this._size(id, this._cards.get(id)), gap = 16, step = 12;
         const taken = [...this._cards].filter(([o, c]) => o !== id && c._placed).map(([o, c]) => [c.x - m.x, c.y - m.y, ...this._size(o, c)]);
@@ -314,10 +314,10 @@ export class Widgets {
                 }
             }
         }
-        return [Math.round(m.x + (m.width - w) / 2), Math.round(m.y + (m.height - h) / 2)];   // alles voll
+        return [Math.round(m.x + (m.width - w) / 2), Math.round(m.y + (m.height - h) / 2)];   // everything full
     }
 
-    // Wie viel von einem Rechteck deckt die Figur ab? 0 bis 1
+    // How much of a rectangle does the figure cover? 0 to 1
     _hidden(x, y, w, h) {
         if (this._shape === undefined) {
             this._shape = null;
@@ -335,11 +335,11 @@ export class Widgets {
         return sum / 64;
     }
 
-    // Hinter der Figur liegt nur, was dort noch lesbar ist
+    // Only what is still readable there lies behind the figure
     _layer(id, card) {
         this._cut.moved();
         const m = Main.layoutManager.primaryMonitor, [w, h] = this._size(id, card);
-        const parent = this._hidden(card.x - m.x, card.y - m.y, w, h) < (id === 'uhr' || id === 'mond' ? 0.6 : 0.12) ? id === 'uhr' || id === 'musik' ? this._back : this._still : this._front;
+        const parent = this._hidden(card.x - m.x, card.y - m.y, w, h) < (id === 'clock' || id === 'moon' ? 0.6 : 0.12) ? id === 'clock' || id === 'music' ? this._back : this._still : this._front;
         if (card.get_parent() === parent)
             return;
         card.get_parent().remove_child(card);
@@ -347,34 +347,34 @@ export class Widgets {
         this._front.visible = this._front.get_n_children() > 0;
     }
 
-    // Ein Stueck muss immer greifbar bleiben, der Rest darf aus dem Bild ragen
+    // A piece must always stay within reach, the rest may stick out of the picture
     _keep(card, x, y) {
         const m = Main.layoutManager.primaryMonitor;
         return [Math.round(Math.max(m.x - card.width / 2, Math.min(m.x + m.width - card.width / 2, x))),
             Math.round(Math.max(m.y - card.height / 4, Math.min(m.y + m.height - card.height / 2, y)))];
     }
 
-    // Wo die Figur ueber den Widgets liegt
+    // Where the figure lies above the widgets
     _rects() {
         const list = [...this._extra], m = this._figure;
         for (const [id, card] of this._cards) {
             if (card.get_parent() === this._front || !card.visible)
                 continue;
-            const time = id === 'uhr' ? card.get_first_child() : null, top = card.y - m.y;
+            const time = id === 'clock' ? card.get_first_child() : null, top = card.y - m.y;
             const x = card.x - m.x - 12, width = card.width + 24, split = time ? time.height - 4 : -12;
-            if (time)   // nur die Ziffern verlaufen im Dunst, das Datum bleibt klar
+            if (time)   // only the digits fade into the haze, the date stays clear
                 list.push({x, y: top - 12, width, height: split + 12, fade: [top + split * 0.36, top + split]});
             list.push({x, y: top + split, width, height: card.height + 12 - split, fade: null});
         }
         return list;
     }
 
-    // Verlauf fortschreiben
+    // Continue the history
     _push(id, value) {
         this._hist[id] = [...this._hist[id] ?? [], value].slice(-HISTORY);
     }
 
-    // Programm im Hintergrund ausfuehren, liefert seine Ausgabe
+    // Run a program in the background, returns its output
     _run(argv) {
         return new Promise(resolve => {
             try {
@@ -395,14 +395,14 @@ export class Widgets {
 
     _refresh(id) {
         try {
-            this._updates.get(id)?.()?.catch?.(e => logError(e, `Glas-Widget ${id}`));
+            this._updates.get(id)?.()?.catch?.(e => logError(e, `Glass-Widget ${id}`));
         } catch (e) {
-            logError(e, `Glas-Widget ${id}`);
+            logError(e, `Glass-Widget ${id}`);
             this._updates.delete(id);
         }
     }
 
-    // Neue Messwerte oder neues Wetter
+    // New measurements or new weather
     _changed(src) {
         if (src === 'live' && !this._root.visible)
             return;
@@ -415,23 +415,23 @@ export class Widgets {
         this._updates.set(id, def.build(card, this));
         card.connect('destroy', () => this._updates.delete(id));
         const tick = () => {
-            // haeufige Widgets ruhen, solange sie niemand sieht
+            // frequent widgets rest while nobody sees them
             if (this._root.visible || def.always || def.every >= 60)
                 this._refresh(id);
             if (def.every && this._updates.has(id))
-                this._later(`mehr-${id}`, def.every * 1000, tick);
+                this._later(`more-${id}`, def.every * 1000, tick);
         };
         this._refresh(id);
         if (def.every)
-            this._later(`mehr-${id}`, def.every * 1000, tick);
+            this._later(`more-${id}`, def.every * 1000, tick);
     }
 
     _make(id) {
         if (this._cards.has(id) || !(ITEMS[id] || MORE[id]))
             return;
-        const card = new St.BoxLayout({orientation: V, style_class: `glas-szene glas-szene-${id}`, reactive: true});
+        const card = new St.BoxLayout({orientation: V, style_class: `glass-scene glass-scene-${id}`, reactive: true});
         this._cards.set(id, card);
-        (id === 'uhr' || id === 'musik' ? this._back : this._still).add_child(card);
+        (id === 'clock' || id === 'music' ? this._back : this._still).add_child(card);
         for (const what of ['notify::size', 'notify::visible', 'destroy'])
             card.connect(what, () => this._off || this._cut.moved());
         let start = null;
@@ -469,7 +469,7 @@ export class Widgets {
             const moved = start[4], at = start.slice(0, 2), m = Main.layoutManager.primaryMonitor;
             end();
             if (moved) {
-                this._config.szene[id] = [card.x - m.x, card.y - m.y];
+                this._config.scene[id] = [card.x - m.x, card.y - m.y];
                 this._save();
                 this._layer(id, card);
             } else {
@@ -477,7 +477,7 @@ export class Widgets {
             }
             return Clutter.EVENT_STOP;
         });
-        if (id === 'uhr')
+        if (id === 'clock')
             card.connect('scroll-event', (_a, event) => this._wind({[Clutter.ScrollDirection.UP]: TIMER_STEP, [Clutter.ScrollDirection.DOWN]: -TIMER_STEP}[event.get_scroll_direction()]));
         card.connect('destroy', end);
         if (MORE[id]) {
@@ -493,10 +493,10 @@ export class Widgets {
             this._makeMore(id, card);
             return;
         }
-        ({uhr: () => this._time(true), wetter: () => this._weather(), kalender: () => this._time(true), limits: () => this._fillLimits(),
-            mond: () => card.add_child(moon(230)), musik: () => this._makeMusic(card),
-            server: () => this._server(), speicher: () => this._disks(), netz: () => this._makeNet(card),
-            stadt: () => this._makeCity(card), countdown: () => this._countdown(), aufgaben: () => this._tasks()})[id]();
+        ({clock: () => this._time(true), weather: () => this._weather(), calendar: () => this._time(true), limits: () => this._fillLimits(),
+            moon: () => card.add_child(moon(230)), music: () => this._makeMusic(card),
+            server: () => this._server(), storage: () => this._disks(), network: () => this._makeNet(card),
+            city: () => this._makeCity(card), countdown: () => this._countdown(), tasks: () => this._tasks()})[id]();
     }
 
     _click(id, x, y) {
@@ -509,8 +509,8 @@ export class Widgets {
             this._refresh(id);
             return;
         }
-        if (id === 'musik') {
-            const player = this._insel()?._player;
+        if (id === 'music') {
+            const player = this._island()?._player;
             this._buttons?.find(([icon]) => hit(icon))?.[1](player);
             return;
         }
@@ -518,19 +518,19 @@ export class Widgets {
             Gio.AppInfo.launch_default_for_uri('http://localhost:8096/', global.create_app_launch_context(0, -1));
             return;
         }
-        if (id === 'speicher' || id === 'netz') {
-            Shell.AppSystem.get_default().lookup_app(id === 'netz' ? 'org.gnome.SystemMonitor.desktop' : 'org.gnome.baobab.desktop')?.activate();
+        if (id === 'storage' || id === 'network') {
+            Shell.AppSystem.get_default().lookup_app(id === 'network' ? 'org.gnome.SystemMonitor.desktop' : 'org.gnome.baobab.desktop')?.activate();
             return;
         }
-        if (id === 'aufgaben') {
+        if (id === 'tasks') {
             const i = this._cards.get(id).get_children().findIndex(hit);
-            const task = this._config.aufgaben?.[i];
+            const task = this._config.tasks?.[i];
             if (task)
                 this._toggle(task);
             else
                 this._ask('New task', 'What needs to be done?', text => {
                     if (text) {
-                        this._config.aufgaben = [...this._config.aufgaben ?? [], {text}];
+                        this._config.tasks = [...this._config.tasks ?? [], {text}];
                         this._save();
                         this._tasks();
                     }
@@ -541,19 +541,19 @@ export class Widgets {
             this._fireworks(5);
             return;
         }
-        if (id === 'mond') {
+        if (id === 'moon') {
             this._shootingStar();
             return;
         }
-        if (id === 'stadt') {
+        if (id === 'city') {
             Shell.AppSystem.get_default().lookup_app('org.gnome.SystemMonitor.desktop')?.activate();
             return;
         }
-        if (id === 'uhr' && this._alarm)
+        if (id === 'clock' && this._alarm)
             this._stopTimer();
-        else if (id === 'uhr')
+        else if (id === 'clock')
             Main.panel.statusArea.dateMenu?.menu.toggle();
-        else if (id === 'wetter')
+        else if (id === 'weather')
             Shell.AppSystem.get_default().lookup_app('org.gnome.Weather.desktop')?.activate();
         else if (id === 'limits')
             Gio.AppInfo.launch_default_for_uri('https://claude.ai/settings/usage', global.create_app_launch_context(0, -1));
@@ -596,9 +596,9 @@ export class Widgets {
         this._subtitle();
     }
 
-    // Zeile unter der Uhr: Datum, laufender Timer oder der naechste Termin von heute
+    // Line below the clock: date, running timer or today's next event
     _subtitle() {
-        const line = this._cards.get('uhr')?.get_child_at_index(1);
+        const line = this._cards.get('clock')?.get_child_at_index(1);
         if (!line)
             return;
         const now = new Date(), parts = [day(now, {weekday: 'long', day: 'numeric', month: 'long'})];
@@ -617,14 +617,14 @@ export class Widgets {
             line.text = text;
     }
 
-    // ---------------------------------------------------------------- Himmel: kurzlebige Lichter hinter der Figur
+    // ---------------------------------------------------------------- Sky: short-lived lights behind the figure
     _sky(ms, height) {
         const m = Main.layoutManager.primaryMonitor, sky = new Clutter.Actor({x: m.x, y: m.y, width: m.width, height: m.height * height, clip_to_allocation: true});
         const rect = {x: 0, y: 0, width: m.width, height: m.height * height, fade: null};
-        this._back.insert_child_at_index(sky, 0);   // hinter Uhr und Schrift
+        this._back.insert_child_at_index(sky, 0);   // behind clock and text
         this._extra.add(rect);
         this._cut.moved();
-        this._later(`himmel-${this._skies = (this._skies ?? 0) + 1}`, ms, () => {
+        this._later(`sky-${this._skies = (this._skies ?? 0) + 1}`, ms, () => {
             this._extra.delete(rect);
             this._cut.moved();
             sky.destroy();
@@ -632,13 +632,13 @@ export class Widgets {
         return sky;
     }
 
-    // Neue Benachrichtigung: eine Sternschnuppe zieht hinter ihr vorbei
+    // New notification: a shooting star passes behind the figure
     _shootingStar() {
         if (this._off || !this._root.visible || this._star)
             return;
         this._star = true;
         this._later('stern', 1500, () => (this._star = false));
-        const sky = this._sky(1400, 0.6), k = sky.width / 2560, star = new St.Widget({style_class: 'glas-szene-stern', x: 2380 * k, y: (40 + Math.random() * 120) * k, opacity: 0});
+        const sky = this._sky(1400, 0.6), k = sky.width / 2560, star = new St.Widget({style_class: 'glass-scene-star', x: 2380 * k, y: (40 + Math.random() * 120) * k, opacity: 0});
         star.set_pivot_point(0, 0.5);
         star.rotation_angle_z = -17;
         sky.add_child(star);
@@ -661,15 +661,15 @@ export class Widgets {
         });
     }
 
-    // Feuerwerk ueber der Stadt
+    // Fireworks above the city
     _fireworks(count) {
         if (this._off || !this._root.visible || this._show)
             return;
         this._show = true;
         const every = 420, sky = this._sky(count * every + 2300, 0.75), k = sky.width / 2560;
-        this._later('feuerwerk-ende', count * every + 2400, () => (this._show = false));
+        this._later('fireworks-end', count * every + 2400, () => (this._show = false));
         for (let i = 0; i < count; i++)
-            this._later(`feuerwerk-${i}`, 1 + i * every, () => this._burst(sky, (1450 + Math.random() * 850) * k, (150 + Math.random() * 420) * k, k));
+            this._later(`fireworks-${i}`, 1 + i * every, () => this._burst(sky, (1450 + Math.random() * 850) * k, (150 + Math.random() * 420) * k, k));
     }
 
     _burst(sky, x, y, k) {
@@ -677,7 +677,7 @@ export class Widgets {
         sky.add_child(up);
         up.ease({y, duration: 620, mode: Clutter.AnimationMode.EASE_OUT_QUAD, onComplete: () => {
             up.destroy();
-            // Jede Explosion wird nur zweimal gemalt (aussen, innen) und dann vergroessert und ausgeblendet
+            // Every explosion is only painted twice (outside, inside) and then enlarged and faded out
             for (const [reach, n, time] of [[(190 + Math.random() * 110) * k, 46, 1500], [120 * k, 26, 1150]]) {
                 const size = Math.ceil(reach * 2), area = new St.DrawingArea({width: size, height: size, x: x - reach, y: y - reach, scale_x: 0.08, scale_y: 0.08});
                 area.set_pivot_point(0.5, 0.5);
@@ -716,11 +716,11 @@ export class Widgets {
         cr.$dispose();
     }
 
-    // ---------------------------------------------------------------- Stadt: Fenster leuchten mit der Auslastung
+    // ---------------------------------------------------------------- City: windows light up with the load
     _makeCity(card) {
         const box = new St.Widget({width: 620, height: 486});
         this._load = {};
-        this._windows = new St.DrawingArea({width: 174, height: 162, scale_x: 3, scale_y: 3});   // klein gemalt und vergroessert, so unscharf wie die Stadt
+        this._windows = new St.DrawingArea({width: 174, height: 162, scale_x: 3, scale_y: 3});   // painted small and enlarged, as blurry as the city
         this._windows.connect('repaint', area => {
             const cr = area.get_context();
             cr.scale(1 / 3, 1 / 3);
@@ -728,7 +728,7 @@ export class Widgets {
                 const load = this._load[t.id] ?? 0, cols = Math.floor(t.w / 15), rows = Math.floor(t.h / 14);
                 for (let r = 0; r < rows; r++) {
                     for (let c = 0; c < cols; c++) {
-                        // jedes Fenster hat seine feste Schwelle: unten zuerst, dazwischen bleibt mal eins dunkel
+                        // every window has its fixed threshold: bottom first, one in between stays dark now and then
                         const noise = Math.abs(Math.sin((r * 12.99 + c * 78.23 + t.x) * 43.7)) % 1;
                         if ((r + 0.5 + (noise - 0.5) * 7) / rows * 100 > load || noise < 0.16)
                             continue;
@@ -748,12 +748,12 @@ export class Widgets {
         this._signs = {};
         for (const t of TOWERS) {
             const text = this._signs[t.id] = label('', '', {x_align: Clutter.ActorAlign.CENTER, x_expand: true});
-            const sign = new St.Bin({child: text, style_class: `glas-szene-schild ${t.id}`, x: t.x + t.w / 2 - 62 + (t.dx ?? 0), y: t.sign - 6, width: 124});
+            const sign = new St.Bin({child: text, style_class: `glass-scene-sign ${t.id}`, x: t.x + t.w / 2 - 62 + (t.dx ?? 0), y: t.sign - 6, width: 124});
             box.add_child(sign);
         }
         card.add_child(box);
         card.connect('destroy', () => (this._windows = this._signs = null));
-        this._cityLoad(this._leiste()?._value);
+        this._cityLoad(this._topBar()?._value);
     }
 
     _cityLoad(v) {
@@ -773,8 +773,8 @@ export class Widgets {
             this._windows.queue_repaint();
     }
 
-    // ---------------------------------------------------------------- Server: Dienste und Container
-    // Liest nur die offenen Zaehler des Kernels. Dafuer ist weder root noch die Docker-Gruppe noetig.
+    // ---------------------------------------------------------------- Server: services and containers
+    // Only reads the open counters of the kernel. That needs neither root nor the docker group.
     _server() {
         const card = this._cards.get('server');
         if (!card || this._off)
@@ -805,7 +805,7 @@ export class Widgets {
             u.on = Number.isFinite(used);
             if (!u.on) {
                 u.last = null;
-                // ein neu gestarteter Container bekommt eine neue Kennung, der alte Eintrag geht dann weg
+                // a restarted container gets a new id, the old entry goes away then
                 if (u.docker && [...this._units].some(([o, v]) => o !== id && v.docker && v.name === u.name && v.on))
                     this._units.delete(id);
                 continue;
@@ -820,37 +820,37 @@ export class Widgets {
         if (card.get_n_children() !== this._units.size || !this._units.size) {
             card.destroy_all_children();
             if (!this._units.size)
-                card.add_child(label('No services running', 'glas-szene-klein'));
+                card.add_child(label('No services running', 'glass-scene-small'));
             for (const u of this._units.values()) {
-                const row = new St.BoxLayout({style_class: 'glas-szene-dienst'});
+                const row = new St.BoxLayout({style_class: 'glass-scene-service'});
                 u.dot = new St.Widget({...middle});
-                u.text = label('', 'glas-szene-klein', {...middle, width: 52});
+                u.text = label('', 'glass-scene-small', {...middle, width: 52});
                 u.text.clutter_text.set({x_align: Clutter.ActorAlign.END});
-                u.use = label('', 'glas-szene-klein hell', {...middle, width: 44});
+                u.use = label('', 'glass-scene-small bright', {...middle, width: 44});
                 u.graph = graph(34, 20, () => [[u.history, [0.62, 0.85, 1], 20]]);
                 row.add_child(u.dot);
-                row.add_child(label(u.name, 'glas-szene-klein hell', {...middle, width: 60}));
+                row.add_child(label(u.name, 'glass-scene-small bright', {...middle, width: 60}));
                 [u.graph, u.use, u.text].forEach(a => row.add_child(a));
                 card.add_child(row);
             }
         }
         for (const u of this._units.values()) {
-            u.dot.style_class = `glas-szene-punkt ${!u.on ? 'aus' : u.busy ? 'aktiv' : 'an'}`;
+            u.dot.style_class = `glass-scene-dot ${!u.on ? 'off' : u.busy ? 'current' : 'on'}`;
             u.use.text = !u.on ? 'off' : `${u.cpu < 10 ? u.cpu.toFixed(1) : Math.round(u.cpu)} %`;
             u.text.text = !u.on ? '' : u.busy ? 'transcode' : size(u.memory);
             u.graph.queue_repaint();
         }
     }
 
-    // ---------------------------------------------------------------- Speicherplatz
+    // ---------------------------------------------------------------- Storage
     async _disks() {
-        const card = this._cards.get('speicher');
+        const card = this._cards.get('storage');
         if (!card || this._off)
             return;
-        this._later('speicher', DISK_EVERY * 1000, () => this._disks());
+        this._later('storage', DISK_EVERY * 1000, () => this._disks());
         const seen = new Set(), mounts = read('/proc/mounts').split('\n').map(l => l.split(' '))
             .filter(([dev, path]) => dev.startsWith('/dev/') && !/^\/(boot|efi|var\/lib|snap|run\/(?!media))/.test(path) && !seen.has(dev) && seen.add(dev)).slice(0, 4);
-        // asynchron, damit eine haengende Platte nie die Oberflaeche anhaelt
+        // asynchronous, so a hanging disk never freezes the interface
         const list = (await Promise.all(mounts.map(([, path]) => new Promise(resolve => Gio.File.new_for_path(path).query_filesystem_info_async('filesystem::size,filesystem::free', GLib.PRIORITY_LOW, this._cancel, (f, r) => {
             try {
                 const info = f.query_filesystem_info_finish(r);
@@ -859,29 +859,29 @@ export class Widgets {
                 resolve(null);
             }
         }))))).filter(d => d?.all);
-        if (this._off || this._cards.get('speicher') !== card)
+        if (this._off || this._cards.get('storage') !== card)
             return;
         card.destroy_all_children();
         for (const d of list) {
-            const p = 100 * (1 - d.free / d.all), row = new St.BoxLayout({orientation: V, style_class: 'glas-szene-wert'}), head = new St.BoxLayout();
-            head.add_child(label(d.name, 'glas-szene-klein hell', {x_expand: true}));
-            head.add_child(label(`${size(d.free)} free`, 'glas-szene-klein'));
+            const p = 100 * (1 - d.free / d.all), row = new St.BoxLayout({orientation: V, style_class: 'glass-scene-value'}), head = new St.BoxLayout();
+            head.add_child(label(d.name, 'glass-scene-small bright', {x_expand: true}));
+            head.add_child(label(`${size(d.free)} free`, 'glass-scene-small'));
             row.add_child(head);
-            row.add_child(tube(234, p, p >= 92 ? ' voll' : p >= 80 ? ' mittel' : ''));
+            row.add_child(tube(234, p, p >= 92 ? ' full' : p >= 80 ? ' medium' : ''));
             card.add_child(row);
         }
     }
 
-    // ---------------------------------------------------------------- Netzwerk
+    // ---------------------------------------------------------------- Network
     _makeNet(card) {
         const head = new St.BoxLayout();
-        this._netText = [label('', 'glas-szene-klein hell', {x_expand: true}), label('', 'glas-szene-klein')];
+        this._netText = [label('', 'glass-scene-small bright', {x_expand: true}), label('', 'glass-scene-small')];
         this._netText.forEach(l => head.add_child(l));
         this._wave = graph(270, 64, () => [[this._hist.down ?? [], [0.55, 0.82, 1], 200000], [this._hist.up ?? [], [1, 0.72, 0.85], 200000]]);
         card.add_child(head);
         card.add_child(this._wave);
         card.connect('destroy', () => (this._wave = this._netText = null));
-        this._net(this._leiste()?._value);
+        this._net(this._topBar()?._value);
     }
 
     _net(v) {
@@ -896,16 +896,16 @@ export class Widgets {
         this._wave.queue_repaint();
     }
 
-    // ---------------------------------------------------------------- Countdown: Neujahr oder ein eigener Tag
+    // ---------------------------------------------------------------- Countdown: New Year or a day of your own
     _countdown() {
         const card = this._cards.get('countdown');
         if (!card)
             return;
         const now = new Date(), midnight = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
-        const own = this._config.ziel, first = now.getMonth() === 0 && now.getDate() === 1;
+        const own = this._config.goal, first = now.getMonth() === 0 && now.getDate() === 1;
         const at = own ? new Date(own.at) : new Date(now.getFullYear() + (first ? 0 : 1), 0, 1), left = at - now;
-        if (own && left < -86400000) {   // vorbei: wieder Neujahr
-            this._config.ziel = null;
+        if (own && left < -86400000) {   // over: New Year again
+            this._config.goal = null;
             this._save();
             this._countdown();
             return;
@@ -913,8 +913,8 @@ export class Widgets {
         const name = own?.name ?? 'New Year', days = Math.round((midnight(at) - midnight(now)) / 86400000), s = Math.ceil(left / 1000), two = n => `${n}`.padStart(2, '0');
         const big = left <= 0 ? own ? 'Today' : `${now.getFullYear()}` : left < 86400000 ? `${Math.floor(s / 3600)}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}` : `${days} days`;
         if (!card.get_n_children()) {
-            card.add_child(label('', 'glas-szene-tagezahl'));
-            card.add_child(label('', 'glas-szene-text'));
+            card.add_child(label('', 'glass-scene-dayszahl'));
+            card.add_child(label('', 'glass-scene-text'));
         }
         const [a, b] = card.get_children();
         a.text = big;
@@ -934,56 +934,56 @@ export class Widgets {
                 Main.notify('Countdown', 'Write a name and a future date, for example: Birthday 2027-03-14');
                 return;
             }
-            this._config.ziel = text ? {name: text.replace(all, '').trim() || 'the day', at: +at} : null;
+            this._config.goal = text ? {name: text.replace(all, '').trim() || 'the day', at: +at} : null;
             this._save();
             this._countdown();
         });
     }
 
-    // ---------------------------------------------------------------- Aufgaben
+    // ---------------------------------------------------------------- Tasks
     _tasks() {
-        const card = this._cards.get('aufgaben');
+        const card = this._cards.get('tasks');
         if (!card)
             return;
         card.destroy_all_children();
         const middle = {y_align: Clutter.ActorAlign.CENTER};
-        for (const task of this._config.aufgaben ?? []) {
-            const row = new St.BoxLayout({style_class: `glas-szene-aufgabe${task.fertig ? ' fertig' : ''}`});
-            row.add_child(new St.Icon({icon_name: task.fertig ? 'object-select-symbolic' : 'radio-symbolic', icon_size: 16, ...middle}));
-            const text = label(task.text, 'glas-szene-aufgabentext', middle);
+        for (const task of this._config.tasks ?? []) {
+            const row = new St.BoxLayout({style_class: `glass-scene-task${task.done ? ' done' : ''}`});
+            row.add_child(new St.Icon({icon_name: task.done ? 'object-select-symbolic' : 'radio-symbolic', icon_size: 16, ...middle}));
+            const text = label(task.text, 'glass-scene-tasktext', middle);
             text.clutter_text.set({ellipsize: 3, use_markup: false});
             row.add_child(text);
             card.add_child(row);
         }
-        const add = new St.BoxLayout({style_class: 'glas-szene-aufgabe neu'});
+        const add = new St.BoxLayout({style_class: 'glass-scene-task new'});
         add.add_child(new St.Icon({icon_name: 'list-add-symbolic', icon_size: 16, ...middle}));
-        add.add_child(label('Add a task', 'glas-szene-aufgabentext', middle));
+        add.add_child(label('Add a task', 'glass-scene-tasktext', middle));
         card.add_child(add);
     }
 
-    // Abhaken, nach kurzer Zeit verschwindet die Aufgabe. Noch ein Klick davor holt sie zurueck
+    // Check off, the task disappears after a short time. Another click before that brings it back
     _toggle(task) {
-        task.fertig = !task.fertig;
+        task.done = !task.done;
         this._save();
         this._tasks();
-        this._later('aufgaben', 4000, () => {
-            this._config.aufgaben = this._config.aufgaben.filter(t => !t.fertig);
+        this._later('tasks', 4000, () => {
+            this._config.tasks = this._config.tasks.filter(t => !t.done);
             this._save();
             this._tasks();
         });
     }
 
-    // ---------------------------------------------------------------- Musik: Lichter, die sich im Wasser spiegeln
+    // ---------------------------------------------------------------- Music: lights that mirror in the water
     _makeMusic(card) {
-        const head = new St.BoxLayout({style_class: 'glas-szene-musikzeile', x_align: Clutter.ActorAlign.START}), middle = {y_align: Clutter.ActorAlign.CENTER};
-        this._song = label('', 'glas-szene-lied', middle);
+        const head = new St.BoxLayout({style_class: 'glass-scene-musicrow', x_align: Clutter.ActorAlign.START}), middle = {y_align: Clutter.ActorAlign.CENTER};
+        this._song = label('', 'glass-scene-song', middle);
         this._buttons = [['media-skip-backward', p => p?.previous()], ['media-playback-pause', p => p?.playPause()], ['media-skip-forward', p => p?.next()]].map(([name, act]) =>
-            [new St.Icon({icon_name: `${name}-symbolic`, icon_size: 18, style_class: 'glas-szene-taste', ...middle}), act]);
+            [new St.Icon({icon_name: `${name}-symbolic`, icon_size: 18, style_class: 'glass-scene-key', ...middle}), act]);
         this._buttons.forEach(([icon]) => head.add_child(icon));
         head.add_child(this._song);
-        this._lights = new St.BoxLayout({style_class: 'glas-szene-lichter'});
+        this._lights = new St.BoxLayout({style_class: 'glass-scene-lights'});
         for (let i = 0; i < BANDS; i++) {
-            const bar = new St.Widget({style_class: 'glas-szene-licht', scale_y: 0});
+            const bar = new St.Widget({style_class: 'glass-scene-light', scale_y: 0});
             bar.set_pivot_point(0.5, 0);
             this._lights.add_child(bar);
         }
@@ -995,7 +995,7 @@ export class Widgets {
     }
 
     _levels(values, player) {
-        const card = this._cards.get('musik');
+        const card = this._cards.get('music');
         if (!card || !this._lights || this._off)
             return;
         const on = Boolean(values);
@@ -1038,7 +1038,7 @@ export class Widgets {
         return menu;
     }
 
-    // Kleines Eingabefeld am Mauszeiger
+    // Small input field at the mouse pointer
     _ask(title, hint, done) {
         const menu = this._newMenu();
         menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem(title));
@@ -1057,33 +1057,33 @@ export class Widgets {
     }
 
     _switch(id, on) {
-        this._config.an = this._config.an.filter(a => a !== id);
+        this._config.on = this._config.on.filter(a => a !== id);
         if (on) {
-            this._config.an.push(id);
+            this._config.on.push(id);
             this._make(id);
             const home = (ITEMS[id] ?? MORE[id]).at, monitor = Main.layoutManager.primaryMonitor, k = monitor.width / 2560;
-            // ist der angestammte Platz belegt, einen freien suchen
-            if (home && !['uhr', 'mond', 'stadt'].includes(id) && !this._empty(id, home[0] * k, home[1] * monitor.height / 1440, monitor)) {
+            // if the usual place is taken, look for a free one
+            if (home && !['clock', 'moon', 'city'].includes(id) && !this._empty(id, home[0] * k, home[1] * monitor.height / 1440, monitor)) {
                 const [x, y] = this._free(id, monitor, k);
-                this._config.szene[id] = [x - monitor.x, y - monitor.y];
+                this._config.scene[id] = [x - monitor.x, y - monitor.y];
             }
-            if (id === 'wetter' || (MORE[id]?.src === 'wetter' && !this._forecast))
+            if (id === 'weather' || (MORE[id]?.src === 'weather' && !this._forecast))
                 this._weather();
             this._place();
             const card = this._cards.get(id), m = Main.layoutManager.primaryMonitor;
-            if (MORE[id] && !MORE[id].at)   // gefundenen Platz merken, sonst wandert es beim naechsten Start
-                this._config.szene[id] = [card.x - m.x, card.y - m.y];
+            if (MORE[id] && !MORE[id].at)   // remember the place that was found, otherwise it moves at the next start
+                this._config.scene[id] = [card.x - m.x, card.y - m.y];
         } else {
             this._cards.get(id)?.destroy();
             this._cards.delete(id);
-            delete this._config.szene[id];
+            delete this._config.scene[id];
         }
         this._save();
     }
 
     _openMenu() {
         const menu = this._newMenu();
-        menu.actor.style = `max-height: ${Math.round(Main.layoutManager.primaryMonitor.height * 0.48)}px;`;   // lange Gruppen rollen
+        menu.actor.style = `max-height: ${Math.round(Main.layoutManager.primaryMonitor.height * 0.48)}px;`;   // scroll long groups
         const all = {Main: Object.entries(ITEMS)};
         GROUPS.forEach(g => (all[g] = Object.entries(MORE).filter(([, d]) => d.group === g)));
         for (const [group, list] of Object.entries(all)) {
@@ -1091,7 +1091,7 @@ export class Widgets {
             const sub = new PopupMenu.PopupSubMenuMenuItem(count());
             for (const [id, {name}] of list) {
                 const item = new PopupMenu.PopupSwitchMenuItem(name, this._cards.has(id));
-                item.activate = () => item.toggle();   // Menue bleibt offen, damit man mehrere waehlen kann
+                item.activate = () => item.toggle();   // The menu stays open so several can be chosen
                 item.connect('toggled', (_i, on) => {
                     this._switch(id, on);
                     sub.label.text = count();
@@ -1102,7 +1102,7 @@ export class Widgets {
         }
         menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem('Weather city'));
         const item = new PopupMenu.PopupBaseMenuItem({activate: false});
-        const entry = new St.Entry({text: this._config.ort?.name ?? '', hint_text: 'Your city', x_expand: true, can_focus: true});
+        const entry = new St.Entry({text: this._config.town?.name ?? '', hint_text: 'Your city', x_expand: true, can_focus: true});
         item.add_child(entry);
         item.connect('notify::active', () => item.active && entry.grab_key_focus());
         entry.clutter_text.connect('activate', () => {
@@ -1115,19 +1115,19 @@ export class Widgets {
         menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
         const reset = new PopupMenu.PopupMenuItem('Reset positions');
         reset.connect('activate', () => {
-            this._config.szene = {};
+            this._config.scene = {};
             this._save();
             this._cards.forEach(card => (card._placed = false));
             this._place();
         });
         menu.addMenuItem(reset);
         const date = new PopupMenu.PopupMenuItem('Set countdown…');
-        date.connect('activate', () => this._later('datum', 450, () => this._askCountdown()));
+        date.connect('activate', () => this._later('date', 450, () => this._askCountdown()));
         menu.addMenuItem(date);
         menu.open(BoxPointer.PopupAnimation.FULL);
     }
 
-    // ---------------------------------------------------------------- Uhr und Kalender
+    // ---------------------------------------------------------------- Clock and calendar
     _time(force) {
         const now = new Date();
         const minute = Math.floor(now / 60000);
@@ -1135,43 +1135,43 @@ export class Widgets {
             return;
         this._minute = minute;
         this._countdown();
-        const clock = this._cards.get('uhr');
+        const clock = this._cards.get('clock');
         if (clock) {
             if (!clock.get_n_children()) {
                 const time = new St.Widget({x_align: Clutter.ActorAlign.START});
-                time.add_effect(this._digits = new GlasText(300, 800, -9));
+                time.add_effect(this._digits = new GlassText(300, 800, -9));
                 clock.add_child(time);
-                clock.add_child(label('', 'glas-szene-datum'));
+                clock.add_child(label('', 'glass-scene-date'));
             }
             this._digits.setText(now.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}), clock.get_theme_node().get_font().get_family());
             this._subtitle();
         }
         if (now.getHours() === 0 && now.getMinutes() === 0)
-            this._cards.get('mond')?.get_first_child()?.queue_repaint();
-        const cal = this._cards.get('kalender');
+            this._cards.get('moon')?.get_first_child()?.queue_repaint();
+        const cal = this._cards.get('calendar');
         if (!cal || (cal.get_n_children() && this._day === now.toDateString()))
             return;
         this._day = now.toDateString();
         cal.destroy_all_children();
-        cal.add_child(label(day(now, {month: 'long', year: 'numeric'}), 'glas-szene-konto'));
+        cal.add_child(label(day(now, {month: 'long', year: 'numeric'}), 'glass-scene-account'));
         const first = new Date(now.getFullYear(), now.getMonth(), 1);
         const start = new Date(first);
         start.setDate(1 - (first.getDay() + 6) % 7);
         const line = cells => {
             const row = new St.BoxLayout({x_expand: true});
-            cells.forEach(([text, style]) => row.add_child(new St.Bin({x_expand: true, child: label(text, `glas-widget-tag ${style}`)})));
+            cells.forEach(([text, style]) => row.add_child(new St.Bin({x_expand: true, child: label(text, `glass-widget-day ${style}`)})));
             cal.add_child(row);
         };
-        line(['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map(d => [d, 'kopf']));
+        line(['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map(d => [d, 'head']));
         for (let w = 0; w < 6; w++) {
             const days = [...Array(7).keys()].map(i => new Date(start.getFullYear(), start.getMonth(), start.getDate() + w * 7 + i));
             if (w && days[0].getMonth() !== now.getMonth())
                 break;
-            line(days.map(d => [`${d.getDate()}`, d.toDateString() === this._day ? 'heute' : d.getMonth() === now.getMonth() ? '' : 'fremd']));
+            line(days.map(d => [`${d.getDate()}`, d.toDateString() === this._day ? 'today' : d.getMonth() === now.getMonth() ? '' : 'other']));
         }
     }
 
-    // ---------------------------------------------------------------- Wetter
+    // ---------------------------------------------------------------- Weather
     _get(url) {
         this._session ??= new Soup.Session({timeout: 15});
         const message = Soup.Message.new('GET', url);
@@ -1196,7 +1196,7 @@ export class Widgets {
                 Main.notify('Weather', `City “${text}” not found.`);
                 return;
             }
-            this._config.ort = {name: hit.name, lat: hit.latitude, lon: hit.longitude};
+            this._config.town = {name: hit.name, lat: hit.latitude, lon: hit.longitude};
             this._save();
             this._weather();
         } catch (e) {
@@ -1206,25 +1206,25 @@ export class Widgets {
     }
 
     async _weather() {
-        const card = this._cards.get('wetter'), {ort} = this._config;
-        if (this._off || (!card && ![...this._cards.keys()].some(id => MORE[id]?.src === 'wetter')))
+        const card = this._cards.get('weather'), {town} = this._config;
+        if (this._off || (!card && ![...this._cards.keys()].some(id => MORE[id]?.src === 'weather')))
             return;
-        if (!ort) {
+        if (!town) {
             if (!card)
                 return;
             card.destroy_all_children();
-            card.add_child(label('Weather', 'glas-szene-konto'));
-            card.add_child(label('Right-click to set your city', 'glas-szene-klein'));
+            card.add_child(label('Weather', 'glass-scene-account'));
+            card.add_child(label('Right-click to set your city', 'glass-scene-small'));
             return;
         }
         this._later('weather', WEATHER_EVERY * 1000, () => this._weather());
         let w;
         try {
-            w = await this._get(`https://api.open-meteo.com/v1/forecast?latitude=${ort.lat}&longitude=${ort.lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,relative_humidity_2m,surface_pressure&hourly=temperature_2m,precipitation_probability&daily=uv_index_max,weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto&forecast_days=5`);
+            w = await this._get(`https://api.open-meteo.com/v1/forecast?latitude=${town.lat}&longitude=${town.lon}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,relative_humidity_2m,surface_pressure&hourly=temperature_2m,precipitation_probability&daily=uv_index_max,weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto&forecast_days=5`);
         } catch {
             if (!this._off && card?.get_stage() && !card.get_n_children()) {
-                card.add_child(label(ort.name, 'glas-szene-konto'));
-                card.add_child(label('Weather is unavailable right now', 'glas-szene-klein'));
+                card.add_child(label(town.name, 'glass-scene-account'));
+                card.add_child(label('Weather is unavailable right now', 'glass-scene-small'));
             }
             if (!this._off)
                 this._later('weather', 120000, () => this._weather());
@@ -1233,24 +1233,24 @@ export class Widgets {
         if (this._off)
             return;
         this._forecast = w;
-        this._changed('wetter');
-        if (!card || this._cards.get('wetter') !== card)
+        this._changed('weather');
+        if (!card || this._cards.get('weather') !== card)
             return;
         const text = icon(w.current.weather_code)[1], round = Math.round, middle = {y_align: Clutter.ActorAlign.CENTER};
         card.destroy_all_children();
-        // naechster Sonnenauf- oder -untergang, Zeiten kommen in Ortszeit
+        // next sunrise or sunset, times are in local time
         const clock = w.current.time, sun = [...w.daily.sunrise.map(t => ['Sunrise', t]), ...w.daily.sunset.map(t => ['Sunset', t])].filter(([, t]) => t > clock).sort((a, b) => a[1] < b[1] ? -1 : 1)[0];
-        const row = new St.BoxLayout({style_class: 'glas-szene-reihe'});
+        const row = new St.BoxLayout({style_class: 'glass-scene-row'});
         row.add_child(weatherIcon(w.current.weather_code, 34, middle));
-        row.add_child(label(`${round(w.current.temperature_2m)}°`, 'glas-szene-grad', middle));
-        row.add_child(label(`${text}, feels like ${round(w.current.apparent_temperature)}°\n${ort.name}${sun ? `   ·   ${sun[0]} ${sun[1].slice(11)}` : ''}`, 'glas-szene-text', middle));
+        row.add_child(label(`${round(w.current.temperature_2m)}°`, 'glass-scene-degrees', middle));
+        row.add_child(label(`${text}, feels like ${round(w.current.apparent_temperature)}°\n${town.name}${sun ? `   ·   ${sun[0]} ${sun[1].slice(11)}` : ''}`, 'glass-scene-text', middle));
         card.add_child(row);
-        const days = new St.BoxLayout({style_class: 'glas-szene-tage'});
+        const days = new St.BoxLayout({style_class: 'glass-scene-days'});
         w.daily.time.slice(1).forEach((d, i) => {
-            const box = new St.BoxLayout({style_class: 'glas-szene-tag'});
-            box.add_child(label(day(new Date(`${d}T12:00`), {weekday: 'short'}), 'glas-szene-klein', middle));
+            const box = new St.BoxLayout({style_class: 'glass-scene-day'});
+            box.add_child(label(day(new Date(`${d}T12:00`), {weekday: 'short'}), 'glass-scene-small', middle));
             box.add_child(weatherIcon(w.daily.weather_code[i + 1], 16, middle));
-            box.add_child(label(`${round(w.daily.temperature_2m_max[i + 1])}°`, 'glas-szene-klein hell', middle));
+            box.add_child(label(`${round(w.daily.temperature_2m_max[i + 1])}°`, 'glass-scene-small bright', middle));
             days.add_child(box);
         });
         card.add_child(days);
@@ -1265,21 +1265,21 @@ export class Widgets {
         const data = json(LIMITS);
         const groups = [['Claude', data?.claude], ['Codex', data?.codex]].filter(([, list]) => Array.isArray(list) && list.length);
         if (!groups.length) {
-            card.add_child(label('Claude and Codex', 'glas-szene-konto'));
-            card.add_child(label('Appears once Firefox has read your limits', 'glas-szene-klein'));
+            card.add_child(label('Claude and Codex', 'glass-scene-account'));
+            card.add_child(label('Appears once Firefox has read your limits', 'glass-scene-small'));
             return;
         }
         const short = n => ({'5 hours': '5 h', 'Week, all models': 'Week'})[n] ?? `${n}`.replace(/^Week, /, '');
         for (const [name, accounts] of groups) {
             for (const a of accounts) {
-                card.add_child(label(accounts.length > 1 ? `${name}  ${a.name}` : name, 'glas-szene-konto'));
-                const row = new St.BoxLayout({style_class: 'glas-szene-werte'});
-                for (const v of (a.werte ?? []).slice(0, 3)) {
-                    const over = v.neu && v.neu < Date.now();   // inzwischen zurueckgesetzt
-                    const p = over ? 0 : Math.max(0, Math.min(100, Number(v.prozent) || 0)), state = p >= 90 ? ' voll' : p >= 70 ? ' mittel' : '';
-                    const box = new St.BoxLayout({orientation: V, style_class: 'glas-szene-wert'}), d = new Date(v.neu ?? 0);
-                    const until = !over && v.neu && p >= 70 ? `  until ${d - Date.now() < 86400000 ? d.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}) : day(d, {weekday: 'short'})}` : '';
-                    box.add_child(label(`${short(v.name)}  ${Math.round(p)} %${until}`, 'glas-szene-klein hell'));
+                card.add_child(label(accounts.length > 1 ? `${name}  ${a.name}` : name, 'glass-scene-account'));
+                const row = new St.BoxLayout({style_class: 'glass-scene-values'});
+                for (const v of (a.values ?? []).slice(0, 3)) {
+                    const over = v.resets && v.resets < Date.now();   // reset in the meantime
+                    const p = over ? 0 : Math.max(0, Math.min(100, Number(v.percent) || 0)), state = p >= 90 ? ' full' : p >= 70 ? ' medium' : '';
+                    const box = new St.BoxLayout({orientation: V, style_class: 'glass-scene-value'}), d = new Date(v.resets ?? 0);
+                    const until = !over && v.resets && p >= 70 ? `  until ${d - Date.now() < 86400000 ? d.toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}) : day(d, {weekday: 'short'})}` : '';
+                    box.add_child(label(`${short(v.name)}  ${Math.round(p)} %${until}`, 'glass-scene-small bright'));
                     box.add_child(tube(LINE, p, state));
                     row.add_child(box);
                 }

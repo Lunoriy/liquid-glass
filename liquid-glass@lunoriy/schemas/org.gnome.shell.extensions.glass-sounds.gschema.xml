@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-  <schema id="org.gnome.shell.extensions.glas-sounds" path="/org/gnome/shell/extensions/glas-sounds/">
+  <schema id="org.gnome.shell.extensions.glass-sounds" path="/org/gnome/shell/extensions/glass-sounds/">
     <key name="soundboard" type="as"><default>['&lt;Super&gt;b']</default></key>
     <key name="soundboard-stop" type="as"><default>['&lt;Control&gt;&lt;Alt&gt;0']</default></key>
     <key name="sound-1" type="as"><default>['&lt;Control&gt;&lt;Alt&gt;1']</default></key>

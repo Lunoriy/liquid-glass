@@ -1,10 +1,10 @@
-// glas-hintergrund: Video als Desktop-Hintergrund mit moeglichst wenig Grafikspeicher.
-// Decodiert mit Vulkan Video und reicht die Bilder als dmabuf an den Compositor weiter: kein OpenGL, kein CUDA, keine Swapchain.
-// Erwartet H.264 (Annex B) aus umwandeln.sh: ein IDR-Bild am Anfang, danach nur P-Bilder mit einem Referenzbild.
-// Aufruf: glas-hintergrund video.h264 fps monitore [ton.pcm lautstaerke]
-// Das Video ist ein Graubild: oben die Helligkeit (w x h), darunter nebeneinander die Farbkanaele U und V (je w/2 x h/2).
-// So reichen drei Kopien in einkanalige Bilder. NVIDIAs EGL kann NV12 nicht als einzelne Ebenen importieren, YUV420 schon.
-// SIGUSR1 = Pause, SIGUSR2 = weiter, SIGHUP = auch weiter, wenn der Hintergrund selbst verdeckt ist (das Glas zeigt ihn dann noch)
+// glass-wallpaper: video as desktop wallpaper with as little video memory as possible.
+// Decodes with Vulkan Video and hands the frames to the compositor as dmabuf: no OpenGL, no CUDA, no swapchain.
+// Expects H.264 (Annex B) from convert.sh: one IDR frame at the start, then only P frames with one reference frame.
+// Usage: glass-wallpaper video.h264 fps monitors [audio.pcm volume]
+// The video is a gray picture: brightness on top (w x h), below it side by side the color channels U and V (w/2 x h/2 each).
+// That way three copies into single-channel images are enough. NVIDIA's EGL cannot import NV12 as separate planes, but YUV420 works.
+// SIGUSR1 = pause, SIGUSR2 = continue, SIGHUP = also continue when the wallpaper itself is covered (the glass still shows it then)
 #define _GNU_SOURCE
 #include <vulkan/vulkan.h>
 #include <wayland-client.h>
@@ -31,14 +31,14 @@
 #include "viewporter.h"
 #include "color-representation.h"
 
-#define DIE(...) do { fprintf(stderr, "glas-hintergrund: " __VA_ARGS__); fputc('\n', stderr); exit(1); } while (0)
+#define DIE(...) do { fprintf(stderr, "glass-wallpaper: " __VA_ARGS__); fputc('\n', stderr); exit(1); } while (0)
 #define VK(x) do { VkResult r_ = (x); if (r_ != VK_SUCCESS) DIE("%s: %d", #x, r_); } while (0)
 #define YU12 0x32315559
-#define OUT 3          // Bilder fuer den Compositor: eins sichtbar, eins unterwegs, eins in Arbeit
+#define OUT 3          // Frames for the compositor: one visible, one on its way, one in the works
 #define MAXMON 8
 #define MAXSLICE 16
 
-// ---------------------------------------------------------------- H.264 lesen
+// ---------------------------------------------------------------- Read H.264
 typedef struct { const uint8_t *d; size_t n, bit; } Bits;
 static uint32_t u(Bits *b, int n) { uint32_t v = 0; while (n--) { v = v << 1 | (b->bit / 8 < b->n ? b->d[b->bit / 8] >> (7 - b->bit % 8) & 1 : 0); b->bit++; } return v; }
 static uint32_t ue(Bits *b) { int z = 0; while (!u(b, 1) && z < 32) z++; return z ? (1u << z) - 1 + u(b, z) : 0; }
@@ -61,35 +61,35 @@ static void read_sps(Bits *b) {
     sps.seq_parameter_set_id = ue(b); sps.chroma_format_idc = STD_VIDEO_H264_CHROMA_FORMAT_IDC_420;
     if (sps.profile_idc >= 100) {
         sps.chroma_format_idc = ue(b); sps.bit_depth_luma_minus8 = ue(b); sps.bit_depth_chroma_minus8 = ue(b);
-        if (sps.chroma_format_idc != 1 || sps.bit_depth_luma_minus8 || sps.bit_depth_chroma_minus8) DIE("nur 8 Bit 4:2:0");
-        sps.flags.qpprime_y_zero_transform_bypass_flag = u(b, 1); if (u(b, 1)) DIE("Skalierungsmatrix nicht unterstuetzt");
+        if (sps.chroma_format_idc != 1 || sps.bit_depth_luma_minus8 || sps.bit_depth_chroma_minus8) DIE("only 8 bit 4:2:0");
+        sps.flags.qpprime_y_zero_transform_bypass_flag = u(b, 1); if (u(b, 1)) DIE("scaling matrix is not supported");
     }
     sps.log2_max_frame_num_minus4 = ue(b); sps.pic_order_cnt_type = ue(b);
-    if (sps.pic_order_cnt_type == 0) sps.log2_max_pic_order_cnt_lsb_minus4 = ue(b); else if (sps.pic_order_cnt_type == 1) DIE("POC-Typ 1");
-    sps.max_num_ref_frames = ue(b); if (sps.max_num_ref_frames > 1) DIE("mehr als ein Referenzbild, bitte mit umwandeln.sh vorbereiten");
+    if (sps.pic_order_cnt_type == 0) sps.log2_max_pic_order_cnt_lsb_minus4 = ue(b); else if (sps.pic_order_cnt_type == 1) DIE("POC type 1");
+    sps.max_num_ref_frames = ue(b); if (sps.max_num_ref_frames > 1) DIE("more than one reference frame, please prepare the video with convert.sh");
     sps.flags.gaps_in_frame_num_value_allowed_flag = u(b, 1);
     sps.pic_width_in_mbs_minus1 = ue(b); sps.pic_height_in_map_units_minus1 = ue(b);
-    if (!(sps.flags.frame_mbs_only_flag = u(b, 1))) DIE("Halbbilder nicht unterstuetzt");
+    if (!(sps.flags.frame_mbs_only_flag = u(b, 1))) DIE("interlaced video is not supported");
     sps.flags.direct_8x8_inference_flag = u(b, 1);
     if ((sps.flags.frame_cropping_flag = u(b, 1))) { sps.frame_crop_left_offset = ue(b); sps.frame_crop_right_offset = ue(b); sps.frame_crop_top_offset = ue(b); sps.frame_crop_bottom_offset = ue(b); }
     coded_w = (sps.pic_width_in_mbs_minus1 + 1) * 16; coded_h = (sps.pic_height_in_map_units_minus1 + 1) * 16;
     width = coded_w - 2 * (sps.frame_crop_left_offset + sps.frame_crop_right_offset); height = coded_h - 2 * (sps.frame_crop_top_offset + sps.frame_crop_bottom_offset);
-    if (width % 16 || height % 3) DIE("Video bitte mit umwandeln.sh vorbereiten"); height = height / 3 * 2;
+    if (width % 16 || height % 3) DIE("please prepare the video with convert.sh"); height = height / 3 * 2;
     have_sps = true;
 }
 static void read_pps(Bits *b) {
     pps.pic_parameter_set_id = ue(b); pps.seq_parameter_set_id = ue(b); pps.flags.entropy_coding_mode_flag = u(b, 1); pps.flags.bottom_field_pic_order_in_frame_present_flag = u(b, 1);
-    if (ue(b)) DIE("Slice-Gruppen nicht unterstuetzt");
+    if (ue(b)) DIE("slice groups are not supported");
     pps.num_ref_idx_l0_default_active_minus1 = ue(b); pps.num_ref_idx_l1_default_active_minus1 = ue(b);
     pps.flags.weighted_pred_flag = u(b, 1); pps.weighted_bipred_idc = u(b, 2); pps.pic_init_qp_minus26 = se(b); pps.pic_init_qs_minus26 = se(b); pps.chroma_qp_index_offset = se(b);
     pps.flags.deblocking_filter_control_present_flag = u(b, 1); pps.flags.constrained_intra_pred_flag = u(b, 1); pps.flags.redundant_pic_cnt_present_flag = u(b, 1);
     pps.second_chroma_qp_index_offset = pps.chroma_qp_index_offset;
     size_t end = b->n * 8; while (end && !(b->d[(end - 1) / 8] >> (7 - (end - 1) % 8) & 1)) end--;
-    if (b->bit + 1 < end) { pps.flags.transform_8x8_mode_flag = u(b, 1); if (u(b, 1)) DIE("Skalierungsmatrix nicht unterstuetzt"); pps.second_chroma_qp_index_offset = se(b); }
+    if (b->bit + 1 < end) { pps.flags.transform_8x8_mode_flag = u(b, 1); if (u(b, 1)) DIE("scaling matrix is not supported"); pps.second_chroma_qp_index_offset = se(b); }
     have_pps = true;
 }
 
-// Zerlegt die Datei. out == NULL: nur Groesse bestimmen
+// Splits the file. out == NULL: only find the size
 static VkDeviceSize parse(const uint8_t *d, size_t n, uint8_t *out, VkDeviceSize align) {
     VkDeviceSize pos = 0; uint32_t f = 0; Frame *cur = NULL; int32_t prev_num = 0, num_off = 0, prev_lsb = 0, prev_msb = 0;
     size_t i = 0; while (i + 3 < n && !(d[i] == 0 && d[i + 1] == 0 && d[i + 2] == 1)) i++;
@@ -101,9 +101,9 @@ static VkDeviceSize parse(const uint8_t *d, size_t n, uint8_t *out, VkDeviceSize
         if (type == 7 && !have_sps) read_sps(&b);
         else if (type == 8 && !have_pps) read_pps(&b);
         else if (type == 1 || type == 5) {
-            if (!have_sps || !have_pps) DIE("Bilddaten vor den Parametern");
+            if (!have_sps || !have_pps) DIE("picture data before the parameters");
             uint32_t first = ue(&b), st = ue(&b) % 5; ue(&b);
-            if (st != 0 && st != 2) DIE("nur I- und P-Bilder");
+            if (st != 0 && st != 2) DIE("only I and P frames");
             if (first == 0) {
                 if (cur) { cur->size = pos - cur->off; pos = (pos + align - 1) / align * align; }
                 if (out) { cur = &frames[f]; cur->off = pos; } else { static Frame dummy; memset(&dummy, 0, sizeof dummy); cur = &dummy; cur->off = pos; }
@@ -112,7 +112,7 @@ static VkDeviceSize parse(const uint8_t *d, size_t n, uint8_t *out, VkDeviceSize
                 p->frame_num = u(&b, sps.log2_max_frame_num_minus4 + 4); p->flags.IdrPicFlag = type == 5; p->flags.is_intra = st == 2; p->flags.is_reference = ref != 0;
                 p->seq_parameter_set_id = sps.seq_parameter_set_id; p->pic_parameter_set_id = pps.pic_parameter_set_id;
                 if (type == 5) { p->idr_pic_id = ue(&b); num_off = prev_num = prev_lsb = prev_msb = 0; }
-                if (f == 1 && type != 5) DIE("erstes Bild ist kein IDR");
+                if (f == 1 && type != 5) DIE("first frame is not an IDR frame");
                 int poc;
                 if (sps.pic_order_cnt_type == 0) {
                     int bits = sps.log2_max_pic_order_cnt_lsb_minus4 + 4, lsb = u(&b, bits), m = 1 << bits, msb = prev_msb;
@@ -121,7 +121,7 @@ static VkDeviceSize parse(const uint8_t *d, size_t n, uint8_t *out, VkDeviceSize
                 } else { if (prev_num > p->frame_num) num_off += max; poc = 2 * (num_off + p->frame_num) - !ref; }
                 prev_num = p->frame_num; p->PicOrderCnt[0] = p->PicOrderCnt[1] = poc;
             }
-            if (!cur || cur->slices == MAXSLICE) DIE("zu viele Slices");
+            if (!cur || cur->slices == MAXSLICE) DIE("too many slices");
             cur->slice[cur->slices++] = pos - cur->off;
             if (out) { memcpy(out + pos, "\0\0\1", 3); memcpy(out + pos + 3, d + s, end - s); }
             pos += 3 + end - s;
@@ -153,11 +153,11 @@ static VkDeviceMemory allocate(VkMemoryRequirements r, VkMemoryPropertyFlags wan
         VkMemoryAllocateInfo a = {VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO, next, r.size, i};
         if (vkAllocateMemory(dev, &a, NULL, &mem) == VK_SUCCESS) return mem;
     }
-    DIE("kein passender Speicher");
+    DIE("no suitable memory");
 }
 
 static void vulkan_init(void) {
-    VkApplicationInfo ai = {VK_STRUCTURE_TYPE_APPLICATION_INFO, .pApplicationName = "glas-hintergrund", .apiVersion = VK_API_VERSION_1_3};
+    VkApplicationInfo ai = {VK_STRUCTURE_TYPE_APPLICATION_INFO, .pApplicationName = "glass-wallpaper", .apiVersion = VK_API_VERSION_1_3};
     VkInstanceCreateInfo ic = {VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO, .pApplicationInfo = &ai}; VkInstance inst; VK(vkCreateInstance(&ic, NULL, &inst));
     PFN_vkGetPhysicalDeviceVideoCapabilitiesKHR getcaps = (void *)vkGetInstanceProcAddr(inst, "vkGetPhysicalDeviceVideoCapabilitiesKHR");
     VkPhysicalDevice all[8]; uint32_t n = 8; vkEnumeratePhysicalDevices(inst, &n, all); h264.stdProfileIdc = sps.profile_idc;
@@ -166,7 +166,7 @@ static void vulkan_init(void) {
         VkQueueFamilyProperties q[16]; uint32_t qn = 16; vkGetPhysicalDeviceQueueFamilyProperties(all[i], &qn, q);
         for (uint32_t k = 0; k < qn; k++) if (q[k].queueFlags & VK_QUEUE_VIDEO_DECODE_BIT_KHR && q[k].queueFlags & VK_QUEUE_TRANSFER_BIT && getcaps && getcaps(all[i], &profile, &vc) == VK_SUCCESS && dc.flags & VK_VIDEO_DECODE_CAPABILITY_DPB_AND_OUTPUT_COINCIDE_BIT_KHR) { phys = all[i]; family = k; break; }
     }
-    if (!phys) DIE("keine Grafikkarte mit passender Vulkan-Video-Decodierung");
+    if (!phys) DIE("no graphics card with matching Vulkan Video decoding");
     size_align = vc.minBitstreamBufferSizeAlignment > vc.minBitstreamBufferOffsetAlignment ? vc.minBitstreamBufferSizeAlignment : vc.minBitstreamBufferOffsetAlignment;
     const char *ext[] = {"VK_KHR_video_queue", "VK_KHR_video_decode_queue", "VK_KHR_video_decode_h264", "VK_KHR_external_memory_fd", "VK_EXT_external_memory_dma_buf", "VK_EXT_image_drm_format_modifier"};
     float prio = 0; VkDeviceQueueCreateInfo qc = {VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO, .queueFamilyIndex = family, .queueCount = 1, .pQueuePriorities = &prio};
@@ -183,7 +183,7 @@ static void vulkan_init(void) {
     VkVideoSessionMemoryRequirementsKHR mr[16]; uint32_t mn = 16; for (int i = 0; i < 16; i++) mr[i] = (VkVideoSessionMemoryRequirementsKHR){VK_STRUCTURE_TYPE_VIDEO_SESSION_MEMORY_REQUIREMENTS_KHR};
     vkGetVideoSessionMemoryRequirementsKHR_(dev, session, &mn, mr); VkBindVideoSessionMemoryInfoKHR bi[16]; VkDeviceSize sum = 0;
     for (uint32_t i = 0; i < mn; i++) { bi[i] = (VkBindVideoSessionMemoryInfoKHR){VK_STRUCTURE_TYPE_BIND_VIDEO_SESSION_MEMORY_INFO_KHR, .memoryBindIndex = mr[i].memoryBindIndex, .memory = allocate(mr[i].memoryRequirements, 0, 0, NULL), .memorySize = mr[i].memoryRequirements.size}; sum += bi[i].memorySize; }
-    VK(vkBindVideoSessionMemoryKHR_(dev, session, mn, bi)); fprintf(stderr, "Sitzung %.1f MB\n", sum / 1048576.0);
+    VK(vkBindVideoSessionMemoryKHR_(dev, session, mn, bi)); fprintf(stderr, "session %.1f MB\n", sum / 1048576.0);
     VkVideoDecodeH264SessionParametersAddInfoKHR add = {VK_STRUCTURE_TYPE_VIDEO_DECODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR, NULL, 1, &sps, 1, &pps};
     VkVideoDecodeH264SessionParametersCreateInfoKHR hp = {VK_STRUCTURE_TYPE_VIDEO_DECODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR, NULL, 1, 1, &add};
     VkVideoSessionParametersCreateInfoKHR pc = {VK_STRUCTURE_TYPE_VIDEO_SESSION_PARAMETERS_CREATE_INFO_KHR, &hp, .videoSession = session}; VK(vkCreateVideoSessionParametersKHR_(dev, &pc, NULL, &params));
@@ -198,11 +198,11 @@ static void vulkan_init(void) {
     VkCommandPoolCreateInfo cp = {VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO, NULL, VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT, family}; VK(vkCreateCommandPool(dev, &cp, NULL, &pool));
 }
 
-// Alle Bilddaten liegen einmal im normalen Arbeitsspeicher, die Karte liest sie dort selbst
+// All picture data is in normal memory once, the graphics card reads it there itself
 static void load(const char *path) {
     int fd = open(path, O_RDONLY | O_CLOEXEC); struct stat st; if (fd < 0 || fstat(fd, &st)) DIE("%s: %s", path, strerror(errno));
     uint8_t *d = mmap(NULL, st.st_size, PROT_READ, MAP_PRIVATE, fd, 0); if (d == MAP_FAILED) DIE("mmap"); close(fd);
-    parse(d, st.st_size, NULL, 1); if (!nframes) DIE("keine Bilder gefunden"); vulkan_init();
+    parse(d, st.st_size, NULL, 1); if (!nframes) DIE("no frames found"); vulkan_init();
     VkDeviceSize size = parse(d, st.st_size, NULL, size_align); frames = calloc(nframes, sizeof *frames);
     VkBufferCreateInfo bc = {VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO, &profiles, 0, size, VK_BUFFER_USAGE_VIDEO_DECODE_SRC_BIT_KHR}; VK(vkCreateBuffer(dev, &bc, NULL, &stream));
     VkMemoryRequirements r; vkGetBufferMemoryRequirements(dev, stream, &r);
@@ -279,7 +279,7 @@ static void on_frame(void *d, struct wl_callback *c, uint32_t t) { (void)d; (voi
 static const struct wl_callback_listener frame_l = {on_frame};
 
 static void show(struct Mon *m, struct Out *o) {
-    if (m->w && m->h) {   // Monitor fuellen, Seitenverhaeltnis behalten
+    if (m->w && m->h) {   // fill the monitor, keep the aspect ratio
         double k = (double)width / m->w < (double)height / m->h ? (double)width / m->w : (double)height / m->h, sw = m->w * k, sh = m->h * k;
         wp_viewport_set_source(m->v, wl_fixed_from_double((width - sw) / 2), wl_fixed_from_double((height - sh) / 2), wl_fixed_from_double(sw), wl_fixed_from_double(sh)); wp_viewport_set_destination(m->v, m->w, m->h);
     }
@@ -303,7 +303,7 @@ static void outputs_init(void) {
     uint64_t use = 0; bool found = false; VkDeviceSize sum = 0;
     for (int k = 0; k < nmods; k++) if (mods[k] >= use && supported(VK_FORMAT_R8_UNORM, mods[k])) { use = mods[k]; found = true; }
     if (getenv("GLAS_MOD")) use = strtoull(getenv("GLAS_MOD"), NULL, 16);
-    if (!found) DIE("Compositor und Grafikkarte haben kein gemeinsames Format (%d angeboten)", nmods);
+    if (!found) DIE("compositor and graphics card share no format (%d offered)", nmods);
     for (int i = 0; i < OUT; i++) {
         struct Out *o = &out[i]; struct zwp_linux_buffer_params_v1 *p = zwp_linux_dmabuf_v1_create_params(dmabuf); int fd[3];
         for (int k = 0; k < 3; k++) {
@@ -319,17 +319,17 @@ static void outputs_init(void) {
         o->wl = zwp_linux_buffer_params_v1_create_immed(p, width, height, YU12, 0); zwp_linux_buffer_params_v1_destroy(p); wl_buffer_add_listener(o->wl, &buf_l, o); wl_display_flush(dpy); for (int k = 0; k < 3; k++) close(fd[k]);
         VkCommandBufferAllocateInfo ca = {VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO, NULL, pool, VK_COMMAND_BUFFER_LEVEL_PRIMARY, 1}; VK(vkAllocateCommandBuffers(dev, &ca, &o->cmd)); VkFenceCreateInfo fc = {VK_STRUCTURE_TYPE_FENCE_CREATE_INFO, NULL, VK_FENCE_CREATE_SIGNALED_BIT}; VK(vkCreateFence(dev, &fc, NULL, &o->fence));
     }
-    fprintf(stderr, "Bild %ux%u, %u Bilder, Puffer zusammen %.1f MB, Modifier %lx\n", width, height, nframes, sum / 1048576.0, (unsigned long)use);
+    fprintf(stderr, "picture %ux%u, %u frames, buffers together %.1f MB, modifier %lx\n", width, height, nframes, sum / 1048576.0, (unsigned long)use);
 }
 
-static void prepare(void) {   // naechstes Bild im Voraus decodieren
+static void prepare(void) {   // decode the next frame ahead
     if (ready) return;
     for (int i = 0; i < OUT; i++) if (!out[i].busy && &out[i] != last) { decode(ready = &out[i]); return; }
 }
 static int stat_on; static uint32_t shown, skipped;
 static void tick(void) {
-    static time_t sec; if (stat_on && time(NULL) != sec) { sec = time(NULL); fprintf(stderr, "Bilder/s %u, ausgelassen %u\n", shown, skipped); shown = skipped = 0; }
-    if (!visible && !force) { waiting = true; arm(false, 0); return; }   // niemand sieht den Hintergrund: schlafen, bis GNOME wieder ein Bild will
+    static time_t sec; if (stat_on && time(NULL) != sec) { sec = time(NULL); fprintf(stderr, "frames/s %u, skipped %u\n", shown, skipped); shown = skipped = 0; }
+    if (!visible && !force) { waiting = true; arm(false, 0); return; }   // nobody sees the wallpaper: sleep until GNOME wants a frame again
     prepare(); if (!ready) { skipped++; return; }
     shown++;
     VK(vkWaitForFences(dev, 1, &ready->fence, VK_TRUE, 1000000000)); struct Out *o = ready; ready = NULL; last = o; visible = false;
@@ -337,7 +337,7 @@ static void tick(void) {
     prepare();
 }
 
-// ---------------------------------------------------------------- Ton
+// ---------------------------------------------------------------- Sound
 static atomic_bool quiet; static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER; static pthread_cond_t wake = PTHREAD_COND_INITIALIZER; static double volume; static const char *sound;
 static void *play(void *a) {
     (void)a; int fd = open(sound, O_RDONLY | O_CLOEXEC); struct stat st; if (fd < 0 || fstat(fd, &st) || st.st_size < 4096) return NULL;
@@ -345,25 +345,25 @@ static void *play(void *a) {
     size_t n = st.st_size / 4 * 2, at = 0; pa_sample_spec ss = {PA_SAMPLE_S16LE, 48000, 2}; pa_buffer_attr ba = {(uint32_t)-1, 48000, (uint32_t)-1, (uint32_t)-1, (uint32_t)-1}; pa_simple *s = NULL; int16_t b[9600];
     for (;;) {
         if (quiet) { if (s) { pa_simple_flush(s, NULL); pa_simple_free(s); s = NULL; } pthread_mutex_lock(&lock); while (quiet) pthread_cond_wait(&wake, &lock); pthread_mutex_unlock(&lock); }
-        if (!s && !(s = pa_simple_new(NULL, "Glas Hintergrund", PA_STREAM_PLAYBACK, NULL, "Hintergrund", &ss, NULL, &ba, NULL))) { sleep(5); continue; }
+        if (!s && !(s = pa_simple_new(NULL, "Glass Wallpaper", PA_STREAM_PLAYBACK, NULL, "Wallpaper", &ss, NULL, &ba, NULL))) { sleep(5); continue; }
         for (int i = 0; i < 9600; i++) { b[i] = d[at] * volume; at = (at + 1) % n; }
         if (pa_simple_write(s, b, sizeof b, NULL) < 0) { pa_simple_free(s); s = NULL; sleep(1); }
     }
 }
 
 int main(int argc, char **argv) {
-    if (argc < 4) DIE("Aufruf: glas-hintergrund video.h264 fps monitore [ton.pcm lautstaerke]");
-    prctl(PR_SET_PDEATHSIG, SIGTERM); double fps = atof(argv[2]); nmon = atoi(argv[3]); if (nmon < 1 || nmon > MAXMON || fps < 1 || fps > 240) DIE("ungueltige Werte");
+    if (argc < 4) DIE("Usage: glass-wallpaper video.h264 fps monitors [audio.pcm volume]");
+    prctl(PR_SET_PDEATHSIG, SIGTERM); double fps = atof(argv[2]); nmon = atoi(argv[3]); if (nmon < 1 || nmon > MAXMON || fps < 1 || fps > 240) DIE("invalid values");
     sigset_t ss; sigemptyset(&ss); sigaddset(&ss, SIGUSR1); sigaddset(&ss, SIGUSR2); sigaddset(&ss, SIGHUP); sigprocmask(SIG_BLOCK, &ss, NULL); int sfd = signalfd(-1, &ss, SFD_CLOEXEC | SFD_NONBLOCK);
-    if (!(dpy = wl_display_connect(NULL))) DIE("kein Wayland"); struct wl_registry *r = wl_display_get_registry(dpy); wl_registry_add_listener(r, &reg_l, NULL); wl_display_roundtrip(dpy); wl_display_roundtrip(dpy);
-    if (!comp || !wm || !dmabuf || !viewporter) DIE("Compositor zu alt");
+    if (!(dpy = wl_display_connect(NULL))) DIE("no Wayland"); struct wl_registry *r = wl_display_get_registry(dpy); wl_registry_add_listener(r, &reg_l, NULL); wl_display_roundtrip(dpy); wl_display_roundtrip(dpy);
+    if (!comp || !wm || !dmabuf || !viewporter) DIE("compositor too old");
     load(argv[1]); outputs_init(); tfd = timerfd_create(CLOCK_MONOTONIC, TFD_CLOEXEC | TFD_NONBLOCK);
     struct wl_region *none = wl_compositor_create_region(comp), *full = wl_compositor_create_region(comp); wl_region_add(full, 0, 0, INT32_MAX, INT32_MAX);
     for (int i = 0; i < nmon; i++) {
-        struct Mon *m = &mon[i]; char t[32]; snprintf(t, sizeof t, "Hintergrund %d", i); m->s = wl_compositor_create_surface(comp); m->v = wp_viewporter_get_viewport(viewporter, m->s);
+        struct Mon *m = &mon[i]; char t[32]; snprintf(t, sizeof t, "Wallpaper %d", i); m->s = wl_compositor_create_surface(comp); m->v = wp_viewporter_get_viewport(viewporter, m->s);
         if (colors) { struct wp_color_representation_surface_v1 *c = wp_color_representation_manager_v1_get_surface(colors, m->s); wp_color_representation_surface_v1_set_coefficients_and_range(c, WP_COLOR_REPRESENTATION_SURFACE_V1_COEFFICIENTS_BT709, WP_COLOR_REPRESENTATION_SURFACE_V1_RANGE_LIMITED); }
-        wl_surface_set_input_region(m->s, none); wl_surface_set_opaque_region(m->s, full);   // Klicks gehen an den Desktop
-        m->x = xdg_wm_base_get_xdg_surface(wm, m->s); xdg_surface_add_listener(m->x, &surf_l, m); m->t = xdg_surface_get_toplevel(m->x); xdg_toplevel_add_listener(m->t, &top_l, m); xdg_toplevel_set_title(m->t, t); xdg_toplevel_set_app_id(m->t, "glas-hintergrund"); wl_surface_commit(m->s);
+        wl_surface_set_input_region(m->s, none); wl_surface_set_opaque_region(m->s, full);   // clicks go to the desktop
+        m->x = xdg_wm_base_get_xdg_surface(wm, m->s); xdg_surface_add_listener(m->x, &surf_l, m); m->t = xdg_surface_get_toplevel(m->x); xdg_toplevel_add_listener(m->t, &top_l, m); xdg_toplevel_set_title(m->t, t); xdg_toplevel_set_app_id(m->t, "glass-wallpaper"); wl_surface_commit(m->s);
     }
     if (argc > 5 && (volume = atof(argv[5])) > 0) { sound = argv[4]; pthread_t p; pthread_attr_t a; pthread_attr_init(&a); pthread_attr_setstacksize(&a, 256 * 1024); pthread_create(&p, &a, play, NULL); }
     stat_on = getenv("GLAS_STAT") != NULL; arm(true, fps);
@@ -372,7 +372,7 @@ int main(int argc, char **argv) {
         while (wl_display_prepare_read(dpy)) wl_display_dispatch_pending(dpy);
         wl_display_flush(dpy); if (poll(pf, 3, -1) < 0 && errno != EINTR) DIE("poll");
         if (pf[0].revents & POLLIN) wl_display_read_events(dpy); else wl_display_cancel_read(dpy);
-        if (pf[0].revents & (POLLHUP | POLLERR) || wl_display_dispatch_pending(dpy) < 0) DIE("Verbindung beendet (%d)", wl_display_get_error(dpy));
+        if (pf[0].revents & (POLLHUP | POLLERR) || wl_display_dispatch_pending(dpy) < 0) DIE("connection closed (%d)", wl_display_get_error(dpy));
         uint64_t x; if (pf[1].revents && read(tfd, &x, 8) == 8 && !paused) tick();
         struct signalfd_siginfo si; while (read(sfd, &si, sizeof si) == sizeof si) {
             paused = si.ssi_signo == SIGUSR1; force = si.ssi_signo == SIGHUP; waiting = false; arm(!paused, 0);

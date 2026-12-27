@@ -1,9 +1,9 @@
-// Glas-Effekt mit wenig VRAM: Der Hintergrund wird kachelweise ueber EINE geteilte
-// 512x512-Textur in ein Bild mit 1/4 Aufloesung verkleinert. Unschaerfe, Lichtbrechung
-// und Lichtkante entstehen in einem einzigen Zeichendurchgang aus diesem Bild.
+// Glass effect with little VRAM: the background is reduced tile by tile through ONE shared
+// 512x512 texture into a picture with 1/4 resolution. Blur, refraction
+// and light edge are made in a single draw pass from this picture.
 //
-// Laeuft der bewegte Hintergrund, nehmen alle Flaechen stattdessen ein gemeinsames kleines Bild davon (WALL).
-// Im Glas ist dann nur der Hintergrund zu sehen, nie Fenster oder Spiele darunter.
+// While the video wallpaper runs, all surfaces use one shared small picture of it instead (WALL).
+// The glass then only shows the wallpaper, never windows or games below it.
 import Clutter from 'gi://Clutter';
 import Cogl from 'gi://Cogl';
 import GLib from 'gi://GLib';
@@ -17,7 +17,7 @@ let scratch = null;       // {context, texture, fb, pipeline}
 let glassTemplate = null;
 let gcId = 0;
 const live = new Set();
-let paintedView = null;   // Bildschirm, der gerade gezeichnet wird
+let paintedView = null;   // Screen that is being drawn right now
 let stageIds = [];
 
 export function startup() {
@@ -32,11 +32,11 @@ export function startup() {
     ];
 }
 
-// Solange das true liefert (Uebersicht offen), behalten unsichtbare Fenster ihr Bild
-// changed: eine Glasflaeche ist erschienen oder verschwunden
+// As long as this returns true (overview open), invisible windows keep their picture
+// changed: a glass surface appeared or disappeared
 export const hooks = {keep: () => false, changed: () => {}};
 
-// Zeigt gerade irgendeine sichtbare Glasflaeche den Hintergrund?
+// Does any visible glass surface show the background right now?
 export const inUse = () => [...live].some(e => e.visible);
 
 export function releaseUnmapped() {
@@ -84,7 +84,7 @@ function ensureScratch(context) {
     const p = Cogl.Pipeline.new(context);
     layer(p, scratch.texture);
     p.set_blend('RGBA = ADD(SRC_COLOR, 0)');
-    // 4x4-Mittelwert aus vier bilinearen Abfragen
+    // 4x4 average from four bilinear samples
     const s = Cogl.Snippet.new(Cogl.SnippetHook.TEXTURE_LOOKUP, null, null);
     const o = (1 / TILE).toFixed(8);
     s.set_replace(`
@@ -100,13 +100,13 @@ function ensureScratch(context) {
     return scratch;
 }
 
-// ------------------------------------------------------------ gemeinsames Bild des Hintergrunds
-const WALL = 4;            // Verkleinerung
-const walls = [];          // je Monitor {x, y, width, height, actor, id, dirty, target, small}
+// ------------------------------------------------------------ shared picture of the background
+const WALL = 4;            // Reduction
+const walls = [];          // per monitor {x, y, width, height, actor, id, dirty, target, small}
 let wallPipeline = null;
 let smallPipeline = null;
 
-export const wallWatchers = new Set();   // werden bei jedem neuen Videobild mit dem Monitor gerufen, fuer desktop.js
+export const wallWatchers = new Set();   // called with the monitor for every new video frame, for desktop.js
 
 // list: [{actor, x, y, width, height}]
 export function setWallpaper(list) {
@@ -117,7 +117,7 @@ export function setWallpaper(list) {
         }
     }
     const old = walls.splice(0);
-    if (!list.length) {   // Player weg: letztes Bild behalten
+    if (!list.length) {   // Player gone: keep the last picture
         walls.push(...old.map(wall => ({...wall, actor: null, id: 0})));
         return;
     }
@@ -144,13 +144,13 @@ function wallAt(x, y) {
     return walls.find(m => m.target && x >= m.x && x < m.x + m.width && y >= m.y && y < m.y + m.height) ?? walls.find(m => m.target);
 }
 
-// Das laufende Videobild (drei Ebenen) an dieser Stelle, fuer szene.js
+// The running video frame (three planes) at this place, for scene.js
 export function wallSource(x, y) {
     const wall = wallAt(x, y), image = wall?.actor?.get_texture()?.get_texture();
     return image?.get_n_planes() === 3 ? {image, wall} : null;
 }
 
-// Das kleine Hintergrundbild an dieser Stelle, fuer glasform.js
+// The small background picture at this place, for glass-shapes.js
 export function wallImage(x, y) {
     const wall = wallAt(x, y);
     return wall?.target ? {wall, texture: wall.target.texture} : null;
@@ -166,7 +166,7 @@ function updateWalls(view) {
         try {
             drawWall(wall, view.get_framebuffer().get_context());
         } catch (e) {
-            logError(e, 'Glas-Hintergrundbild');
+            logError(e, 'Glass wallpaper');
             wall.actor.disconnect(wall.id);
             wall.actor.disconnect(wall.gone);
             wall.actor = null;
@@ -175,7 +175,7 @@ function updateWalls(view) {
     }
 }
 
-// Rechnet das aktuelle Videobild (drei Ebenen Y, U, V) klein und in RGB um
+// Reduces the current video frame (three planes Y, U, V) and converts it to RGB
 function drawWall(wall, context) {
     const image = wall.actor.get_texture()?.get_texture();
     if (!image || image.get_n_planes() !== 3)
@@ -208,12 +208,12 @@ function drawWall(wall, context) {
     p.set_uniform_float(p.get_uniform_location('g_px'), 2, 1, [1 / w, 1 / h]);
     if (wall.target?.context !== context)
         wall.target = makeTarget(context, Math.ceil(wall.width / WALL), Math.ceil(wall.height / WALL));
-    // gleicher Ausschnitt wie im Player: Monitor fuellen, Seitenverhaeltnis behalten
+    // same crop as in the player: fill the monitor, keep the aspect ratio
     const k = Math.min(w / wall.width, h / wall.height);
     const cx = wall.width * k / w / 2, cy = wall.height * k / h / 2;
     wall.target.fb.draw_textured_rectangle(p, 0, 0, wall.target.width, wall.target.height, 0.5 - cx, 0.5 - cy, 0.5 + cx, 0.5 + cy);
     wall.target.fb.flush();
-    // Fuer sehr weiche Flaechen (Uebersicht) noch einmal auf ein Viertel, sonst wird die Unschaerfe koernig
+    // For very soft surfaces (overview) reduce to a quarter once more, otherwise the blur gets grainy
     if ([...live].some(e => e.o.coarse)) {
         if (wall.small?.context !== context)
             wall.small = makeTarget(context, Math.ceil(wall.target.width / 4), Math.ceil(wall.target.height / 4));
@@ -242,14 +242,14 @@ function drawWall(wall, context) {
 }
 
 const DECL = `
-uniform vec2 g_size;      // Flaeche in Pixeln
-uniform vec2 g_origin;    // Lage der Flaeche im Quellbild in Pixeln
-uniform vec2 g_source;    // Groesse des Quellbilds in Pixeln
-uniform vec4 g_limit;     // benutzbarer Bereich des Quellbilds
+uniform vec2 g_size;      // Area in pixels
+uniform vec2 g_origin;    // Position of the surface in the source picture in pixels
+uniform vec2 g_source;    // Size of the source picture in pixels
+uniform vec4 g_limit;     // usable area of the source picture
 uniform float g_radius;
-uniform float g_blur;     // Radius in Pixeln
-uniform float g_edge;     // Breite der Linse
-uniform float g_bend;     // Staerke der Lichtbrechung in Pixeln
+uniform float g_blur;     // Radius in pixels
+uniform float g_edge;     // Width of the lens
+uniform float g_bend;     // Strength of the refraction in pixels
 uniform float g_tint;
 uniform float g_rim;
 uniform vec3 g_base;
@@ -277,7 +277,7 @@ const BODY = `
     float lens = e * e * e;
     vec2 c = p - n * lens * g_bend;
 
-    // Zum Rand hin wird das Glas klarer, damit die Brechung sichtbar ist
+    // The glass gets clearer towards the edge, so the refraction is visible
     float blur = g_blur * (1.0 - 0.55 * lens);
     vec3 sum = vec3(0.0);
     float weight = 0.0;
@@ -289,13 +289,13 @@ const BODY = `
         weight += w;
     }
     vec3 col = sum / weight;
-    // leichter Farbsaum an der Kante
+    // slight color fringe at the edge
     col.r = mix(col.r, g_tap(c - n * lens * 7.0).r, lens * 0.35);
     col.b = mix(col.b, g_tap(c + n * lens * 7.0).b, lens * 0.35);
 
     float l = dot(col, vec3(0.2126, 0.7152, 0.0722));
     col = mix(vec3(l), col, 1.3);
-    // Helle Hintergruende abdunkeln, damit weisse Schrift immer lesbar bleibt
+    // Darken light backgrounds so white text is always readable
     col *= mix(1.0, 0.5, smoothstep(0.25, 0.9, l));
     col = mix(col, g_base, g_tint);
 
@@ -308,7 +308,7 @@ const BODY = `
     cogl_color_out = vec4(clamp(col, 0.0, 1.0) * alpha, alpha);
 `;
 
-// Glas nur dort, wo das Fensterbild selbst eine Flaeche hat (Menues von GTK: ohne Schatten und Platz fuer den Pfeil)
+// Glass only where the window picture itself has a surface (GTK menus: without shadow and room for the arrow)
 function newMaskedPipeline(context) {
     const pipeline = Cogl.Pipeline.new(context);
     pipeline.set_layer_null_texture(0);
@@ -334,7 +334,7 @@ function newGlassPipeline(context) {
     return glassTemplate.pipeline.copy();
 }
 
-// Texturen haengen an JS-Objekten; ohne Anstoss gibt GJS sie erst spaet frei.
+// Textures belong to JS objects; without a push GJS frees them late.
 function collectSoon() {
     if (gcId)
         return;
@@ -371,7 +371,7 @@ export const GlassEffect = GObject.registerClass({
         super._init();
         this.o = {radius: null, blur: 18, edge: 22, bend: 26, tint: 0.4, rim: 1,
             base: [0.055, 0.07, 0.11], rect: null, down: 4, coarse: false, mask: null, covered: () => false, live: () => false, ...options};
-        this.shown = null;     // Textur, die gerade in der Pipeline steckt
+        this.shown = null;     // Texture that is in the pipeline right now
         this.target = null;
         this.pipeline = null;
         this.key = '';
@@ -413,7 +413,7 @@ export const GlassEffect = GObject.registerClass({
             actor.queue_redraw();
     }
 
-    // covered(): Fenster liegt unter einem Vollbild und muss nicht neu gezeichnet werden
+    // covered(): the window lies below a fullscreen window and does not need to be redrawn
     get visible() {
         return Boolean(this.get_actor()?.mapped) && !this.o.covered();
     }
@@ -440,7 +440,7 @@ export const GlassEffect = GObject.registerClass({
         this.use(context, this.target.texture);
     }
 
-    // Kopiert die sauberen Bereiche. Rueckgabe: ob alles Sichtbare abgedeckt war.
+    // Copies the clean areas. Returns whether everything visible was covered.
     capture(view, clip, x, y, w, h) {
         const DOWN = this.o.down;
         const source = view.get_framebuffer();
@@ -473,7 +473,7 @@ export const GlassEffect = GObject.registerClass({
         let area = 0;
         for (const [l, t, r, b] of rects) {
             area += (r - l) * (b - t);
-            // auf das 4er-Raster der kleinen Textur nach innen runden, ausser am Rand
+            // round inwards to the grid of 4 of the small texture, except at the edge
             const x0 = l === vx ? l - x : Math.ceil((l - x) / DOWN) * DOWN;
             const y0 = t === vy ? t - y : Math.ceil((t - y) / DOWN) * DOWN;
             const x1 = r === vr ? r - x : Math.floor((r - x) / DOWN) * DOWN;
@@ -486,7 +486,7 @@ export const GlassEffect = GObject.registerClass({
                     this.target.fb.draw_textured_rectangle(s.pipeline,
                         tx / DOWN, ty / DOWN, (tx + cw) / DOWN, (ty + ch) / DOWN,
                         0, 0, cw / TILE, ch / TILE);
-                    // Die geteilte Textur wird gleich ueberschrieben
+                    // The shared texture is overwritten right after this
                     this.target.fb.flush();
                 }
             }
@@ -495,7 +495,7 @@ export const GlassEffect = GObject.registerClass({
         return area >= (vr - vx) * (vb - vy);
     }
 
-    // origin/source/limit in Bildschirmpixeln
+    // origin/source/limit in screen pixels
     setUniforms(w, h, radius, origin, source, limit) {
         const o = this.o;
         const key = [w, h, radius, o.blur, o.tint, origin, source].join();
@@ -521,7 +521,7 @@ export const GlassEffect = GObject.registerClass({
             try {
                 this.paintGlass(node, ctx, actor, r);
             } catch (e) {
-                logError(e, 'Glas');
+                logError(e, 'Glass');
             }
         }
         node.add_child(new Clutter.ActorNode(actor, -1));
@@ -532,7 +532,7 @@ export const GlassEffect = GObject.registerClass({
         const clone = actor.is_in_clone_paint();
         const radius = this.o.radius ? this.o.radius() : 0;
 
-        // Lage auf dem Bildschirm; in Vorschauen zaehlt die echte Lage des Fensters
+        // Position on the screen; in previews the real position of the window counts
         const [ax, ay] = clone ? [actor.x, actor.y] : actor.get_transformed_position();
         const [aw, ah] = clone ? [actor.width, actor.height] : actor.get_transformed_size();
         const sx = aw / actor.width, sy = ah / actor.height;
@@ -541,7 +541,7 @@ export const GlassEffect = GObject.registerClass({
             return;
 
         const l = view && !clone ? view.layout : null;
-        // live(): das echte Bild dahinter samt Fenstern, sonst nur der Bildschirmhintergrund (viel billiger)
+        // live(): the real picture behind it with windows, otherwise only the wallpaper (much cheaper)
         const wall = l && this.o.live() ? null : l ? wallAt(Math.clamp(left + width / 2, l.x, l.x + l.width - 1), Math.clamp(top + height / 2, l.y, l.y + l.height - 1))
             : wallAt(left + width / 2, top + height / 2);
         this.wall = wall;
@@ -556,7 +556,7 @@ export const GlassEffect = GObject.registerClass({
             this.setUniforms(width, height, radius * sx, [left - wall.x, top - wall.y], [wall.width, wall.height],
                 [2, 2, wall.width - 2, wall.height - 2]);
         } else {
-            // Ohne Bildschirm (Screenshots) und in Vorschauen das letzte Bild weiterverwenden
+            // Without a screen (screenshots) and in previews keep using the last picture
             if (view && actor.mapped && !clone) {
                 const scale = view.get_scale();
                 const x = Math.round((left - view.layout.x) * scale);
@@ -564,7 +564,7 @@ export const GlassEffect = GObject.registerClass({
                 const w = Math.round(width * scale);
                 const h = Math.round(height * scale);
                 if (w > 1 && h > 1) {
-                    // volle Groesse, auch solange ein Menue noch aufklappt, sonst entstuende je Bild eine neue Textur
+                    // full size, even while a menu is still opening, otherwise every frame would create a new texture
                     this.ensure(view.get_framebuffer().get_context(), Math.max(w, Math.round(r.width * scale)), Math.max(h, Math.round(r.height * scale)));
                     this.w = w;
                     this.h = h;
@@ -581,7 +581,7 @@ export const GlassEffect = GObject.registerClass({
         }
 
         if (this.o.mask) {
-            const mask = this.o.mask();   // {texture, area: [x, y, Breite, Hoehe] als Anteile}
+            const mask = this.o.mask();   // {texture, area: [x, y, width, height] as fractions}
             if (!mask)
                 return;
             this.pipeline.set_layer_texture(1, mask.texture);
