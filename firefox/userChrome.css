@@ -1,0 +1,42 @@
+@import url("farben.css");
+/* Glas: Firefox-Oberflaeche, gleiche Vorlage wie GTK. Unschaerfe dahinter kommt von der Glas-Erweiterung. */
+:root {
+  --toolbar-bgcolor: transparent !important; --toolbar-color: #fff !important; --toolbar-text-color: #fff !important;
+  --lwt-accent-color: transparent !important; --lwt-accent-color-inactive: transparent !important; --lwt-text-color: #fff !important;
+  --toolbar-field-background-color: rgba(255,255,255,.12) !important; --toolbar-field-color: #fff !important;
+  --toolbar-field-focus-background-color: rgba(255,255,255,.16) !important; --toolbar-field-focus-color: #fff !important;
+  --tab-selected-bgcolor: rgba(255,255,255,.20) !important; --tab-selected-textcolor: #fff !important;
+  --arrowpanel-background: rgb(24,29,43) !important; --arrowpanel-color: #fff !important; --arrowpanel-border-color: rgba(255,255,255,.14) !important;
+  --sidebar-background-color: transparent !important; --sidebar-text-color: #fff !important;
+  --tabpanel-background-color: transparent !important; --newtab-background-color: transparent !important;
+  --tab-border-radius: 12px !important; --toolbarbutton-border-radius: 12px !important; --arrowpanel-border-radius: 18px !important;
+}
+:root, body, #browser, #appcontent, #tabbrowser-tabbox, #tabbrowser-tabpanels, .browserStack, .browserContainer {
+  background: transparent !important; background-image: none !important; }
+#main-window { background: rgba(14,18,28,.46) !important; }
+#navigator-toolbox, #TabsToolbar, #nav-bar, #PersonalToolbar, #titlebar, #sidebar-box, #sidebar-main {
+  background: transparent !important; border: none !important; box-shadow: none !important; color: #fff !important; }
+.tab-background { border-radius: 12px !important; box-shadow: none !important; }
+.tabbrowser-tab:hover .tab-background:not([selected]) { background-color: rgba(255,255,255,.12) !important; }
+#urlbar-background, #searchbar { border: 1px solid rgba(255,255,255,.14) !important; border-radius: 16px !important; box-shadow: none !important; }
+/* Die Vorschlaege liegen im Fenster selbst ueber der Webseite, dort gibt es kein Glas: fast deckend, damit nichts durchscheint */
+:is(.urlbar, #urlbar):is([open], [popover-open]) { --urlbar-background-color-focus: rgba(20,26,40,.94) !important; --toolbar-field-background-color-focus: rgba(20,26,40,.94) !important;
+  --urlbarview-background-color-selected: rgba(255,255,255,.18) !important; --urlbarview-text-color-selected: #fff !important; }
+/* Menues, Untermenues, Auswahllisten, Erweiterungsfenster (Namen ab Firefox 157, alte fuer frueher).
+   Das Glas dahinter legt die Erweiterung liquid-glass@lunoriy (POPUP in main.js), Radius 14 und Schattenrand 0 muessen dazu passen. */
+:is(menupopup, panel):not(#autoscroller) {
+  color-scheme: dark !important;
+  --glas-menue: rgba(18,23,36,.34);
+  --panel-background-color: var(--glas-menue) !important; --panel-text-color: #fff !important; --panel-border-color: rgba(255,255,255,.16) !important;
+  --panel-background: var(--glas-menue) !important; --panel-color: #fff !important; --panel-border-radius: 14px !important;
+  --panel-box-shadow: none !important; --panel-box-shadow-margin: 0px !important; --panel-shadow: none !important; --panel-shadow-margin: 0px !important;
+  --menuitem-border-radius: 10px !important; --panel-separator-color: rgba(255,255,255,.16) !important; }
+:is(panelview, panelmultiview, .panel-viewcontainer, .panel-viewstack, .panel-subview-body, .panel-header) { background-color: transparent !important; }
+:is(menupopup, panel) :is(menuitem, menu)[_moz-menuactive]:not([disabled="true"]) { background-color: rgba(255,255,255,.18) !important; color: #fff !important; }
+/* sonst steht das Glas schon da, waehrend das Menue erst einblendet */
+panel[type="arrow"], .animatable-menupopup { transition-duration: 0s !important; }
+tooltip { appearance: none !important; background: rgba(18,23,36,.34) !important; color: #fff !important; border: 1px solid rgba(255,255,255,.16) !important;
+  border-radius: 14px !important; box-shadow: none !important; padding: 6px 12px !important; }
+:root { --toolbar-field-background-color-focus: rgba(255,255,255,.16) !important; --toolbar-field-text-color-focus: #fff !important; }
+/* Eigene Startseite: nur die leere Suchleiste, ohne Schild "Extension (Glass Start Page)" und Schutzsymbol */
+#urlbar:has(#identity-box.extensionPage[pageproxystate="valid"] #identity-icon-label[value*="(Glass Start Page)"]) :is(#identity-box, #trust-icon-container) { display: none !important; }

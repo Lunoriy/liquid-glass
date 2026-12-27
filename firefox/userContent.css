@@ -1,0 +1,1945 @@
+@import url("farben.css");
+
+
+/* Glass Web V1 */
+
+/* Firefox Home */
+@-moz-document url("about:home"),
+               url("about:newtab"),
+               url("about:blank") {
+    html, body, #root, #newtab-customize-overlay,
+    .outer-wrapper, .activity-stream {
+        background-color: transparent !important;
+        background-image: none !important;
+        color: white !important;
+    }
+
+    .search-wrapper input,
+    .top-site-outer .tile,
+    .card-outer {
+        background-color: rgba(25,40,65,.48) !important;
+        border: 1px solid rgba(255,255,255,.18) !important;
+        border-radius: 18px !important;
+        color: white !important;
+    }
+}
+
+/* Die alte Regel "alle Webseiten durchsichtig" ist entfernt: Auf hellen Seiten war dunkle
+   Schrift damit unlesbar. Durchsichtig sind nur die Seiten mit eigener Regel. */
+
+/* DuckDuckGo */
+@-moz-document domain("duckduckgo.com") {
+    html, body, #root, #react-layout,
+    .site-wrapper, .page-index,
+    .header-wrap, .results,
+    .results--main, .results--sidebar {
+        background: transparent !important;
+    }
+
+    body {
+        color: #f2f6ff !important;
+    }
+
+    article, .result {
+        background-color: rgba(20,35,55,.38) !important;
+        border-radius: 16px !important;
+    }
+
+    input[type="text"], input[type="search"] {
+        background-color: rgba(25,40,65,.55) !important;
+        color: white !important;
+        border-radius: 20px !important;
+    }
+}
+
+/* YouTube */
+@-moz-document domain("youtube.com") {
+    html, body, ytd-app {
+        --yt-spec-base-background: transparent !important;
+        --yt-spec-raised-background: rgba(20,35,55,.82) !important;
+        --yt-spec-general-background-a: transparent !important;
+        --yt-spec-general-background-b: transparent !important;
+        --yt-spec-general-background-c: transparent !important;
+        --yt-spec-text-primary: #ffffff !important;
+        --yt-spec-text-secondary: #d3deed !important;
+        background: transparent !important;
+    }
+
+    ytd-page-manager,
+    ytd-browse,
+    ytd-rich-grid-renderer,
+    ytd-watch-flexy,
+    ytd-mini-guide-renderer,
+    ytd-guide-renderer,
+    ytd-masthead,
+    #masthead-container,
+    #guide-inner-content,
+    #chips-wrapper,
+    #frosted-glass {
+        background: transparent !important;
+    }
+
+    ytd-thumbnail {
+        border-radius: 16px !important;
+        overflow: hidden !important;
+    }
+
+    ytd-popup-container tp-yt-paper-dialog,
+    ytd-menu-popup-renderer {
+        background-color: rgba(19,31,49,.97) !important;
+        border-radius: 16px !important;
+    }
+
+    #movie_player, video {
+        background-color: black !important;
+    }
+}
+
+
+
+/* Liquid Glass V2 */
+
+/* =========================
+   DUCKDUCKGO
+   ========================= */
+
+@-moz-document domain("duckduckgo.com") {
+
+    #searchbox_homepage,
+    #search_form,
+    #searchbox,
+    form[role="search"],
+    form[data-search-box] {
+        background: rgba(25,40,65,.24) !important;
+        border: 1px solid rgba(255,255,255,.24) !important;
+        border-radius: 26px !important;
+        box-shadow: none !important;
+    }
+
+    form[role="search"] div:has(input),
+    form[role="search"] div:has(textarea),
+    form[role="search"] input,
+    form[role="search"] textarea,
+    #searchbox_input,
+    #search_form_input,
+    #search_form_input_homepage {
+        background: transparent !important;
+        color: white !important;
+        box-shadow: none !important;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        color: rgba(255,255,255,.70) !important;
+    }
+
+    [role="listbox"] {
+        background: rgba(20,35,55,.94) !important;
+        border-radius: 18px !important;
+    }
+}
+
+/* =========================
+   CHATGPT
+   ========================= */
+
+@-moz-document domain("chatgpt.com"),
+                   domain("chat.openai.com") {
+
+    :root, html, body, html.dark {
+        --bg-primary: transparent !important;
+        --bg-secondary: rgba(20,35,55,.22) !important;
+        --main-surface-primary: transparent !important;
+        --main-surface-secondary: rgba(255,255,255,.08) !important;
+        --sidebar-surface-primary: rgba(15,30,50,.22) !important;
+        --sidebar-surface-secondary: rgba(255,255,255,.08) !important;
+        --composer-surface: rgba(20,35,55,.38) !important;
+        --composer-surface-primary: rgba(20,35,55,.38) !important;
+        --text-primary: #ffffff !important;
+        --text-secondary: #d3deed !important;
+    }
+
+    html, body, main, #__next,
+    #page-header,
+    #thread,
+    #thread-bottom-container,
+    #stage-slideover-sidebar,
+    .bg-token-main-surface-primary,
+    .bg-token-bg-primary {
+        background: transparent !important;
+    }
+
+    [data-testid="composer"],
+    form:has(#prompt-textarea) {
+        background: rgba(25,40,65,.32) !important;
+        border: 1px solid rgba(255,255,255,.19) !important;
+        border-radius: 28px !important;
+        box-shadow: none !important;
+    }
+
+    #prompt-textarea,
+    form:has(#prompt-textarea) .ProseMirror {
+        background: transparent !important;
+        color: white !important;
+    }
+
+    [data-message-author-role="user"] .bg-token-message-surface {
+        background: rgba(255,255,255,.12) !important;
+        border-radius: 20px !important;
+    }
+
+    [role="menu"], [role="dialog"] {
+        background-color: rgba(19,31,49,.97) !important;
+    }
+}
+
+/* =========================
+   CLAUDE AI
+   ========================= */
+
+@-moz-document domain("claude.ai") {
+
+    html, body, #root, #__next, main,
+    .bg-bg-000,
+    .bg-bg-100,
+    .bg-bg-200,
+    .z-sidebar > nav,
+    .min-h-full > .bg-bg-100,
+    .max-h-screen > .bg-bg-100 {
+        background-color: transparent !important;
+    }
+
+    nav, aside {
+        background-color: rgba(15,30,50,.18) !important;
+    }
+
+    form:has([contenteditable="true"]),
+    fieldset:has(.ProseMirror) {
+        background: rgba(25,40,65,.32) !important;
+        border: 1px solid rgba(255,255,255,.20) !important;
+        border-radius: 24px !important;
+        box-shadow: none !important;
+    }
+
+    .ProseMirror,
+    [contenteditable="true"] {
+        background: transparent !important;
+        color: white !important;
+    }
+
+    [role="menu"], [role="dialog"] {
+        background-color: rgba(19,31,49,.97) !important;
+    }
+}
+
+/* Ende Liquid Glass V2 */
+
+
+/* LIQUID GLASS WEB V3 START */
+
+@-moz-document domain("open.spotify.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #main, .Root, .Root__main-view,
+        .Root__nav-bar, .Root__right-sidebar,
+        .Root__now-playing-bar,
+        .main-view-container__scroll-node,
+        .main-view-container__scroll-node-child,
+        .main-view-container,
+        .main-view-container__mh-footer-container,
+        .main-view-container__scroll-node main,
+        [data-testid="playlist-page"],
+        [data-testid="home-page"],
+        [data-testid="left-sidebar"],
+        [data-testid="right-sidebar"] {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("instagram.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #mount_0_0, #react-root, main,
+        main > div, main > section,
+        section > main, body > div:first-child,
+        div[role="main"], nav, header {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("tiktok.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #app, #root, #main-content,
+        #main-content-homepage_hot,
+        [class*="DivMainContainer"],
+        [class*="DivBodyContainer"],
+        [class*="DivPageContainer"],
+        [class*="DivSideNavContainer"],
+        [class*="DivHeaderContainer"],
+        [class*="DivContentContainer"] {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("x.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #react-root, main, header,
+        [data-testid="primaryColumn"],
+        [data-testid="sidebarColumn"],
+        [data-testid="AppTabBar_Home_Link"],
+        [aria-label="Home timeline"] {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("reddit.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, shreddit-app, shreddit-feed,
+        reddit-header-large, main,
+        #main-content, #left-sidebar,
+        .bg-neutral-background,
+        .bg-neutral-background-container {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("facebook.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #mount_0_0, #globalContainer,
+        [role="main"], [role="navigation"],
+        [role="banner"], #content {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("discord.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #app-mount, [class^="app_"],
+        [class^="base_"], [class^="chat_"],
+        [class^="sidebar_"], [class^="guilds_"],
+        [class^="chatContent_"],
+        [class^="members_"],
+        [class^="content_"] {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("github.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, .application-main, .AppHeader,
+        .Layout, .Layout-main,
+        .Layout-sidebar, main,
+        .color-bg-default, .color-bg-subtle,
+        .feed-background, .dashboard-sidebar {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("gitlab.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, .page-with-contextual-sidebar,
+        .content-wrapper, .layout-page,
+        .page-content-header, main, aside {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("google.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #main, #search, #cnt, #rcnt,
+        #center_col, #appbar, #top_nav,
+        #searchform, .sfbg, .sfbgg,
+        .RNNXgb {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("google.de") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #main, #search, #cnt, #rcnt,
+        #center_col, #appbar,
+        #searchform, .sfbg, .RNNXgb {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("gemini.google.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, chat-app, bard-sidenav,
+        side-navigation-v2, main,
+        .conversation-container,
+        .chat-container, .input-area {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("perplexity.ai") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #__next, main, aside, header,
+        .bg-background, .bg-base {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("grok.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #__next, main, aside,
+        .bg-background, .bg-surface-base {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("chatgpt.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #__next, main, #thread,
+        #page-header, #thread-bottom-container,
+        .bg-token-bg-primary,
+        .bg-token-main-surface-primary {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("claude.ai") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #root, #__next, main,
+        .bg-bg-000, .bg-bg-100,
+        .bg-bg-200, .z-sidebar > nav {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("twitch.tv") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #root, .tw-root--theme-dark,
+        .channel-root, .side-nav,
+        .side-bar-contents,
+        .chat-room, .chat-shell,
+        .root-scrollable, .channel-info-content {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("youtube.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, ytd-app, ytd-browse,
+        ytd-page-manager, ytd-masthead,
+        ytd-guide-renderer, ytd-watch-flexy,
+        #masthead-container, #guide-inner-content {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("music.youtube.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, ytmusic-app, ytmusic-nav-bar,
+        ytmusic-browse-response,
+        ytmusic-player-bar,
+        #background, #layout {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("netflix.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #appMountPoint, .netflix-sans,
+        .mainView, .browse, .lolomo,
+        .listWrapper, .pinning-header {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("crunchyroll.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #root, #app, main, header, footer {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("soundcloud.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #app, .l-container, .l-content,
+        .l-main, .l-sidebar, .header,
+        .stream, .listenEngagement {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("web.whatsapp.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #app, #main, #side,
+        #pane-side, [role="application"] {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("web.telegram.org") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #root, #main-columns,
+        #column-center, #column-left,
+        .chat-background {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("store.steampowered.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, .responsive_page_frame,
+        .responsive_page_content,
+        .responsive_page_template_content,
+        .home_page_body_ctn,
+        .page_content, #global_header {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("steamcommunity.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, .responsive_page_frame,
+        .responsive_page_content,
+        .pagecontent, #global_header {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("store.epicgames.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #root, #__next, main, header {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("wikipedia.org") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #content, #bodyContent,
+        .mw-page-container,
+        .mw-page-container-inner,
+        .vector-header-container,
+        .vector-column-start,
+        .vector-column-end {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("stackoverflow.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #content, #mainbar, #sidebar,
+        .container, .s-topbar, .left-sidebar {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("npmjs.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #app, #main, main, header, footer {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("bing.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #b_content, #b_results,
+        #b_header, #b_context {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("duckduckgo.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #root, #react-layout,
+        .site-wrapper, .results,
+        .header-wrap, .page-index {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("amazon.de") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #a-page, #pageContent,
+        #search, #dp, #desktop-grid-1 {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("amazon.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #a-page, #pageContent,
+        #search, #dp {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("ebay.de") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #mainContent, #gh, #srp-river-results {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("pinterest.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #__PWS_ROOT__, #__PWS_REACT_ROOT__,
+        main, header, [role="main"] {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("notion.so") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #notion-app, .notion-app-inner,
+        .notion-frame, .notion-sidebar-container {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+@-moz-document domain("linkedin.com") {
+
+    :root {
+        --glass-panel: rgba(18,30,48,0.28);
+        --glass-border: rgba(255,255,255,0.16);
+    }
+
+    html, body, #app, .application-outlet,
+        .scaffold-layout, main,
+        .global-nav {
+        background-color: transparent !important;
+    }
+
+    :fullscreen {
+        background-color: #000000 !important;
+    }
+
+}
+
+/* Spotify */
+
+@-moz-document domain("open.spotify.com") {
+    .Root__main-view,
+    .Root__nav-bar,
+    .Root__right-sidebar {
+        background: rgba(15,25,40,.22) !important;
+        border-radius: 20px !important;
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,.12) !important;
+    }
+
+    .Root__now-playing-bar,
+    [data-testid="now-playing-bar"] {
+        background: rgba(15,25,40,.40) !important;
+        border-radius: 20px !important;
+    }
+
+    .main-view-container__scroll-node {
+        background-image: none !important;
+    }
+}
+
+/* Instagram */
+
+@-moz-document domain("instagram.com") {
+    main article {
+        background-color: rgba(15,25,40,.18) !important;
+        border-radius: 18px !important;
+    }
+
+    main, nav {
+        background-image: none !important;
+    }
+}
+
+/* Discord */
+
+@-moz-document domain("discord.com") {
+    :root, .theme-dark {
+        --background-primary: transparent !important;
+        --background-secondary: rgba(15,25,40,.20) !important;
+        --background-tertiary: rgba(15,25,40,.16) !important;
+        --background-base-low: transparent !important;
+        --background-base-lower: rgba(15,25,40,.18) !important;
+        --background-base-lowest: rgba(15,25,40,.24) !important;
+        --chat-background-default: transparent !important;
+    }
+}
+
+/* GitHub */
+
+@-moz-document domain("github.com") {
+    :root {
+        --bgColor-default: transparent !important;
+        --bgColor-muted: rgba(25,35,50,.28) !important;
+        --bgColor-inset: rgba(15,25,40,.24) !important;
+        --color-canvas-default: transparent !important;
+    }
+
+    .Box, .Box-header {
+        background-color: rgba(20,30,45,.28) !important;
+    }
+}
+
+/* Reddit */
+
+@-moz-document domain("reddit.com") {
+    shreddit-post {
+        background-color: rgba(20,30,45,.25) !important;
+        border-radius: 18px !important;
+    }
+}
+
+/* Google */
+
+@-moz-document domain("google.com"), domain("google.de") {
+    .RNNXgb {
+        background: rgba(25,40,65,.35) !important;
+        border: 1px solid rgba(255,255,255,.22) !important;
+    }
+}
+
+/* YouTube Music */
+
+@-moz-document domain("music.youtube.com") {
+    ytmusic-app {
+        --ytmusic-color-black1: transparent !important;
+        --ytmusic-color-black2: transparent !important;
+        --ytmusic-color-black3: rgba(15,25,40,.26) !important;
+    }
+}
+
+
+/* LIQUID GLASS WEB V3 END */
+
+/* Nachtglas Spotify START */
+@-moz-document domain("open.spotify.com") {
+  :root, body, #main, .Root, .Root__main-view, .Root__nav-bar,
+  .Root__right-sidebar, .Root__now-playing-bar {
+    --background-base: transparent !important;
+    --background-press: rgba(15,26,43,.62) !important;
+    --background-elevated-base: rgba(18,33,54,.96) !important;
+  }
+  html, body, #main, .Root, .Root__top-container, .Root__globalNav,
+  .main-view-container, .main-view-container__scroll-node,
+  .main-view-container__scroll-node-child, .main-view-container__scroll-node-child > main,
+  .main-view-container__scroll-node-child > main > section,
+  .Root__main-view > div, .Root__nav-bar > nav,
+  [data-testid="left-sidebar"], [data-testid="right-sidebar"],
+  [data-testid="home-page"], [data-testid="playlist-page"],
+  [data-testid="background"], [data-testid="topbar-background"] {
+    background: transparent !important;
+  }
+  #main .Root__main-view, #main .Root__nav-bar, #main .Root__right-sidebar,
+  #main .Root__now-playing-bar {
+    background: rgba(13,28,47,.32) !important;
+    border-radius: 18px !important;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.15) !important;
+  }
+  #main [data-testid="now-playing-bar"] {
+    background: rgba(15,25,42,.22) !important;
+  }
+  [role="menu"], [role="dialog"], [role="listbox"] {
+    background-color: #152539 !important;
+  }
+}
+/* Nachtglas Spotify END */
+
+/* NACHTGLAS LAYERS 4 */
+
+@-moz-document domain("amazon.com"), domain("amazon.de"), domain("bing.com"), domain("chatgpt.com"), domain("claude.ai"), domain("crunchyroll.com"), domain("discord.com"), domain("duckduckgo.com"), domain("ebay.de"), domain("facebook.com"), domain("gemini.google.com"), domain("github.com"), domain("gitlab.com"), domain("google.com"), domain("google.de"), domain("grok.com"), domain("instagram.com"), domain("linkedin.com"), domain("music.youtube.com"), domain("netflix.com"), domain("notion.so"), domain("npmjs.com"), domain("open.spotify.com"), domain("perplexity.ai"), domain("pinterest.com"), domain("reddit.com"), domain("soundcloud.com"), domain("stackoverflow.com"), domain("steamcommunity.com"), domain("store.epicgames.com"), domain("store.steampowered.com"), domain("tiktok.com"), domain("twitch.tv"), domain("web.telegram.org"), domain("web.whatsapp.com"), domain("wikipedia.org"), domain("x.com"), domain("youtube.com") {
+  :root { --ng4-panel:rgba(17,30,47,.36); --ng4-float:rgba(16,28,44,.78); }
+  @media (prefers-color-scheme:light) {
+    :root { --ng4-panel:rgba(245,248,255,.55); --ng4-float:rgba(245,248,255,.86); }
+  }
+  html.dark, html[data-theme="dark"], html[dark], .theme-dark {
+    --ng4-panel:rgba(17,30,47,.36); --ng4-float:rgba(16,28,44,.78);
+  }
+  :is(main,aside,[role="main"],[role="navigation"],[role="banner"],#root,#__next,#app) {
+    background-color:transparent !important;
+  }
+  :is([role="menu"],[role="listbox"],[role="dialog"],[role="tooltip"],dialog[open],
+      [data-radix-popper-content-wrapper] > div,[data-radix-menu-content],
+      [data-floating-ui-portal] [data-floating-ui-focusable],.dropdown-menu,.Popover-message) {
+    background-color:var(--ng4-float) !important;
+    background-image:none !important;
+    backdrop-filter:blur(24px) saturate(115%) !important;
+    box-shadow:inset 0 0 0 1px #ffffff30,0 12px 36px #0003 !important;
+  }
+  :is([role="menu"],[role="listbox"]) :is([role="menuitem"],[role="option"]):not(:hover):not(:focus):not([aria-selected="true"]):not([data-highlighted]) {
+    background-color:transparent !important;
+  }
+}
+@-moz-document domain("chatgpt.com"),domain("chat.openai.com") {
+  :root,html.dark,body,body #__next,body #root {
+    --bg-primary:transparent !important;
+    --main-surface-primary:transparent !important;
+    --main-surface-secondary:rgba(255,255,255,.09) !important;
+    --sidebar-surface-primary:rgba(14,26,43,.22) !important;
+    --sidebar-surface-secondary:rgba(255,255,255,.1) !important;
+    --bg-secondary:rgba(22,36,53,.28) !important;
+    --bg-elevated-primary:var(--ng4-float) !important;
+    --popover:var(--ng4-float) !important;
+    --composer-surface:transparent !important;
+    --composer-surface-primary:transparent !important;
+    --message-surface:rgba(255,255,255,.13) !important;
+  }
+  body :is(#thread,#thread-bottom,#thread-bottom-container,#page-header,#stage-slideover-sidebar,
+    #sidebar-header,#sidebar-footer,#sidebar,#conversation-header,main,main > div,
+    [data-testid="conversation-turn"],[data-testid^="conversation-turn-"],
+    .bg-token-main-surface-primary,.bg-token-bg-primary,.bg-token-sidebar-surface-primary,
+    .bg-token-composer-surface-primary,.bg-token-composer-surface):not([role="dialog"],[role="menu"],[role="listbox"],button) {
+    background:transparent !important;
+  }
+  #thread-bottom::before,#thread-bottom-container::before,#page-header::before,
+  #thread-bottom::after,#thread-bottom-container::after {background:transparent !important;}
+  body form:has(#prompt-textarea) {
+    background:rgba(20,33,51,.42) !important;
+    backdrop-filter:blur(18px) !important;
+  }
+  body form:has(#prompt-textarea) :is(div,fieldset):has(#prompt-textarea),
+  body #prompt-textarea {background:transparent !important;}
+  body :is([role="menu"],[role="dialog"],[role="listbox"],[data-radix-menu-content]) {
+    background:var(--ng4-float) !important;
+  }
+}
+@-moz-document domain("claude.ai") {
+  body :is(.bg-bg-000,.bg-bg-100,.bg-bg-200,.bg-bg-300,.z-sidebar,main > div,header,
+    div:has(> .ProseMirror)):not([role="dialog"],[role="menu"],button) {background-color:transparent !important;}
+  body :is([role="menu"],[role="dialog"],[role="listbox"]) {background:var(--ng4-float) !important;}
+}
+@-moz-document domain("open.spotify.com") {
+  #main :is(.Root__top-container,.Root__main-view > div,.Root__nav-bar > nav,
+  .main-view-container__scroll-node-child,.main-view-container__scroll-node-child > main,
+  [data-testid="topbar-background"],[data-testid="background"],[data-testid="left-sidebar"],
+  [data-testid="right-sidebar"],[data-testid="playlist-page"]) {background:transparent !important;}
+  #main :is([role="menu"],[role="dialog"],[role="listbox"],.main-contextMenu-menu) {background:var(--ng4-float) !important;}
+}
+@-moz-document domain("youtube.com") {
+  html body :is(ytd-multi-page-menu-renderer,ytd-menu-popup-renderer,tp-yt-paper-dialog,
+    ytd-popup-container tp-yt-paper-dialog,ytd-popup-container ytd-menu-popup-renderer,
+    yt-sheet-view-model,.ytSearchboxComponentSuggestionsContainer) {
+    background:var(--ng4-float) !important; backdrop-filter:blur(24px) !important;
+  }
+  #guide-content,#guide-inner-content,#frosted-glass,#chips-wrapper,ytd-mini-guide-entry-renderer,
+  ytd-multi-page-menu-renderer #sections {background:transparent !important;}
+}
+@-moz-document domain("duckduckgo.com") {
+  body :is([role="listbox"],[class*="searchbox_suggestions"],[class*="searchbox_dropdown"]) {
+    background:var(--ng4-float) !important;backdrop-filter:blur(24px) !important;
+  }
+}
+@-moz-document domain("github.com"),domain("reddit.com"),domain("x.com"),domain("instagram.com"),domain("tiktok.com") {
+  body :is(.Layout-main,.Layout-sidebar,.AppHeader,.bg-neutral-background,.bg-neutral-background-container,
+  [data-testid="primaryColumn"],[data-testid="sidebarColumn"],[class*="DivSideNavContainer"],
+  [class*="DivHeaderContainer"],main > section,main > div) {background-color:transparent !important;}
+}
+/* END NACHTGLAS LAYERS 4 */
+
+
+/* GLAS: gilt zuletzt und fuer alle Seiten */
+/* Videos und Player sind immer deckend */
+video, video:fullscreen, .html5-video-player, #movie_player, ytd-player, #player-container,
+.video-player, .VideoPlayer, [data-a-target="video-player"], .watch-video, .video-js, .jwplayer, .plyr {
+  background-color: #000 !important;
+}
+video, .html5-video-container { opacity: 1 !important; mix-blend-mode: normal !important; }
+:fullscreen, :fullscreen::backdrop { background-color: #000 !important; }
+
+/* GLAS-PANELS START */
+/* Alles, was ueber der Seite schwebt (Menues, Untermenues, Dialoge), ist fast deckend und ueberall gleich */
+@-moz-document domain("amazon.com"), domain("amazon.de"), domain("bing.com"), domain("chatgpt.com"), domain("claude.ai"), domain("crunchyroll.com"), domain("discord.com"), domain("duckduckgo.com"), domain("ebay.de"), domain("facebook.com"), domain("gemini.google.com"), domain("github.com"), domain("gitlab.com"), domain("google.com"), domain("google.de"), domain("grok.com"), domain("instagram.com"), domain("linkedin.com"), domain("music.youtube.com"), domain("netflix.com"), domain("notion.so"), domain("npmjs.com"), domain("open.spotify.com"), domain("perplexity.ai"), domain("pinterest.com"), domain("reddit.com"), domain("soundcloud.com"), domain("stackoverflow.com"), domain("steamcommunity.com"), domain("store.epicgames.com"), domain("store.steampowered.com"), domain("tiktok.com"), domain("twitch.tv"), domain("web.telegram.org"), domain("web.whatsapp.com"), domain("wikipedia.org"), domain("x.com"), domain("youtube.com"), domain("chat.openai.com") {
+  html:root { --glas-float:rgba(21,27,41,.96); }
+  @media (prefers-color-scheme:light) { html:root { --glas-float:rgba(246,248,253,.97); } }
+  html:root:is(.dark,[dark],[data-theme="dark"],[data-mode="dark"],[data-color-mode="dark"]) { --glas-float:rgba(21,27,41,.96); }
+  html:root { --ng4-float:var(--glas-float) !important; }
+  html:root body :is([role="menu"],[role="listbox"],[role="dialog"],[role="alertdialog"],[role="tooltip"],dialog[open],[popover]:popover-open,[data-radix-popper-content-wrapper] > *,[data-radix-menu-content],.Overlay,.SelectMenu-modal,.dropdown-menu,.Popover-message,ytd-menu-popup-renderer,tp-yt-paper-listbox) { backdrop-filter:none !important; }
+  select option, select optgroup { background-color:rgb(24,29,43) !important; color:#fff !important; }
+}
+
+/* Claude: Farbvariablen statt Klassennamen. Schwebendes bekommt sie deckend zurueck. */
+@-moz-document domain("claude.ai") {
+  html:root:not([data-mode="light"]), html:root:not([data-mode="light"]) :is([data-mode="dark"],[data-mode="system"],.cds-root) {
+    --surface-0:transparent !important; --surface-1:transparent !important; --surface-2:rgba(255,255,255,.055) !important;
+    --cds-surface-0:transparent !important; --cds-surface-1:transparent !important;
+    --cds-surface-2:rgba(255,255,255,.055) !important; --cds-surface-3:rgba(255,255,255,.08) !important;
+    --cds-page-bg:transparent !important; --cds-neutral-30:transparent !important; --neutral-30:transparent !important;
+    --surface-popover:rgba(255,255,255,.09) !important; --cds-surface-popover:rgba(255,255,255,.09) !important;
+  }
+  html:root:not([data-mode="light"]) body :is([role="menu"],[role="listbox"],[role="dialog"],[role="alertdialog"],dialog,[popover],[data-radix-popper-content-wrapper]),
+  html:root:not([data-mode="light"]) body :is([role="menu"],[role="dialog"],dialog,[popover],[data-radix-popper-content-wrapper]) :is(.cds-root,[data-mode]) {
+    --surface-0:rgb(18,23,35) !important; --surface-1:rgb(24,30,45) !important; --surface-2:rgb(30,37,54) !important;
+    --cds-surface-0:rgb(18,23,35) !important; --cds-surface-1:rgb(24,30,45) !important; --cds-surface-2:rgb(30,37,54) !important; --cds-surface-3:rgb(36,44,63) !important;
+    --cds-neutral-30:rgb(24,30,45) !important; --neutral-30:rgb(24,30,45) !important;
+    --surface-popover:rgb(24,30,45) !important; --cds-surface-popover:rgb(24,30,45) !important;
+  }
+}
+
+/* ChatGPT: Klassennamen wechseln staendig, deshalb nach Seitenaufbau */
+@-moz-document domain("chatgpt.com"), domain("chat.openai.com") {
+  html:root body :is(div,section,aside,header,footer,nav,main,article):has(:is(nav,main,form,h1,h2,ul,ol,[data-message-author-role],[data-testid*="sidebar"],[role="navigation"])):not([role="menu"],[role="listbox"],[role="dialog"],[role="alertdialog"],[role="tooltip"],dialog[open],[popover]:popover-open,[data-radix-popper-content-wrapper] > *,[data-radix-menu-content],.Overlay,.SelectMenu-modal,.dropdown-menu,.Popover-message,ytd-menu-popup-renderer,tp-yt-paper-listbox,form,form *,[role="dialog"] *,[role="menu"] *,dialog *,[popover] *,[data-radix-popper-content-wrapper] *,[data-message-author-role] *),
+  html:root body :is(nav,aside,main,header,footer):not([role="dialog"] *,dialog *) {
+    background-color:transparent !important; background-image:none !important;
+  }
+  html:root body form:has(textarea,[contenteditable="true"]) { background-color:rgba(255,255,255,.10) !important; }
+  html:root body :is(main header,#page-header,#conversation-header) { backdrop-filter:blur(20px) !important; }   /* Text scrollt darunter durch */
+  /* Farbkeile an den Raendern: leer, nur Dekoration */
+  html:root body :is(span,div)[aria-hidden="true"]:empty:not(button *,a *,[role="dialog"] *,[role="menu"] *),
+  html:root body :is(nav,main,section,header,footer,aside) :is(div,section,header,footer)::before,
+  html:root body :is(nav,main,section,header,footer,aside) :is(div,section,header,footer)::after { background-color:transparent !important; background-image:none !important; }
+}
+/* GLAS-PANELS END */
+
+/* GLAS-FUNKTION START */
+/* Cookie-Banner auf allen Seiten: eine Glaskarte, innen nichts Deckendes */
+:is(#onetrust-banner-sdk,#onetrust-pc-sdk,#CybotCookiebotDialog,#didomi-notice,#didomi-popup .didomi-popup-container,#qc-cmp2-ui,#cmpbox,#usercentrics-root,.cc-window,.cky-consent-bar,.osano-cm-window__dialog,.fc-dialog-container .fc-dialog,#truste-consent-track,.consent-banner,.cookiepreferences_popup_content,.si-consent-body,#cookie-consent [role="group"]:has([type="submit"]),rpl-modal-card,:is(div,section,aside,form):is([id*="cookie-banner" i],[id*="cookiebanner" i],[id*="cookie-consent" i],[id*="cookie-notice" i],[class*="cookie-banner" i],[class*="cookiebanner" i],[class*="cookie-notice" i],[class*="consent-banner" i])) {
+  background:rgba(18,24,38,.80) !important; backdrop-filter:blur(26px) saturate(1.3) !important; color:#fff !important;
+  border:1px solid rgba(255,255,255,.16) !important; border-radius:20px !important; box-shadow:0 12px 40px rgba(0,0,0,.35) !important; }
+:is(#onetrust-banner-sdk,#onetrust-pc-sdk,#CybotCookiebotDialog,#didomi-notice,#didomi-popup .didomi-popup-container,#qc-cmp2-ui,#cmpbox,#usercentrics-root,.cc-window,.cky-consent-bar,.osano-cm-window__dialog,.fc-dialog-container .fc-dialog,#truste-consent-track,.consent-banner,.cookiepreferences_popup_content,.si-consent-body,#cookie-consent [role="group"]:has([type="submit"]),rpl-modal-card,:is(div,section,aside,form):is([id*="cookie-banner" i],[id*="cookiebanner" i],[id*="cookie-consent" i],[id*="cookie-notice" i],[class*="cookie-banner" i],[class*="cookiebanner" i],[class*="cookie-notice" i],[class*="consent-banner" i])) :is(div,section,header,footer,p,ul,li,span,h1,h2,h3,h4,label):not(:is(button,button *,a[role="button"],[class*="btn" i],[class*="btn" i] *,[class*="button" i],[class*="button" i] *,input,select,svg,svg *,img)) { background-color:transparent !important; background-image:none !important; color:#fff !important; }
+:is(#onetrust-banner-sdk,#onetrust-pc-sdk,#CybotCookiebotDialog,#didomi-notice,#didomi-popup .didomi-popup-container,#qc-cmp2-ui,#cmpbox,#usercentrics-root,.cc-window,.cky-consent-bar,.osano-cm-window__dialog,.fc-dialog-container .fc-dialog,#truste-consent-track,.consent-banner,.cookiepreferences_popup_content,.si-consent-body,#cookie-consent [role="group"]:has([type="submit"]),rpl-modal-card,:is(div,section,aside,form):is([id*="cookie-banner" i],[id*="cookiebanner" i],[id*="cookie-consent" i],[id*="cookie-notice" i],[class*="cookie-banner" i],[class*="cookiebanner" i],[class*="cookie-notice" i],[class*="consent-banner" i])) a:not(:is(button,button *,a[role="button"],[class*="btn" i],[class*="btn" i] *,[class*="button" i],[class*="button" i] *,input,select,svg,svg *,img)) { color:#a9ccff !important; }
+#onetrust-banner-sdk :is(#onetrust-button-group-parent,#onetrust-button-group) { background:transparent !important; }
+dialog#cookie-consent { background:transparent !important; border:none !important; }
+
+/* Seitenleisten und Kopfzeilen dunkler Seiten */
+@-moz-document domain("chatgpt.com"), domain("claude.ai"), domain("github.com"), domain("gitlab.com"), domain("youtube.com"), domain("reddit.com"), domain("twitch.tv"), domain("discord.com"), domain("open.spotify.com"), domain("duckduckgo.com"), domain("gemini.google.com"), domain("perplexity.ai"), domain("grok.com"), domain("x.com"), domain("soundcloud.com") {
+  html:root body :is(aside,nav,[role="navigation"],[role="complementary"],[role="banner"]):not([role="dialog"] *,[role="menu"] *,dialog *,[popover] *) { background-color:transparent !important; }
+}
+
+@-moz-document domain("github.com") {
+  html:root, html:root [data-color-mode] {
+    --bgColor-default:transparent !important; --bgColor-muted:rgba(255,255,255,.05) !important; --bgColor-inset:rgba(0,0,0,.18) !important;
+    --header-bgColor:transparent !important; --page-header-bgColor:transparent !important; --sideNav-bgColor:transparent !important;
+    --control-bgColor-rest:rgba(255,255,255,.09) !important; --input-bgColor:rgba(255,255,255,.07) !important; --field-bgColor-rest:rgba(255,255,255,.07) !important;
+    --overlay-bgColor:rgb(24,30,45) !important; }
+  html:root header, html:root header > div { background-color:transparent !important; background-image:none !important; }
+  html:root body [class*="Dropdown__"] { background-color:rgb(18,23,35) !important; }
+}
+@-moz-document domain("youtube.com") {
+  .ytSearchboxComponentInputBox, .ytSearchboxComponentSearchButton, #search-form #container.ytd-searchbox { background-color:rgba(255,255,255,.09) !important; border-color:rgba(255,255,255,.16) !important; }
+  tp-yt-app-drawer #contentContainer { background-color:rgba(18,24,38,.97) !important; }
+  ytd-expandable-metadata-renderer { background-color:rgba(255,255,255,.07) !important; }
+  .ytGridShelfViewModelGridShelfBottomButtonContainer { background-color:transparent !important; }
+}
+@-moz-document domain("duckduckgo.com") {
+  html:root body [data-testid="search-form-input-wrapper"] { background-color:rgba(255,255,255,.09) !important; box-shadow:none !important; }
+  html:root body :is(footer,.footer,[data-testid="footer"],[data-layout] li div:not(:has(> img))) { background-color:transparent !important; }
+  html:root body header form, html:root body header form > div, html:root body header form div:has(> input) { background-color:rgba(255,255,255,.07) !important; box-shadow:none !important; }
+  html:root body header form > div div:not(:has(> input)) { background-color:transparent !important; }
+  html:root body header input { background-color:transparent !important; }
+  html:root body :is(nav,ul)::before, html:root body :is(nav,ul)::after { background-image:none !important; background-color:transparent !important; }
+  html:root body [data-testid="sidebar"] :is(div,button):not(:has(> img)) { background-color:transparent !important; background-image:none !important; }
+  html:root body [data-testid="sidebar"] { background-color:transparent !important; }
+  html:root body [data-layout] :is(li,li > div) { background-color:rgba(255,255,255,.04) !important; }
+}
+@-moz-document domain("reddit.com") {
+  html:root, html:root body, .theme-dark {
+    --color-neutral-background:transparent !important; --color-neutral-background-weak:rgba(255,255,255,.05) !important;
+    --color-secondary-background:rgba(255,255,255,.10) !important; --color-input-secondary:rgba(255,255,255,.09) !important; --color-input:rgba(255,255,255,.09) !important; }
+}
+@-moz-document domain("twitch.tv") {
+  html:root, html:root .tw-root--theme-dark { --color-background-base:transparent !important; --color-background-body:transparent !important; --color-background-alt:rgba(255,255,255,.05) !important;
+    --color-background-input:rgba(255,255,255,.09) !important; --color-background-input-focus:rgba(255,255,255,.13) !important; }
+  html:root .tw-root--theme-dark :is([role="dialog"],[role="menu"],[role="tooltip"],.tw-dialog-layer) { --color-background-base:rgb(24,30,45) !important; }
+  html:root .top-nav__menu { background-color:transparent !important; }
+  html:root .tw-input { background-color:rgba(255,255,255,.09) !important; }
+}
+@-moz-document domain("open.spotify.com") {
+  html:root body #main :is(#global-nav-bar,#Desktop_LeftSidebar_Id,div:has(> #global-nav-bar),div:has(> #Desktop_LeftSidebar_Id),div:has(> aside)) { background-color:transparent !important; background-image:none !important; }
+}
+@-moz-document domain("store.steampowered.com"), domain("steamcommunity.com") {
+  html:root body :is(#global_header,#global_header .content) { background:transparent !important; }
+}
+/* Wikipedia im hellen Modus: dunkle Schrift braucht hellen Grund */
+@-moz-document domain("wikipedia.org") {
+  html.skin-theme-clientpref-day { background-color:#fff !important; }
+}
+/* GLAS-FUNKTION END */
+
+/* CLAUDE-CHAT START */
+/* Normaler Chat: eigener Rahmen (dframe) mit eigenen Variablen. Namen aus den MIT-Projekten catppuccin/userstyles und sameerasw/my-internet. */
+@-moz-document domain("claude.ai") {
+  html:root:not([data-mode="light"]), html:root:not([data-mode="light"]) body :is(.dframe-root,.dframe-sidebar,.dframe-card,.cds-root,[data-mode]) {
+    --df-sidebar-bg:transparent !important; --df-web-sidebar-bg:transparent !important; --df-web-sidebar-bg-image:none !important;
+    --cds-surface-panel:transparent !important; }
+  html:root:not([data-mode="light"]) body :is([role="menu"],[role="listbox"],[role="dialog"],[role="alertdialog"],dialog,[popover],[data-radix-popper-content-wrapper]), html:root:not([data-mode="light"]) body :is([role="menu"],[role="listbox"],[role="dialog"],[role="alertdialog"],dialog,[popover],[data-radix-popper-content-wrapper]) :is(.cds-root,[data-mode]) { --cds-surface-panel:rgb(24,30,45) !important; }
+  html:root:not([data-mode="light"]) body :is(.dframe-root,.dframe-sidebar,.dframe-card,.df-header-backdrop,aside,nav,main,.z-sidebar,.z-sidebar > nav,
+    :is(nav,aside,.dframe-sidebar) :is(div,section,header,footer,ul),
+    [data-cds-part="toolbar-ground"],[data-composer-card-holder],[data-cds="ChatComposerChin"],[data-testid^="transcript-bottom-"]):not(:is([role="menu"],[role="listbox"],[role="dialog"],[role="alertdialog"],dialog,[popover],[data-radix-popper-content-wrapper]),:is([role="menu"],[role="listbox"],[role="dialog"],[role="alertdialog"],dialog,[popover],[data-radix-popper-content-wrapper]) *),
+  html:root:not([data-mode="light"]) body :is(.dframe-sidebar,nav,aside)::before, html:root:not([data-mode="light"]) body :is(.dframe-sidebar,nav,aside)::after {
+    background-color:transparent !important; background-image:none !important; }
+  /* Eingabebox: Milchglas, damit darunter scrollender Text nicht stoert */
+  html:root:not([data-mode="light"]) body [data-cds="ChatComposer"] { background-color:rgba(255,255,255,.07) !important; backdrop-filter:blur(22px) !important; }
+  html:root:not([data-mode="light"]) body [data-cds="ChatComposer"] :is(.bg-surface-3,.bg-surface-popover) { background-color:transparent !important; }
+}
+/* CLAUDE-CHAT END */
+
+/* FIREFOX-SEITEN START */
+/* Fehlerseiten (kein Netz, Verbindung abgelehnt, Zertifikat ...), Einstellungen, Add-ons und alle uebrigen about:-Seiten */
+@-moz-document regexp("about:(?!blank|home|newtab|reader|srcdoc|devtools|debugging).*") {
+  :root, html:root {
+    color-scheme:dark !important; background-color:transparent !important; background-image:none !important;
+    --background-color-canvas:transparent !important; --in-content-page-background:transparent !important;
+    --background-color-box:rgba(255,255,255,.07) !important; --in-content-box-background:rgba(255,255,255,.07) !important;
+    --card-background-color:rgba(255,255,255,.07) !important; --in-content-page-color:#fff !important; --text-color:#fff !important; }
+  body, #mainContainer, .main-content, .sticky-container, .sticky-inner-container, #categories, .navigation, #full, #main { background-color:transparent !important; background-image:none !important; }
+  table, tr, .action-box, div.container { background-color:rgba(255,255,255,.05) !important; }
+  th, th.column, th.title-column { background-color:rgba(255,255,255,.12) !important; color:#fff !important; }
+  .sticky-container { backdrop-filter:blur(24px) !important; }
+  /* backdrop-filter wirkt hier nicht (durchsichtiges Fenster). Hinter Dialogen wird deshalb die Seite selbst unscharf, kleine Listen sind fast deckend. */
+  dialog, .dialogBox, [role="dialog"] { background-color:rgba(20,26,40,.55) !important; --background-color-canvas:transparent !important; border-color:rgba(255,255,255,.16) !important; }
+  :root:has(#dialogStack:not([hidden]) > .dialogOverlay) :is(#preferences-root, .main-content, .sidebar, #categories, page-nav):not(:has(.dialogOverlay)) { filter:blur(14px) !important; }
+  panel-list, [role="menu"] { background-color:rgba(20,26,40,.94) !important; border-color:rgba(255,255,255,.16) !important; }
+  .dialogOverlay { background-color:rgba(0,0,0,.25) !important; }
+  :root { --panel-list-background-color:rgba(20,26,40,.94) !important; }
+}
+/* Unterfenster der Einstellungen (Schriften, Verlauf leeren ...) liegen in einem Rahmen mit eigenem Hintergrund */
+@-moz-document url-prefix("chrome://browser/content/preferences/"), url-prefix("chrome://browser/content/sanitize"), url-prefix("chrome://mozapps/content/preferences/") {
+  :root, body, dialog, window { background-color:transparent !important; background-image:none !important; color-scheme:dark !important; color:#fff !important; }
+  richlistbox, listbox, tree, treechildren, groupbox { background-color:rgba(255,255,255,.06) !important; color:#fff !important; }
+  richlistitem[selected] { background-color:rgba(255,255,255,.18) !important; color:#fff !important; }
+  richlistitem[selected] * { color:#fff !important; }
+}
+/* FIREFOX-SEITEN END */
+
+/* GLAS-SEITEN START */
+/* ChatGPT: Farbvariablen; Schwebendes bekommt sie deckend zurueck (eingeloggt ungeprueft) */
+@-moz-document domain("chatgpt.com"), domain("chat.openai.com") {
+  html:root:not(.light) {
+    --main-surface-tertiary:rgba(255,255,255,.10) !important; --sidebar-surface-tertiary:rgba(255,255,255,.12) !important;
+    --bg-tertiary:rgba(255,255,255,.08) !important; --main-surface-background:transparent !important;
+    --message-surface:rgba(255,255,255,.10) !important; --content-card-surface:rgba(255,255,255,.05) !important;
+    --bento-card-surface:rgba(255,255,255,.05) !important; --beacon-card-surface:rgba(255,255,255,.05) !important; --classic-header-bg:transparent !important;
+  }
+  html:root:not(.light) body :is([role="menu"],[role="listbox"],[role="dialog"],[role="alertdialog"],dialog,[popover],[data-radix-popper-content-wrapper]) {
+    --main-surface-primary:rgb(24,30,45) !important; --main-surface-secondary:rgb(30,37,54) !important; --main-surface-tertiary:rgb(36,44,63) !important;
+    --sidebar-surface-primary:rgb(24,30,45) !important; --bg-primary:rgb(24,30,45) !important; --bg-secondary:rgb(30,37,54) !important; --bg-tertiary:rgb(36,44,63) !important;
+    --bg-elevated-primary:rgb(24,30,45) !important; --bg-elevated-secondary:rgb(30,37,54) !important;
+  }
+  /* Abgemeldet ist das Formular selbst das runde Feld, angemeldet ein eckiger Rahmen um das runde Feld */
+  html:root body form:has(textarea,[contenteditable="true"]):not([role="dialog"] *,dialog *) { border-radius:28px !important; backdrop-filter:blur(20px) !important; }
+  html:root body form:has([data-composer-surface="true"]):not([role="dialog"] *,dialog *) { background:transparent !important; backdrop-filter:none !important; box-shadow:none !important; border-color:transparent !important; }
+  html:root body form [data-composer-surface="true"] { background-color:rgba(255,255,255,.10) !important; backdrop-filter:blur(20px) !important; }
+  @media (max-width:767px) { html:root body #ds-sidebar { background-color:rgb(24,30,45) !important; } }   /* schmal liegt die Leiste ueber dem Text */
+}
+
+/* Gemini: Oberflaechen-Variablen der Themes */
+@-moz-document domain("gemini.google.com") {
+  html:root body.dark-theme, html:root body .theme-host.dark-theme {
+    --gem-sys-color--surface:transparent !important; --gem-sys-color--surface-dim:transparent !important; --gem-sys-color--surface-container-lowest:transparent !important;
+    --gem-sys-color--surface-container-low:rgba(255,255,255,.05) !important; --gem-sys-color--surface-container:rgba(255,255,255,.05) !important;
+    --gem-sys-color--surface-container-high:rgba(255,255,255,.09) !important; --gem-sys-color--surface-container-highest:rgba(255,255,255,.13) !important; --gem-sys-color--surface-bright:rgba(255,255,255,.09) !important;
+    --lumi-sys-color--surface:transparent !important; --lumi-sys-color--surface-background:transparent !important; --lumi-sys-color--surface-dim:rgba(255,255,255,.05) !important; --lumi-sys-color--surface-bright:rgba(255,255,255,.09) !important;
+    --bard-color-synthetic--chat-window-surface:transparent !important; --bard-color-surface-dim-tmp:transparent !important;
+    --bard-color-sidenav-background-desktop:transparent !important; --bard-color-sidenav-background-mobile:rgb(24,30,45) !important; --bard-color-footer-background:transparent !important;
+  }
+  html:root body.dark-theme :is(.cdk-overlay-container,.cdk-overlay-pane,:is([role="menu"],[role="listbox"],[role="dialog"],[role="alertdialog"],dialog,[popover],[data-radix-popper-content-wrapper])) {
+    --gem-sys-color--surface:rgb(24,30,45) !important; --gem-sys-color--surface-dim:rgb(18,23,35) !important; --gem-sys-color--surface-container-lowest:rgb(18,23,35) !important;
+    --gem-sys-color--surface-container-low:rgb(24,30,45) !important; --gem-sys-color--surface-container:rgb(24,30,45) !important;
+    --gem-sys-color--surface-container-high:rgb(36,44,63) !important; --gem-sys-color--surface-container-highest:rgb(44,53,75) !important; --gem-sys-color--surface-bright:rgb(30,37,54) !important;
+    --lumi-sys-color--surface:rgb(24,30,45) !important; --lumi-sys-color--surface-background:rgb(18,23,35) !important; --lumi-sys-color--surface-dim:rgb(24,30,45) !important; --lumi-sys-color--surface-bright:rgb(30,37,54) !important;
+  }
+  /* Farbschein und Abdunklung hinter dem Eingabefeld */
+  html:root body.dark-theme :is(.lm-glow,.lm-glow *,.blur-bg,.bottom-gradient,.input-gradient)::before, html:root body.dark-theme :is(.lm-glow,.lm-glow *,.blur-bg,.bottom-gradient,.input-gradient)::after,
+  html:root body.dark-theme :is(.lm-glow,.blur-bg,.bottom-gradient) { background:none !important; }
+  html:root body.dark-theme .autosuggest-scrim { background-color:rgba(18,24,38,.94) !important; }   /* nur sichtbar, wenn Vorschlaege ueber dem Chat liegen */
+  html:root body.dark-theme input-area-v2 { background-color:rgba(255,255,255,.09) !important; backdrop-filter:blur(20px) !important; }
+}
+
+/* Perplexity: Oberflaechen-Variablen; .bg-base/.from-base rechnen "rgb(from ...)" und wuerden sonst schwarz */
+@-moz-document domain("perplexity.ai") {
+  html:root:not([data-color-scheme="light"]) {
+    --surface-base:transparent !important; --surface-underlay:transparent !important; --surface-raised:rgba(255,255,255,.05) !important;
+    --bg-base:transparent !important; --bg-raised:rgba(255,255,255,.05) !important;
+    --composer-surface-backing:rgba(255,255,255,.05) !important; --composer-bg-idle:rgba(255,255,255,.05) !important;
+  }
+  html:root:not([data-color-scheme="light"]) body :is([role="menu"],[role="listbox"],[role="dialog"],[role="alertdialog"],dialog,[popover],[data-radix-popper-content-wrapper]) {
+    --surface-base:rgb(24,30,45) !important; --surface-underlay:rgb(18,23,35) !important; --surface-raised:rgb(30,37,54) !important;
+    --bg-base:rgb(24,30,45) !important; --bg-raised:rgb(30,37,54) !important; --composer-surface-backing:rgb(30,37,54) !important;
+  }
+  html:root:not([data-color-scheme="light"]) body :is(.bg-base,.bg-underlay):not(:is([role="menu"],[role="listbox"],[role="dialog"],[role="alertdialog"],dialog,[popover],[data-radix-popper-content-wrapper]),:is([role="menu"],[role="listbox"],[role="dialog"],[role="alertdialog"],dialog,[popover],[data-radix-popper-content-wrapper]) *) { background-color:transparent !important; }
+  html:root:not([data-color-scheme="light"]) body [class*="from-base"]:not(:is([role="menu"],[role="listbox"],[role="dialog"],[role="alertdialog"],dialog,[popover],[data-radix-popper-content-wrapper]) *) { background-image:none !important; }
+  html:root:not([data-color-scheme="light"]) body .bg-composer:not(:is([role="menu"],[role="listbox"],[role="dialog"],[role="alertdialog"],dialog,[popover],[data-radix-popper-content-wrapper]) *) { backdrop-filter:blur(20px) !important; }
+}
+
+/* Grok: neue --grok-* und alte --surface-* Variablen */
+@-moz-document domain("grok.com") {
+  html:root:not(.light), html:root:not(.light) body, html:root:not(.light) body :is(div,section,main,aside,header):not(:is([role="menu"],[role="listbox"],[role="dialog"],[role="alertdialog"],dialog,[popover],[data-radix-popper-content-wrapper]),:is([role="menu"],[role="listbox"],[role="dialog"],[role="alertdialog"],dialog,[popover],[data-radix-popper-content-wrapper]) *) {   /* innere Theme-Huellen setzen neu */
+    --grok-bg-canvas:transparent !important; --grok-bg-chat:transparent !important; --grok-bg-sidebar:transparent !important; --grok-bg-pane:transparent !important;
+    --grok-bg-elevated:rgba(255,255,255,.09) !important;
+    --surface-base:transparent !important; --surface-inset:transparent !important; --surface-l1:rgba(255,255,255,.05) !important; --surface-l2:rgba(255,255,255,.09) !important;
+    --background:transparent !important; --background-color:transparent !important; --popover:rgb(24,30,45) !important; --cookie-consent-surface:rgb(24,30,45) !important;
+  }
+  html:root:not(.light) body :is([role="menu"],[role="listbox"],[role="dialog"],[role="alertdialog"],dialog,[popover],[data-radix-popper-content-wrapper]), html:root:not(.light) body :is([role="menu"],[role="listbox"],[role="dialog"],[role="alertdialog"],dialog,[popover],[data-radix-popper-content-wrapper]) div {
+    --grok-bg-canvas:rgb(24,30,45) !important; --grok-bg-chat:rgb(24,30,45) !important; --grok-bg-pane:rgb(24,30,45) !important; --grok-bg-sidebar:rgb(18,23,35) !important; --grok-bg-elevated:rgb(30,37,54) !important;
+    --surface-base:rgb(24,30,45) !important; --surface-inset:rgb(18,23,35) !important; --surface-l1:rgb(24,30,45) !important; --surface-l2:rgb(30,37,54) !important; --background:rgb(24,30,45) !important;
+  }
+  /* Das Eingabefeld besteht aus zwei Lagen, nur die Form bleibt sichtbar */
+  html:root:not(.light) body div:has(> form [contenteditable="true"],> form textarea) > div[aria-hidden="true"]:empty { background-color:transparent !important; }
+  html:root:not(.light) body form:has(textarea,[contenteditable="true"]):not(:is([role="menu"],[role="listbox"],[role="dialog"],[role="alertdialog"],dialog,[popover],[data-radix-popper-content-wrapper]) *) { background-color:rgba(255,255,255,.09) !important; backdrop-filter:blur(20px) !important; }
+}
+
+/* YouTube: Kopfzeile, Seitenteile neben dem Video, Live-Chat (eigener Rahmen, gleiche Domain) */
+@-moz-document domain("youtube.com") {
+  html[dark] ytd-masthead #background.ytd-masthead, html[dark] ytd-app #frosted-glass { background:rgba(18,24,38,.30) !important; backdrop-filter:blur(24px) !important; }
+  html[dark] {
+    --yt-spec-brand-background-primary:transparent !important; --yt-spec-brand-background-solid:transparent !important; --yt-spec-brand-background-secondary:rgba(255,255,255,.05) !important;
+    --yt-spec-additive-background:rgba(255,255,255,.08) !important; --yt-spec-menu-background:rgb(24,30,45) !important;
+    --yt-live-chat-background-color:transparent !important; --yt-live-chat-secondary-background-color:rgba(255,255,255,.05) !important;
+    --yt-live-chat-action-panel-background-color:transparent !important; --yt-live-chat-header-background-color:transparent !important;
+    --yt-live-chat-dialog-background-color:rgb(24,30,45) !important; --yt-emoji-picker-search-background-color:rgba(255,255,255,.09) !important;
+    --yt-active-playlist-panel-background-color:rgba(255,255,255,.10) !important;
+  }
+  html[dark] :is(yt-live-chat-app,yt-live-chat-renderer,yt-live-chat-header-renderer,yt-live-chat-message-input-renderer,yt-live-chat-ticker-renderer) { background-color:transparent !important; }
+  html[dark] ytd-watch-flexy :is(ytd-playlist-panel-renderer #container,ytd-playlist-panel-renderer .header,ytd-engagement-panel-title-header-renderer,ytd-engagement-panel-section-list-renderer #content,ytd-comments-header-renderer) { background-color:transparent !important; }
+}
+
+/* YouTube Music (ungeprueft: Zustimmungsseite davor) */
+@-moz-document domain("music.youtube.com") {
+  html:root body, html:root ytmusic-app { --ytmusic-general-background:transparent !important; --ytmusic-background:transparent !important; --ytmusic-nav-bar:transparent !important; --ytmusic-player-page-background:transparent !important; }
+  html:root ytmusic-app :is(#guide-wrapper,#mini-guide-background,#guide,ytmusic-guide-renderer,ytmusic-player-page,#player-page,ytmusic-browse-response #background,.background-gradient,#side-panel,tp-yt-paper-tabs,ytmusic-player-queue) { background-color:transparent !important; background-image:none !important; }
+  html:root ytmusic-app :is(#nav-bar-background,#player-bar-background) { background:rgba(18,24,38,.45) !important; backdrop-filter:blur(24px) !important; }
+  html:root ytmusic-app ytmusic-player-bar { background-color:transparent !important; }
+  html:root ytmusic-app ytmusic-search-box .search-box { background-color:rgba(255,255,255,.09) !important; }
+  html:root :is(ytmusic-menu-popup-renderer,ytmusic-multi-page-menu-renderer,ytmusic-search-suggestions-section,ytmusic-player-expanding-menu,tp-yt-paper-dialog,ytmusic-search-box #suggestion-list) { background-color:rgb(24,30,45) !important; }
+}
+
+/* Twitch: rechte Chat-Spalte, Chat- und Eingabefarben */
+@-moz-document domain("twitch.tv") {
+  html.tw-root--theme-dark {
+    --color-background-alt-2:rgba(255,255,255,.07) !important; --color-background-chat:transparent !important; --color-background-chat-header:transparent !important; --color-background-chat-alt:rgba(255,255,255,.05) !important;
+    --color-background-float:rgb(24,30,45) !important; --color-background-tooltip:rgb(24,30,45) !important;
+  }
+  html.tw-root--theme-dark :is(.channel-root__right-column,.channel-root__info,.chat-room__content,.stream-chat,.stream-chat-header,.chat-input,.side-nav,.top-nav) { background-color:transparent !important; }
+  html.tw-root--theme-dark .chat-wysiwyg-input__box { background-color:rgba(255,255,255,.09) !important; }
+  html.tw-root--theme-dark .top-nav__menu { backdrop-filter:blur(20px) !important; }
+  /* schwebende Fenster: alle Farben deckend */
+  html.tw-root--theme-dark :is(.tw-balloon,.tw-dialog-layer,.tw-modal,[role="dialog"],[role="menu"],[role="tooltip"]) {
+    --color-background-base:rgb(24,30,45) !important; --color-background-body:rgb(18,23,35) !important; --color-background-alt:rgb(30,37,54) !important; --color-background-alt-2:rgb(36,44,63) !important;
+  }
+  html.tw-root--theme-dark .chat-input-tray__open { background-color:rgba(18,24,38,.55) !important; backdrop-filter:blur(20px) !important; }
+}
+
+/* Spotify: Suchfeld, Karten der Bibliothek, Farbverlauf oben */
+@-moz-document domain("open.spotify.com") {
+  html:root body #main input[data-testid="search-input"] { background-color:rgba(255,255,255,.09) !important; }
+  html:root body #main #Desktop_LeftSidebar_Id section { background-color:rgba(255,255,255,.05) !important; }
+  html:root body #main main > div > div[style*="background-color"]:empty { background:none !important; }
+}
+
+/* Netflix: Startseite; eingeloggt ungeprueft */
+@-moz-document domain("netflix.com") {
+  html:root body [data-uia="nmhp-hero"] .curve-container > div { background-color:transparent !important; }
+  html:root body [data-uia^="nmhp-faq-q-"], html:root body [data-uia^="nmhp-faq-a-"] { background-color:rgba(255,255,255,.07) !important; }
+  html:root body [data-hcw-form-control-chrome] { background-color:rgba(255,255,255,.09) !important; }
+  html:root body :is(.profiles-gate-container,.pinning-header-container,.main-header,.billboard-row,.billboard,.member-footer,.sub-header,.aro-genre) { background-color:transparent !important; background-image:none !important; }
+  html:root body :is(.previewModal--container,.mini-modal,.sub-menu,.account-drop-down) { background-color:rgb(24,30,45) !important; }
+}
+
+/* SoundCloud: Suchfeld, Hinweisleiste, Abspielleiste. Variablen bleiben, weil Knopftexte sie mitbenutzen */
+@-moz-document domain("soundcloud.com") {
+  html:root body.theme-dark :is(.sc-input,.headerSearch__input,input[type="search"],textarea) { background-color:rgba(255,255,255,.09) !important; }
+  html:root body.theme-dark :is(.banner,.commentForm__wrapper) { background-color:rgba(255,255,255,.05) !important; }
+  html:root body.theme-dark :is(.playControls__bg,.header) { background-color:rgba(18,24,38,.35) !important; backdrop-filter:blur(24px) !important; }
+  html:root body.theme-dark .playControls__inner { background-color:transparent !important; }
+  html:root body.theme-dark :is(.queue,.dropdownMenu,.headerSearch__suggestions,.searchMenu,.modal__modal) { background-color:rgb(24,30,45) !important; }
+}
+
+/* Reddit: innere Themes (.theme-rpl/.theme-beta) setzen die Variablen selbst neu */
+@-moz-document domain("reddit.com") {
+  html:root:not(.theme-light), html:root:not(.theme-light) :is(.theme-rpl,.theme-beta) {
+    --color-neutral-background:transparent !important; --color-neutral-background-weak:rgba(255,255,255,.05) !important; --color-neutral-background-strong:rgb(24,30,45) !important;
+    --color-secondary-background:rgba(255,255,255,.10) !important; --color-input-secondary:rgba(255,255,255,.09) !important; --color-input:rgba(255,255,255,.09) !important;
+    --color-ui-modalbackground:rgb(24,30,45) !important;
+  }
+  html:root:not(.theme-light) :is(faceplate-dropdown-menu,faceplate-menu,faceplate-dialog,rpl-popper,rpl-dropdown,rpl-dialog,rpl-tooltip,faceplate-hovercard,[slot="content"][role="menu"],:is([role="menu"],[role="listbox"],[role="dialog"],[role="alertdialog"],dialog,[popover],[data-radix-popper-content-wrapper])) {
+    --color-neutral-background:rgb(24,30,45) !important; --color-neutral-background-weak:rgb(30,37,54) !important;
+  }
+  html:root:not(.theme-light) reddit-header-large header { background-color:rgba(18,24,38,.30) !important; backdrop-filter:blur(24px) !important; }
+}
+
+/* X: neue Oberflaeche (--x-*) geprueft, alte Klassen (r-kemksi = schwarz) fuer eingeloggt ungeprueft */
+@-moz-document domain("x.com") {
+  html:root:not([data-theme="light"]), html:root body [data-theme="dark"] {
+    --x-bg-primary:transparent !important; --x-bg-secondary:rgba(255,255,255,.05) !important; --x-bg-tertiary:rgba(255,255,255,.09) !important; --x-bg-inputs:rgba(255,255,255,.09) !important;
+    --x-bg-modal:rgb(24,30,45) !important; --x-bg-sheets:rgb(24,30,45) !important;
+  }
+  html:root:not([data-theme="light"]) body :is([role="menu"],[role="listbox"],[role="dialog"],[role="alertdialog"],dialog,[popover],[data-radix-popper-content-wrapper]) { --x-bg-primary:rgb(24,30,45) !important; --x-bg-secondary:rgb(30,37,54) !important; --x-bg-tertiary:rgb(36,44,63) !important; }
+  /* Die Cookie-Regel "class*=cookie-banner" trifft hier den Seitenrahmen und die Hinweis-Ebene: zuruecknehmen */
+  html:root body div[class*="x-cookie-banner-clearance"]:not(#a#b#c) { background:transparent !important; backdrop-filter:none !important; border:none !important; border-radius:0 !important; box-shadow:none !important; }
+  /* der echte Cookie-Hinweis */
+  html:root body section[class*="--x-fg-primary"]:not(#a#b#c) { background:rgba(18,24,38,.80) !important; backdrop-filter:blur(26px) saturate(1.3) !important; border-top:1px solid rgba(255,255,255,.16) !important; }
+  html:root body section[class*="--x-fg-primary"] :is(h1,h2,h3,p,span,div,a):not(button,button *) { color:#fff !important; }
+  html:root body #react-root :is(.r-kemksi,[data-testid="cellInnerDiv"] > div):not(:is([role="menu"],[role="listbox"],[role="dialog"],[role="alertdialog"],dialog,[popover],[data-radix-popper-content-wrapper]),:is([role="menu"],[role="listbox"],[role="dialog"],[role="alertdialog"],dialog,[popover],[data-radix-popper-content-wrapper]) *,[data-testid="Dropdown"],[data-testid="Dropdown"] *) { background-color:transparent !important; }
+  html:root body #react-root [data-testid="primaryColumn"] .r-5zmot { background-color:rgba(18,24,38,.35) !important; backdrop-filter:blur(20px) !important; }
+  html:root body #react-root [data-testid="SearchBox_Search_Input_label"] { background-color:rgba(255,255,255,.09) !important; }
+  html:root body [data-testid="Dropdown"], html:root body [data-testid="HoverCard"] > div { background-color:rgb(24,30,45) !important; }
+}
+
+/* Instagram: Farben sind Zahlentripel fuer rgb(var(...)) */
+@-moz-document domain("instagram.com") {
+  html:root:is(.__fb-dark-mode,.__ig-dark-mode), html:root .__ig-dark-mode, html:root._aa4d body, html:root._aa4d body div[style*="--fds-"] {
+    --ig-primary-background:0 0 0 / 0 !important; --ig-secondary-background:255 255 255 / .08 !important; --ig-highlight-background:255 255 255 / .07 !important;
+    --ig-elevated-background:24 30 45 !important; --ig-elevated-highlight-background:36 44 63 !important; --ig-banner-background:24 30 45 !important;
+    --web-wash:transparent !important; --card-background:rgb(24,30,45) !important; --surface-background:rgb(24,30,45) !important; --input-background:rgba(255,255,255,.09) !important;
+    --chat-incoming-message-bubble-background-color:rgba(255,255,255,.12) !important;
+  }
+  html:root body main { --ig-elevated-background:255 255 255 / .06 !important; }
+  html:root body :is([role="menu"],[role="listbox"],[role="dialog"],[role="alertdialog"],dialog,[popover],[data-radix-popper-content-wrapper]):not(main *) { --ig-elevated-background:24 30 45 !important; --ig-primary-background:24 30 45 !important; --ig-secondary-background:36 44 63 !important; --ig-highlight-background:36 44 63 !important; }
+  /* Story-Leiste im Profil traegt role=menu, schwebt aber nicht */
+  html:root body main [role="menu"][data-visualcompletion] { background-color:transparent !important; box-shadow:none !important; }
+}
+
+/* Discord: Anmeldung geprueft, App selbst ungeprueft */
+@-moz-document domain("discord.com") {
+  html:root:not(.theme-light), html:root .theme-dark {
+    --app-frame-background:transparent !important; --custom-channel-members-bg:transparent !important; --background-base-lowest:transparent !important; --background-base-lower:transparent !important; --background-base-low:rgba(255,255,255,.05) !important;
+    --background-surface-high:rgb(24,30,45) !important; --background-surface-higher:rgb(30,37,54) !important; --background-surface-highest:rgb(36,44,63) !important;
+    --input-background-default:rgba(255,255,255,.09) !important; --channeltextarea-background:rgba(255,255,255,.09) !important; --chat-background-default:rgba(255,255,255,.09) !important; --modal-background:rgb(24,30,45) !important;
+  }
+  html:root body :is([class*="layerContainer_"],[role="dialog"],[role="menu"],[class*="standardSidebarView_"]) {
+    --background-base-lowest:rgb(18,23,35) !important; --background-base-lower:rgb(24,30,45) !important; --background-base-low:rgb(30,37,54) !important;
+  }
+  html:root body [class*="standardSidebarView_"] { background-color:rgb(18,23,35) !important; }
+  html:root body form[class*="authBox"] { background-color:rgba(18,24,38,.60) !important; backdrop-filter:blur(26px) !important; }
+}
+
+/* WhatsApp Web: eingeloggt, ungeprueft. Die helle QR-Seite bleibt, wie sie ist */
+@-moz-document domain("web.whatsapp.com") {
+  html:root body.dark :is(.app-wrapper-web,.color-refresh) {
+    --WDS-surface-default:transparent !important; --WDS-background-wash-inset:transparent !important; --WDS-background-wash-plain:transparent !important; --WDS-surface-emphasized:rgba(255,255,255,.09) !important;
+    --WDS-systems-chat-background-wallpaper:transparent !important; --WDS-systems-chat-surface-tray:transparent !important; --WDS-systems-chat-surface-composer:rgba(255,255,255,.10) !important;
+    --WDS-systems-bubble-surface-incoming:rgba(38,46,64,.88) !important; --WDS-systems-bubble-surface-outgoing:rgba(20,84,66,.88) !important; --WDS-systems-bubble-surface-system:rgba(24,30,45,.88) !important;
+    --WDS-surface-elevated-default:rgb(24,30,45) !important; --WDS-surface-elevated-emphasized:rgb(30,37,54) !important;
+    --compose-input-background:rgba(255,255,255,.09) !important; --panel-input-background:rgba(255,255,255,.09) !important; --search-container-background:transparent !important;
+  }
+  html:root body.dark :is([role="dialog"],[role="menu"],[data-animate-modal-popup]) { --WDS-surface-default:rgb(24,30,45) !important; --WDS-background-wash-inset:rgb(18,23,35) !important; --WDS-background-wash-plain:rgb(18,23,35) !important; }
+}
+
+/* Glas-Regeln je Webseite, Teil B. Wird NACH der vorhandenen userContent.css geladen. */
+
+/* Google Suche und Startseite: Suchfeld als Glas, Vorschlaege deckend, klebende Suchleiste lesbar */
+@-moz-document domain("google.com"), domain("google.de") {
+  html:root body :is(#searchform,#searchform .sfbg,.minidiv .sfbg,#appbar,#hdtb,#hdtb-sc,#top_nav,#footcnt,#fbar,#sfooter,[role="contentinfo"],[role="contentinfo"] div,#rhs,.Ww4FFb,.kp-wholepage) { background-color:transparent !important; background-image:none !important; }
+  html:root body .RNNXgb { background-color:rgba(255,255,255,.09) !important; border-color:rgba(255,255,255,.16) !important; box-shadow:none !important; }
+  html:root body #searchform.minidiv { background-color:rgba(18,24,38,.86) !important; backdrop-filter:blur(20px) !important; }
+  html:root body form[role="search"] :is(.aajZCb,.emcav .RNNXgb,[role="listbox"]) { background-color:rgb(24,30,45) !important; }
+  html:root body form[role="search"] center input[type="submit"] { background-color:rgba(255,255,255,.09) !important; border-color:transparent !important; }
+}
+
+/* Google Startseite und Ergebnisse kommen ohne Konto oft HELL: eigene Farbvariablen auf Dunkel, sonst dunkle Schrift auf dunklem Desktop */
+@-moz-document regexp("https://www\\.google\\.(com|de)/(\\?.*|search.*|webhp.*|sorry.*|#.*)?") {
+  html:root:root, html:root:root body {
+    color-scheme:dark !important; color:#eef1f6 !important;
+    --YLNNHc:#eef1f6 !important; --bbQxAb:#c3cad6 !important; --IXoxUe:#aab3c2 !important; --amnPwe:#aab3c2 !important; --uLz37c:#aab3c2 !important; --PBxOKe:#eef1f6 !important; --pEa0Bc:#c3cad6 !important; --TMYS9:#a9ccff !important; --jINu6c:#d5e4ff !important; --xPpiM:#d5e4ff !important;
+    --JKqx2:#a9ccff !important; --Nsm0ce:#8fc1fb !important; --rrJJUc:#8fc1fb !important; --Pa8Wlb:#8fc1fb !important; --lv6yU:#8fc1fb !important;
+    --xhUGwc:rgb(24,30,45) !important; --EpFNW:transparent !important; --XKMDxc:rgba(255,255,255,.07) !important; --aYn2S:rgba(255,255,255,.10) !important; --YaIeMb:rgba(255,255,255,.05) !important; --BRLwE:rgba(90,160,255,.22) !important;
+    --gS5jXb:rgba(255,255,255,.16) !important; --mXZkqc:rgba(255,255,255,.16) !important; --Lm570b:rgba(255,255,255,.14) !important; --Yi4Nb:rgba(255,255,255,.16) !important;
+    --uv-styles-color-surface:rgb(24,30,45) !important; --uv-styles-color-text-default:#c3cad6 !important; --uv-styles-color-text-emphasis:#eef1f6 !important;
+  }
+  html:root:root body :is(a,[role="link"]):not([role="button"],[aria-label="Anmelden"],[aria-label="Sign in"],button *) { color:#a9ccff !important; }
+  html:root:root body :is([role="contentinfo"],header,[role="navigation"]) a:not([role="button"],[aria-label="Anmelden"],[aria-label="Sign in"]) { color:#dde2ea !important; }
+  html:root:root body [role="contentinfo"] { color:#c3cad6 !important; }
+  html:root:root body a:visited h3 { color:#c3b3ee !important; }
+  html:root:root body textarea, html:root:root body input:not([type="submit"]) { color:#fff !important; }
+  html:root:root body form[role="search"] input[type="submit"] { color:#eef1f6 !important; }
+}
+
+/* Uebrige Google-Dienste: Hell oder Dunkel nicht vorhersagbar, Grund folgt der Farbe der Seite */
+@-moz-document regexp("https://(?!www\\.|accounts\\.|gemini\\.|aistudio\\.|labs\\.|notebooklm\\.|ogs\\.)[a-z0-9.-]+\\.google\\.(com|de)/.*"), url-prefix("https://www.google.com/maps"), url-prefix("https://www.google.de/maps") {
+  html:root:root, html:root:root body { --glas-float:var(--gm3-sys-color-surface-container,var(--dt-surface-container,#fff)) !important; --ng4-float:var(--gm3-sys-color-surface-container,var(--dt-surface-container,#fff)) !important; }
+  html:root:root body { background-color:var(--gm3-sys-color-surface-container-low,var(--dt-surface-container-low,#fff)) !important; }
+}
+
+/* Google Konten: Seite durchsichtig, Anmeldekarte als Glas */
+@-moz-document domain("accounts.google.com") {
+  @media (prefers-color-scheme:dark) {
+    html:root, html:root body { --gm3-sys-color-surface-container:transparent !important; --gm3-sys-color-surface-container-lowest:rgba(255,255,255,.05) !important; }
+    html:root body div:has(> div > [role="progressbar"]), html:root body div:has(> div > main), html:root body div:has(> main) { background-color:transparent !important; }
+  }
+}
+
+/* DuckDuckGo: Seitenmenue, KI-Antwort, graue Knoepfe */
+@-moz-document domain("duckduckgo.com") {
+  html:root body .nav-menu--slideout { background-color:rgb(24,30,45) !important; }
+  html:root body .react-module > div > div, html:root body .react-module > div > div > div::before, html:root body .react-module > div > div > div::after { background-color:transparent !important; background-image:none !important; }
+  html:root body .react-module > div > div { background-color:rgba(255,255,255,.05) !important; }
+  html:root body button[data-testid^="duckassist-stream-mo"], html:root body [data-testid="feedback-prompt"] button { background-color:rgb(40,48,68) !important; }
+  html:root body section > div:has(> a[href*="duckduckgo"]):not(:has(img)) { background-color:rgba(255,255,255,.05) !important; }
+}
+
+/* Bing: ohne eigenes Dunkeldesign bleibt der Grund hell, sonst dunkle Schrift auf dunklem Desktop. Mit Dunkeldesign (body.b_dark) Glas */
+@-moz-document domain("bing.com") {
+  html:root:root:not(:has(body.b_dark)) { background-color:#f4f6fa !important; --glas-float:rgb(255,255,255) !important; --ng4-float:rgb(255,255,255) !important; }
+  html:root body.b_dark { --htmlbk:transparent !important; --canvasbk2:transparent !important; --canvasbk3:rgba(255,255,255,.05) !important; --cardsbk:rgba(255,255,255,.05) !important; --cardsbk2:rgba(255,255,255,.05) !important; }
+  html:root body.b_dark :is(#b_header,#b_content,#b_results,#b_context,#b_footer,#b_results > li,#b_context > li,.b_ans) { background-color:transparent !important; }
+  html:root body.b_dark :is(.b_canvas,.b_wpt_bl,.b_split_card,.sc_item,.iacfm) { background-color:rgba(255,255,255,.05) !important; }
+  html:root body.b_dark :is(#sb_form,.b_searchboxForm) { background-color:rgba(255,255,255,.09) !important; }
+  html:root body.b_dark :is(#sw_as,.sa_as,.sa_drw,#id_hbfo,.b_dropdown) { background-color:rgb(24,30,45) !important; }
+  html:root body #bnp_container { background-color:rgba(18,24,38,.92) !important; backdrop-filter:blur(26px) !important; }
+  html:root body #bnp_container :is(div,span,p,h2) { color:#fff !important; background-color:transparent !important; }
+  html:root body #bnp_container a { color:#a9ccff !important; }
+  html:root body #bnp_container :is(.bnp_btn_accept,.bnp_btn_reject) { background-color:rgb(0,103,184) !important; }
+  html:root body #bnp_container :is(.bnp_btn_accept,.bnp_btn_reject) a { color:#fff !important; }
+}
+
+/* GitHub: klebende Kopfzeilen und Dialoge deckend, damit nichts durchscheint */
+@-moz-document domain("github.com") {
+  html:root body :is([role="dialog"],[role="menu"],[role="listbox"],dialog,.Overlay,.SelectMenu-modal,.Popover-message,.dropdown-menu,.autocomplete-results) { --bgColor-default:rgb(24,30,45) !important; --bgColor-muted:rgb(30,37,54) !important; --bgColor-inset:rgb(18,23,35) !important; }
+  html:root body :is(.gh-header-sticky.is-stuck,.js-sticky-header.is-stuck,.file-header.sticky-file-header,[class*="stickyHeader" i],[class*="StickyHeader"],[class*="sticky-header" i]) { background-color:rgba(18,24,38,.92) !important; backdrop-filter:blur(20px) !important; }
+}
+
+/* GitLab: grosse Inhaltsflaeche, Tabellen und Felder ueber die eigenen Farbvariablen */
+@-moz-document domain("gitlab.com") {
+  html:root:root.gl-dark {
+    --gl-background-color-default:transparent !important; --gl-background-color-subtle:rgba(255,255,255,.05) !important; --gl-background-color-strong:rgba(255,255,255,.08) !important;
+    --gl-background-color-section:rgba(255,255,255,.05) !important; --gl-background-color-disabled:rgba(255,255,255,.04) !important; --gl-application-chrome-background-color:transparent !important;
+    --gl-control-background-color-default:rgba(255,255,255,.09) !important; --gl-control-background-color-disabled:rgba(255,255,255,.04) !important;
+    --gl-button-default-primary-background-color-default:rgba(255,255,255,.10) !important; --gl-nav-item-background-color-hover:rgba(255,255,255,.08) !important; --gl-nav-item-background-color-active:rgba(255,255,255,.12) !important;
+    --gl-background-color-overlap:rgb(24,30,45) !important; --gl-dropdown-background-color:rgb(24,30,45) !important;
+  }
+  html:root:root.gl-dark body :is([role="dialog"],[role="menu"],[role="listbox"],.modal-content,.popover,.gl-new-dropdown-panel,.dropdown-menu,.gl-drawer) { --gl-background-color-default:rgb(24,30,45) !important; --gl-background-color-subtle:rgb(30,37,54) !important; --gl-background-color-strong:rgb(36,44,63) !important; --gl-background-color-section:rgb(30,37,54) !important; background-color:rgb(24,30,45) !important; }
+  html:root:root.gl-dark body :is(.gl-nav-item.selected,.paneled-view,.content-panels,.panels-container,.panels-container > *) { background-color:transparent !important; }
+  html:root:root.gl-dark body :is(table.table,table.table tr,table.table td) { background-color:transparent !important; }
+  html:root:root.gl-dark body table.table th { background-color:rgba(255,255,255,.07) !important; }
+  html:root:root.gl-dark body .gl-nav-item.selected { background-color:rgba(255,255,255,.12) !important; }
+  html:root:root.gl-dark body :is(.gl-sticky,.sticky-top,.top-bar-fixed,.top-bar-container,.file-title-flex-parent.is-stuck) { background-color:rgba(18,24,38,.92) !important; backdrop-filter:blur(20px) !important; }
+}
+
+/* Stack Overflow: helle Farbskala wird zur dunklen, danach Glas */
+@-moz-document domain("stackoverflow.com") {
+  html:root { color-scheme:dark !important; }
+  html:root body, html:root body :is(.themed,.theme-light__forced,.theme-dark__forced) {
+    --white:rgb(24,30,45) !important; --black-050:rgba(255,255,255,.05) !important; --black-100:rgba(255,255,255,.07) !important; --black-150:rgba(255,255,255,.10) !important;
+    --black-200:rgba(255,255,255,.14) !important; --black-225:rgba(255,255,255,.18) !important; --black-250:rgba(255,255,255,.24) !important; --black-300:rgba(255,255,255,.34) !important;
+    --black-350:#aeb6c4 !important; --black-400:#c3cad6 !important; --black-500:#dde2ea !important; --black-600:#f3f5f9 !important; --black:#fff !important;
+    --blue-100:rgba(90,160,255,.16) !important; --blue-200:rgba(90,160,255,.28) !important; --blue-300:#5f97d6 !important; --blue-400:#8fc1fb !important; --blue-500:#abd0fc !important; --blue-600:#d5e7fe !important;
+    --orange-100:rgba(255,150,60,.15) !important; --orange-200:rgba(255,150,60,.28) !important; --orange-300:#c47a3c !important; --orange-400:#f9ab66 !important; --orange-500:#fbc697 !important; --orange-600:#fde4cd !important;
+    --green-100:rgba(80,200,130,.14) !important; --green-200:rgba(80,200,130,.26) !important; --green-300:#4c9a70 !important; --green-400:#7ed0a2 !important; --green-500:#a4dfbe !important; --green-600:#d4f0e0 !important;
+    --red-100:rgba(255,90,90,.16) !important; --red-200:rgba(255,90,90,.30) !important; --red-300:#cf6a6a !important; --red-400:#fba4a4 !important; --red-500:#fcc4c4 !important; --red-600:#fee3e3 !important;
+    --yellow-100:rgba(245,200,70,.13) !important; --yellow-200:rgba(245,200,70,.25) !important; --yellow-300:#a98a3a !important; --yellow-400:#f6d282 !important; --yellow-500:#f8dda2 !important; --yellow-600:#fceed0 !important;
+    --purple-100:rgba(150,150,255,.15) !important; --purple-200:rgba(150,150,255,.28) !important; --purple-300:#7f84cf !important; --purple-400:#bdc1fd !important; --purple-500:#d5d8fe !important; --purple-600:#ebecff !important;
+    --scrollbar:rgba(255,255,255,.2) !important; --highlight-color:#eef1f6 !important; --highlight-bg:rgba(0,0,0,.28) !important; --highlight-comment:#a4adbb !important; --highlight-punctuation:#ccd2dc !important; --highlight-keyword:#8fc1fb !important; --highlight-attribute:#8fc1fb !important; --highlight-namespace:#f9ab66 !important; --highlight-literal:#f9ab66 !important; --highlight-variable:#c3cf74 !important; --highlight-symbol:#e3a5dc !important;
+  }
+  html:root body.unified-theme, html:root body.unified-theme *, html:root body { --theme-background-color:transparent !important; --theme-content-background-color:transparent !important; --theme-content-border-color:rgba(255,255,255,.12) !important; }
+  html:root body .s-topbar { --theme-topbar-background-color:rgba(18,24,38,.86) !important; --theme-topbar-item-color:#dde2ea !important; --theme-topbar-item-color-hover:#fff !important; --theme-topbar-item-color-current:#fff !important; --theme-topbar-item-background-hover:rgba(255,255,255,.10) !important; --theme-topbar-search-background:rgba(255,255,255,.09) !important; --theme-topbar-search-color:#fff !important; --theme-topbar-search-placeholder:#aeb6c4 !important; --theme-topbar-search-border:rgba(255,255,255,.16) !important; --theme-topbar-select-background:rgba(255,255,255,.12) !important; --theme-topbar-select-color:#fff !important; background-color:rgba(18,24,38,.86) !important; backdrop-filter:blur(20px) !important; }
+  html:root body :is(.s-input,.s-textarea,.s-select > select,.wmd-input) { background-color:rgba(255,255,255,.09) !important; color:#fff !important; border-color:rgba(255,255,255,.18) !important; }
+  html:root body :is(.s-sidebarwidget,.s-card) { background-color:rgba(255,255,255,.05) !important; border-color:rgba(255,255,255,.12) !important; }
+  html:root body :is(.s-popover,.s-modal--dialog,.s-menu,.topbar-dialog,.s-topbar--menu) { background-color:rgb(24,30,45) !important; }
+  html:root body #left-sidebar .left-sidebar--sticky-container { background-color:transparent !important; }
+  html:root body :is(.s-prose,.s-code-block) pre, html:root body pre.s-code-block { background-color:rgba(0,0,0,.28) !important; }
+  html:root body .site-footer { background-color:rgba(0,0,0,.25) !important; }
+  html:root body .s-pagination--item.is-selected { color:#fff !important; }
+  html:root body .site-footer a { color:#c3cad6 !important; }
+  html:root body .s-topbar--logo .-img { filter:brightness(0) invert(1) !important; }
+}
+
+/* npm: eigenes Dunkeldesign per Variablen, feste helle Klassen nachgezogen */
+@-moz-document domain("npmjs.com") {
+  html:root:root {
+    color-scheme:dark !important;
+    --color-fg-default:#eef1f6 !important; --color-fg-muted:#c3cad6 !important; --color-fg-subtle:#a9b2c1 !important; --color-fg-on-emphasis:#fff !important; --color-fg-brand:#ff8080 !important; --color-fg-accent:#8fc1fb !important; --color-fg-success:#7ed0a2 !important; --color-fg-attention:#f6d282 !important; --color-fg-danger:#fba4a4 !important;
+    --color-bg-default:transparent !important; --color-bg-subtle:rgba(255,255,255,.05) !important; --color-bg-inset:rgba(255,255,255,.09) !important; --color-bg-accent:rgba(90,160,255,.15) !important; --color-bg-success:rgba(80,200,130,.14) !important; --color-bg-attention:rgba(245,200,70,.13) !important; --color-bg-danger:rgba(255,90,90,.15) !important; --color-bg-overlay:rgb(24,30,45) !important;
+    --color-border-default:rgba(255,255,255,.16) !important; --color-border-muted:rgba(255,255,255,.10) !important; --color-border-strong:rgba(255,255,255,.4) !important;
+    --header-color:#eef1f6 !important; --bg:transparent !important; --background-color:transparent !important; --copy-color:rgba(255,255,255,.85) !important; --code-bg:rgba(0,0,0,.28) !important;
+    --search-fg-default:#eef1f6 !important; --search-fg-muted:#c3cad6 !important; --search-bg-subtle:rgba(255,255,255,.09) !important; --search-border:rgba(255,255,255,.16) !important;
+    --wombat-red:#ff8f88 !important; --wombat-yellow:#e6bd4d !important; --wombat-violet:#c0afff !important; --wombat-purple:#dcbdfb !important; --wombat-green:#7ed08a !important; --wombat-teal:#6adbe3 !important;
+    --color-syntax-string:#a5d6ff !important; --color-syntax-constant:#b9c7ff !important; --color-syntax-keyword:#ff9b93 !important; --color-syntax-variable:#ffc58a !important; --color-syntax-support:#8fdb9b !important; --color-syntax-function:#dcbdfb !important;
+  }
+  html:root body { color:#eef1f6 !important; }
+  html:root body :is(.black,.black-90,.black-80,.hover-black:hover) { color:#eef1f6 !important; }
+  html:root body :is(.black-70,.black-60,.black-50,.black-40) { color:#c3cad6 !important; }
+  html:root body .bg-white { background-color:transparent !important; }
+  html:root body form#search > div, html:root body form#search > div > div { background-color:rgba(255,255,255,.07) !important; border-color:rgba(255,255,255,.16) !important; }
+  html:root body form#search input { background-color:transparent !important; color:#fff !important; }
+  html:root body #readme :is(p,li,td,h1,h2,h3,h4,h5,h6,strong) { color:#eef1f6 !important; }
+  html:root body #readme :is(pre,.highlight) { background-color:rgba(0,0,0,.28) !important; color:#eef1f6 !important; }
+  html:root body #readme .highlight pre { background-color:transparent !important; }
+  html:root body #readme code { background-color:rgba(255,255,255,.10) !important; color:#eef1f6 !important; }
+  html:root body #readme pre code { background-color:transparent !important; }
+  html:root body aside a[class*="br2"] { background:rgba(255,255,255,.07) !important; color:#eef1f6 !important; }
+  html:root body #readme :is(.pl-s,.pl-pds,.pl-s1) { color:#a5d6ff !important; }
+  html:root body #readme :is(.pl-c1,.pl-v) { color:#b9c7ff !important; }
+  html:root body #readme .pl-en { color:#dcbdfb !important; }
+  html:root body #readme .pl-smi { color:#eef1f6 !important; }
+  html:root body #readme .pl-ent { color:#8fdb9b !important; }
+  html:root body #readme .pl-k { color:#ff9b93 !important; }
+  html:root body #readme .pl-c { color:#a4adbb !important; }
+  html:root body a.link.db.fw6 > span { color:#eef1f6 !important; }
+  html:root body footer :is(a,h3,p,li) { color:#c3cad6 !important; }
+  html:root body header a[href="/"] svg, html:root body header a[aria-label="Npm" i] svg { filter:invert(1) !important; }
+  html:root body #pkg-list-exact-match { background-color:rgba(150,120,255,.28) !important; }
+  html:root body div:has(> #header):not(:has(form)) > #header { background-color:transparent !important; }
+  html:root body form#search input::placeholder { color:#aeb6c4 !important; }
+  html:root body header :is(ul,[role="menu"]):has(> li > a[href*="/settings"]) { background-color:rgb(24,30,45) !important; }
+}
+
+/* Wikipedia: Codex-Farben auf Dunkel, dann Glas. Farbige Tabellenzellen behalten dunkle Schrift */
+@-moz-document domain("wikipedia.org") {
+  html:root:root {
+    color-scheme:dark !important; background-color:transparent !important;
+    --color-base:#eef1f6 !important; --color-base--hover:#fff !important; --color-emphasized:#fff !important; --color-neutral:#ccd2dc !important; --color-subtle:#b4bcc9 !important; --color-base--subtle:#b4bcc9 !important; --color-placeholder:#b4bcc9 !important; --color-disabled:#7d8594 !important; --color-inverted:#101418 !important;
+    --color-progressive:#9cc0ff !important; --color-progressive--hover:#bdd5ff !important; --color-progressive--active:#d5e4ff !important; --color-visited:#c3b3ee !important; --color-visited--hover:#d7ccf5 !important; --color-link-red:#ff9d8f !important; --color-destructive:#ff9d8f !important; --color-destructive--hover:#ffbdb3 !important; --color-destructive--visited:#e2b0ae !important; --color-error:#ff9d8f !important; --color-warning:#e3b655 !important; --color-success:#62d0b0 !important; --color-icon-progressive:#9cc0ff !important; --color-content-added:#80cdb3 !important; --color-content-removed:#ff9d8f !important;
+    --background-color-base:transparent !important; --background-color-neutral:rgba(255,255,255,.09) !important; --background-color-neutral-subtle:rgba(255,255,255,.05) !important; --background-color-interactive:rgba(255,255,255,.09) !important; --background-color-interactive--hover:rgba(255,255,255,.14) !important; --background-color-interactive-subtle:rgba(255,255,255,.06) !important; --background-color-interactive-subtle--hover:rgba(255,255,255,.10) !important; --background-color-interactive-subtle--active:rgba(255,255,255,.16) !important; --background-color-disabled:rgba(255,255,255,.12) !important; --background-color-disabled-subtle:rgba(255,255,255,.05) !important;
+    --background-color-progressive-subtle:rgba(90,140,255,.18) !important; --background-color-progressive-subtle--hover:rgba(90,140,255,.28) !important; --background-color-destructive-subtle:rgba(255,90,70,.16) !important; --background-color-error-subtle:rgba(255,90,70,.16) !important; --background-color-warning-subtle:rgba(240,180,60,.14) !important; --background-color-success-subtle:rgba(60,200,150,.14) !important; --background-color-notice-subtle:rgba(255,255,255,.07) !important; --background-color-content-added:rgba(70,130,255,.32) !important; --background-color-content-removed:rgba(230,160,50,.30) !important; --background-color-target-text:rgba(230,120,50,.30) !important;
+    --border-color-base:rgba(255,255,255,.28) !important; --border-color-subtle:rgba(255,255,255,.18) !important; --border-color-muted:rgba(255,255,255,.12) !important; --border-color-disabled:rgba(255,255,255,.18) !important; --border-color-progressive:#7fa6f5 !important;
+    --box-shadow-color-alpha-base:rgba(0,0,0,.6) !important;
+  }
+  html:root body { color:#eef1f6 !important; }
+  html:root body .vector-sticky-pinned-container::after { background-image:none !important; }
+  html:root body .vector-sticky-header { background-color:rgba(18,24,38,.92) !important; backdrop-filter:blur(20px) !important; }
+  html:root body :is(.cdx-text-input__input,#searchInput,textarea,select) { background-color:rgba(255,255,255,.09) !important; color:#fff !important; }
+  html:root body :is(.vector-dropdown-content,.cdx-menu,.cdx-dialog,.cdx-popover,.mwe-popups,.mwe-popups-container,.oo-ui-window-frame,.oo-ui-popupWidget-popup,.suggestions-results,.uls-menu,.ve-ui-overlay .oo-ui-menuSelectWidget) { background-color:rgb(24,30,45) !important; background-image:none !important; color:#eef1f6 !important; }
+  html:root body .mwe-popups .mwe-popups-extract::after, html:root body .mwe-popups-extract[dir]::after { background-image:none !important; }
+  html:root body :is(.infobox,.toccolours,.wikitable,.navbox,.NavFrame,.rahmenfarbe1,figure[typeof~="mw:File/Thumb"],figcaption,.thumbinner,.toc) { background-color:rgba(255,255,255,.05) !important; color:#eef1f6 !important; border-color:rgba(255,255,255,.18) !important; }
+  html:root body .wikitable > * > tr > th, html:root body :is(.navbox-title,.navbox-group,.NavHead) { background-color:rgba(255,255,255,.09); color:#eef1f6; }
+  html:root body [class*="hintergrundfarbe"] { background-color:rgba(255,255,255,.06) !important; color:#eef1f6 !important; }
+  html:root body .mw-parser-output :is([style*="background:#"],[style*="background: #"],[style*="background-color:#"],[style*="background-color: #"],[bgcolor]):not([class*="hintergrundfarbe"]) { color:#202122 !important; }
+  html:root body .mw-parser-output :is([style*="background:#"],[style*="background: #"],[style*="background-color:#"],[style*="background-color: #"],[bgcolor]):not([class*="hintergrundfarbe"]) a { color:#0b3a9c !important; }
+  html:root body .mw-file-element { background-color:#f4f6fa !important; }
+  html:root body .infobox .mw-file-element[src$=".svg.png"] { border-radius:4px; }
+  html:root body :is([class*="mwe-math-fallback-image"],.mw-logo-wordmark,.mw-logo-tagline,.mw-wiki-logo) { filter:invert(1) hue-rotate(180deg) !important; background-color:transparent !important; }
+}
+
+/* Amazon: Farben fest im Code, kein Dunkeldesign. Heller deckender Grund, helle Menues und Dialoge */
+@-moz-document domain("amazon.de"), domain("amazon.com") {
+  html:root:root { background-color:#f4f6fa !important; --glas-float:rgb(255,255,255) !important; --ng4-float:rgb(255,255,255) !important; }
+}
+
+/* eBay: Farbvariablen auf Dunkel, dann Glas */
+@-moz-document domain("ebay.de"), domain("ebay.com") {
+  html:root:root, html:root:root :is(.QA00,[class*="ifh-root"]) {
+    color-scheme:dark !important;
+    --color-foreground-primary:#eef1f6 !important; --color-foreground-secondary:#b9c1ce !important; --color-foreground-disabled:#8d95a4 !important; --color-foreground-accent:#8fc1fb !important; --color-foreground-link-primary:#eef1f6 !important; --color-foreground-link-legal:#8fc1fb !important; --color-foreground-link-visited:#e3a5dc !important; --color-foreground-attention:#ff9d9d !important; --color-foreground-success:#9ad87a !important; --color-foreground-confirmation:#9ad87a !important; --color-foreground-warning:#f6d282 !important; --color-foreground-on-inverse:#101418 !important;
+    --color-background-primary:transparent !important; --color-background-secondary:rgba(255,255,255,.07) !important; --color-background-tertiary:rgba(255,255,255,.12) !important; --color-background-elevated:rgb(24,30,45) !important; --color-background-disabled:rgba(255,255,255,.14) !important; --color-background-inverse:#dde2ea !important; --color-background-strong:#dde2ea !important; --color-foreground-on-strong:#101418 !important; --color-background-education:rgba(90,160,255,.16) !important;
+    --color-foreground-on-accent:#fff !important; --color-foreground-on-attention:#fff !important; --color-foreground-on-success:#fff !important; --color-background-success:#2c7a36 !important; --color-foreground-on-disabled:#dde2ea !important; --color-foreground-on-warning:#101418 !important;
+    --color-neutral-100:rgb(24,30,45) !important; --color-neutral-200:rgba(255,255,255,.07) !important; --color-neutral-300:rgba(255,255,255,.14) !important; --color-neutral-400:rgba(255,255,255,.26) !important; --color-neutral-500:#98a1b0 !important; --color-neutral-600:#b9c1ce !important; --color-neutral-700:#dde2ea !important; --color-neutral-800:#eef1f6 !important; --color-neutral-900:#f7f9fc !important; --color-neutral-100-rgb:24,30,45 !important; --color-neutral-200-rgb:34,41,59 !important; --color-neutral-800-rgb:238,241,246 !important; --color-neutral-900-rgb:255,255,255 !important;
+    --color-border-subtle:rgba(255,255,255,.14) !important; --color-border-medium:rgba(255,255,255,.34) !important; --color-border-strong:rgba(255,255,255,.55) !important; --color-border-disabled:rgba(255,255,255,.18) !important; --color-border-accent:#8fc1fb !important; --color-stroke-subtle:rgba(255,255,255,.14) !important; --color-stroke-default:rgba(255,255,255,.34) !important;
+    --color-state-layer-hover:rgba(255,255,255,.08) !important; --color-state-layer-focus:rgba(255,255,255,.08) !important; --color-state-layer-pressed:rgba(255,255,255,.14) !important;
+  }
+  html:root body { color:#eef1f6 !important; }
+  html:root body :is(input:not([type="checkbox"],[type="radio"],[type="submit"],[type="image"]),select,textarea) { background-color:rgba(255,255,255,.09) !important; color:#fff !important; border-color:rgba(255,255,255,.18) !important; }
+  html:root body :is([role="dialog"],[role="menu"],[role="listbox"],.lightbox-dialog__window,.drawer-dialog__window,.gh-flyout__dialog,.ui-autocomplete,.fake-menu-button__menu,.menu-button__menu,.listbox-button__listbox,.infotip__overlay,.tourtip__overlay) { --color-background-primary:rgb(24,30,45) !important; }
+  html:root body :is(.lightbox-dialog__window,.drawer-dialog__window,.gh-flyout__dialog,.ui-autocomplete,.fake-menu-button__menu,.menu-button__menu,.listbox-button__listbox) { background-color:rgb(24,30,45) !important; }
+  html:root body :is(.gh-header,#gh,.gh-nav) :is(a,span,button):not(.btn--primary,.btn--primary *) { color:#dde2ea !important; }
+  html:root body .gh-flyout__target-a11y-btn { background-color:rgb(24,30,45) !important; }
+  html:root body .btn--secondary { color:#8fc1fb !important; }
+  html:root body .su-styled-text.positive { color:#9ad87a !important; }
+  html:root body .su-styled-text.negative { color:#ff9d9d !important; }
+  html:root body :is(.x-shop-with-confidence,.x-ebay-plus,.ux-section-module) { background-color:rgba(255,255,255,.05) !important; }
+  html:root body #gdpr-banner { background-color:rgba(18,24,38,.90) !important; backdrop-filter:blur(26px) !important; }
+}
+
+/* Steam: Verlaeufe ueber die ganze Breite und graue Listen; Bilder und gruene Kaufknoepfe bleiben */
+@-moz-document domain("store.steampowered.com"), domain("steamcommunity.com") {
+  html:root body :is(.game_page_background,.game_background_lighten,.game_background_glow,#responsive_page_template_content,.responsive_page_content,.page_content_ctn,.home_page_body_ctn) { background-color:transparent !important; }
+  html:root body .queue_and_playtime .game_background_lighten { background-image:none !important; }
+  html:root body :is(.forum_topic,.forum_paging,.bundle_contents_preview) { background-color:rgba(255,255,255,.05) !important; background-image:none !important; }
+  html:root body .forum_topic:hover { background-color:rgba(255,255,255,.12) !important; }
+  html:root body :is(.game_area_purchase_game,.game_area_purchase_game_wrapper .game_area_purchase_game,.block_content_inner,.rightbox,.glance_ctn,.responsive_apppage_details_right.block) { background-color:rgba(255,255,255,.05) !important; background-image:none !important; }
+  html:root body #footer { background-color:rgba(0,0,0,.25) !important; }
+  html:root body .home_pagecontent_ctn > .ctn_background { background-color:rgba(255,255,255,.05) !important; }
+  html:root body [id^="searchSuggestions"], html:root body :is(.popup_block_new,.popup_block,.popup_body,.newmodal_content,.supernav_content .submenu_store) { background-color:rgb(24,30,45) !important; background-image:none !important; }
+  html:root body div:has(> div > input[type="text"]):has(+ [id^="searchSuggestions"]) { background-color:rgba(255,255,255,.09) !important; }
+}
+
+/* Epic: Navigationsleiste, Suchfeld, Kacheln, Seitenliste */
+@-moz-document domain("store.epicgames.com") {
+  html:root body > nav, html:root body nav[class*="_topNav_"] { background-color:rgba(16,18,28,.80) !important; backdrop-filter:blur(20px) !important; }
+  html:root body input:not([type="checkbox"],[type="radio"]), html:root body div:has(> input[type="text"]) { background-color:rgba(255,255,255,.09) !important; }
+  html:root body div:has(> input) > input { background-color:transparent !important; }
+  html:root body [class*="_carouselButton_"], html:root body section[class*="_tile_"] { background-color:rgba(255,255,255,.05) !important; }
+  html:root body [class*="_activeCarouselButton_"], html:root body [class*="_progressBar_"] { background-color:rgba(255,255,255,.10) !important; }
+}
+
+/* Modrinth: Flaechen haengen an --surface-1 bis -5 */
+@-moz-document domain("modrinth.com") {
+  html:root:root:is(.dark-mode,.oled-mode,.retro-mode,.dark) {
+    --surface-1:transparent !important; --surface-1-5:transparent !important; --surface-2:rgba(255,255,255,.04) !important; --surface-2-5:rgba(255,255,255,.05) !important; --surface-3:rgba(255,255,255,.06) !important; --surface-4:rgba(255,255,255,.09) !important; --surface-5:rgba(255,255,255,.14) !important;
+    --color-button-bg-hover:rgba(255,255,255,.16) !important; --color-button-bg-active:rgba(255,255,255,.20) !important; --color-table-alternate-row:rgba(255,255,255,.04) !important; --color-tooltip-bg:rgb(24,30,45) !important; --color-divider:rgba(255,255,255,.14) !important;
+  }
+  html:root:root:is(.dark-mode,.oled-mode,.retro-mode,.dark) body { background-color:transparent !important; }
+  html:root:root:is(.dark-mode,.oled-mode,.retro-mode,.dark) body :is([role="dialog"],[role="menu"],[role="listbox"],.v-popper__popper,.modal-container,.modal-body,.vue-notification-group) { --surface-1:rgb(18,23,35) !important; --surface-2:rgb(21,27,41) !important; --surface-3:rgb(24,30,45) !important; --surface-4:rgb(34,41,59) !important; --surface-5:rgb(48,56,77) !important; --color-raised-bg:rgb(24,30,45) !important; --color-bg:rgb(18,23,35) !important; --color-button-bg:rgb(34,41,59) !important; }
+}
+
+/* CurseForge: aus der Seite nicht messbar (Cloudflare), nur ueber Seitenaufbau */
+@-moz-document domain("curseforge.com") {
+  html:root, html:root body, html:root body :is(#__next,#__next > div,main,.main-layout,.page-wrapper) { background-color:transparent !important; }
+  html:root body :is(.project-card,.search-input,input[type="search"],input[type="text"],select) { background-color:rgba(255,255,255,.07) !important; }
+  html:root body :is([role="dialog"],[role="menu"],[role="listbox"]) { background-color:rgb(24,30,45) !important; }
+}
+
+/* Planet Minecraft: Hintergrundbild und dunkle Bloecke */
+@-moz-document domain("planetminecraft.com") {
+  html:root, html:root body { background:transparent !important; }
+  html:root body :is(#container,#header,#nav-bar,#resource-list-header,ul.resource_list,.tab_options > ul,#footer,#popular-reel) { background-color:transparent !important; background-image:none !important; }
+  html:root body :is(#nav-bar,.search-box,.submenu_trigger,.currentpage) { background-color:rgba(255,255,255,.07) !important; }
+  html:root body li.resource { background-color:rgba(255,255,255,.05) !important; }
+  html:root body li.resource :is(li.resource,.resource_list,.team_member) { background-color:rgba(255,255,255,.04) !important; }
+  html:root body #qc-cmp2-ui .qc-cmp2-footer::before { background-image:none !important; }
+  html:root body .navmenu ul, html:root body .submenu { background-color:rgb(24,30,45) !important; }
+}
+
+/* SpigotMC: helles Forum ohne Dunkeldesign. Schrift hell, Flaechen Glas, orange Leisten bleiben */
+@-moz-document domain("spigotmc.org") {
+  html:root { color-scheme:dark !important; background-color:transparent !important; }
+  html:root body { background:transparent !important; color:#eef1f6 !important; }
+  html:root body :is(.mainContainer,.mainContainer_noSidebar,.mainContent,.resourceListBlock,.resourceListMain,.resourceListItem,.listBlock,.discussionListItem,.node,.nodeInfo,.message,.messageInfo,.messageUserBlock,.messageUserInfo,.sectionMain,.subHeading,.tabLinks,.tabLinks .blockLinksList,.navTab.selected .tabLinks,.pageNavLinkGroup,.bottomLinks,.primaryContent,.innerWidget,.resourceTabs,.resourceInfo) { background-color:transparent !important; background-image:none !important; color:#eef1f6 !important; }
+  html:root body :is(.secondaryContent,.section > .secondaryContent,.messageUserBlock,.bbCodeBlock,.bbCodeBlock .type,.bbCodeQuote,.sectionFooter,.formOverlay) { background-color:rgba(255,255,255,.05) !important; background-image:none !important; color:#eef1f6 !important; border-color:rgba(255,255,255,.14) !important; }
+  html:root body .mainContainer :is(h1,h2,h3,h4,p,dt,dd,label,.tagLine,.messageText,.titleText), html:root body .mainContainer_noSidebar :is(h1,h2,h3,h4,p,dt,dd,label,.tagLine,.messageText,.titleText) { color:#eef1f6 !important; }
+  html:root body :is(.muted,.count,.DateTime,.resourceDetails,.resourceDetails a,.stats dt,.extra,.faint) { color:#b9c1ce !important; }
+  html:root body .navTab.selected > .navLink { background-color:rgba(255,255,255,.18) !important; color:#fff !important; }
+  html:root body .tabLinks a { color:#dde2ea !important; }
+  html:root body :is(.textCtrl,select,textarea) { background-color:rgba(255,255,255,.09) !important; background-image:none !important; color:#fff !important; border-color:rgba(255,255,255,.18) !important; }
+  html:root body :is(.Menu,.xenOverlay .section,.xenOverlay .sectionMain,.xenTooltip,.autoCompleteList,#AccountMenu) { background-color:rgb(24,30,45) !important; background-image:none !important; color:#eef1f6 !important; }
+  html:root body .Menu :is(.primaryContent,.secondaryContent,.blockLinksList,.sectionFooter) { background-color:transparent !important; color:#eef1f6 !important; }
+  html:root body .Menu .blockLinksList a { color:#dde2ea !important; }
+}
+
+/* LinkedIn: eigene Farbvariablen auf Dunkel, Karten Glas */
+@-moz-document domain("linkedin.com") {
+  html:root:root, html:root:root body, html:root:root :is(.theme--light,.theme--dark,.theme--mercado) {
+    color-scheme:dark !important;
+    --color-text:rgba(255,255,255,.92) !important; --color-text-low-emphasis:rgba(255,255,255,.68) !important; --color-text-secondary:rgba(255,255,255,.68) !important; --color-text-active:#fff !important; --color-text-disabled:rgba(255,255,255,.38) !important; --color-label:rgba(255,255,255,.78) !important; --color-label-hover:#fff !important; --color-heading:rgba(255,255,255,.92) !important; --color-icon:rgba(255,255,255,.78) !important; --color-icon-nav:rgba(255,255,255,.72) !important; --color-icon-nav-active:#fff !important; --color-text-nav:rgba(255,255,255,.72) !important; --color-text-nav-active:#fff !important; --color-pill-label:rgba(255,255,255,.78) !important; --color-input-value:#fff !important; --color-input-hint:rgba(255,255,255,.62) !important; --color-input-placeholder:rgba(255,255,255,.62) !important;
+    --color-link:#8fc1fb !important; --color-link-hover:#b9d8fd !important; --color-link-active:#b9d8fd !important; --color-link-visited:#c3b3ee !important; --color-action:#8fc1fb !important; --color-action-hover:#b9d8fd !important; --color-button-label-secondary-emphasis:#8fc1fb !important; --color-button-label-secondary-emphasis-hover:#b9d8fd !important; --color-button-container-secondary-emphasis-border:#8fc1fb !important; --color-button-label-secondary:rgba(255,255,255,.78) !important; --color-button-container-secondary-border:rgba(255,255,255,.6) !important; --color-button-label-tertiary:rgba(255,255,255,.78) !important; --color-button-label-tertiary-hover:#fff !important; --color-button-label-tertiary-active:#fff !important;
+    --color-background:transparent !important; --color-canvas:transparent !important; --color-canvas-tint:transparent !important; --color-canvas-mobile:transparent !important; --color-background-canvas:transparent !important; --color-background-canvas-tint:transparent !important; --color-background-canvas-mobile:transparent !important; --color-background-canvas-dark:transparent !important;
+    --color-background-container:rgba(255,255,255,.05) !important; --color-background-container-tint:rgba(255,255,255,.07) !important; --color-surface:rgba(255,255,255,.05) !important; --color-surface-tint:rgba(255,255,255,.07) !important; --color-background-new-nav:transparent !important;
+    --color-input-container:rgba(255,255,255,.09) !important; --color-input-container-hover:rgba(255,255,255,.13) !important; --color-input-container-active:rgba(255,255,255,.13) !important; --color-input-container-border:rgba(255,255,255,.3) !important; --color-input-container-border-hover:rgba(255,255,255,.6) !important;
+    --color-border:rgba(255,255,255,.3) !important; --color-border-faint:rgba(255,255,255,.12) !important; --color-border-low-emphasis:rgba(255,255,255,.2) !important; --color-divider:rgba(255,255,255,.12) !important; --color-surface-border:rgba(255,255,255,.12) !important; --color-pill-container-border:rgba(255,255,255,.3) !important; --color-indicator-current:#fff !important;
+  }
+  html:root:root body { color:rgba(255,255,255,.92) !important; background-color:transparent !important; }
+  html:root:root body :is(p:not([class]),address,address p,.blurred_overlay__title,.tag-enabled) { color:rgba(255,255,255,.92) !important; }
+  html:root:root body .linkedin-tc__text a { color:#8fc1fb !important; }
+  html:root:root body :is(header.header,#global-nav,.global-nav,.scaffold-layout__sticky,.scaffold-layout-toolbar) { background-color:rgba(18,24,38,.86) !important; backdrop-filter:blur(20px) !important; }
+  html:root:root body :is([role="dialog"],[role="menu"],[role="listbox"],[role="alertdialog"],.modal__wrapper,.artdeco-dropdown__content,.artdeco-modal,.artdeco-hoverable-content__content,.msg-overlay-list-bubble,.msg-overlay-conversation-bubble,.search-global-typeahead__overlay,.google-auth__tnc-container) { --color-background-container:rgb(24,30,45) !important; --color-background-container-tint:rgb(30,37,54) !important; --color-surface:rgb(24,30,45) !important; background-color:rgb(24,30,45) !important; }
+  html:root:root body #artdeco-global-alert-container .artdeco-global-alert, html:root:root body #artdeco-global-alert-container { background-color:rgba(18,24,38,.86) !important; backdrop-filter:blur(26px) !important; }
+}
+
+/* Pinterest: Gestalt-Farbvariablen auf Dunkel; Bilder und roter Knopf bleiben */
+@-moz-document domain("pinterest.com"), domain("pinterest.de") {
+  html:root:root {
+    color-scheme:dark !important;
+    --sema-color-text-default:#f3f5f9 !important; --sema-color-text-subtle:#bdc4d0 !important; --sema-color-text-disabled:#8d95a4 !important; --sema-color-text-inverse:#101418 !important; --sema-color-text-link:#8fc1fb !important; --sema-color-text-info:#8fc1fb !important; --sema-color-text-error:#ff9d9d !important; --sema-color-text-success:#7ed0a2 !important;
+    --sema-color-icon-default:#f3f5f9 !important; --sema-color-icon-subtle:#bdc4d0 !important; --sema-color-icon-inverse:#101418 !important;
+    --sema-color-background-default:transparent !important; --sema-color-background-secondary:rgba(255,255,255,.11) !important; --sema-color-background-disabled:rgba(255,255,255,.08) !important; --sema-color-background-subtle:rgba(255,255,255,.05) !important; --sema-color-background-neutral-weak:rgba(255,255,255,.07) !important; --sema-color-background-inverse:#eef1f6 !important; --sema-color-background-selected:#eef1f6 !important; --sema-color-background-elevation:rgb(24,30,45) !important; --sema-color-background-elevated-opaque-default:rgb(24,30,45) !important; --sema-color-background-elevation-floating:rgb(24,30,45) !important; --sema-color-background-elevation-raised:rgb(24,30,45) !important;
+    --sema-color-background-info-weak:rgba(90,160,255,.16) !important; --sema-color-background-error-weak:rgba(255,90,90,.16) !important; --sema-color-background-warning-weak:rgba(245,200,70,.14) !important; --sema-color-background-success-weak:rgba(80,200,130,.14) !important; --sema-color-background-recommendation-weak:rgba(150,150,255,.16) !important;
+    --sema-color-border-decorative:rgba(255,255,255,.16) !important; --sema-color-border-interactive:rgba(255,255,255,.36) !important; --sema-color-border-disabled:rgba(255,255,255,.16) !important; --sema-color-border-selected:#eef1f6 !important;
+  }
+  html:root body { color:#f3f5f9 !important; background-color:transparent !important; }
+  html:root body header > div > div { background-color:rgba(18,24,38,.86) !important; }
+  html:root body header { backdrop-filter:none; }
+  html:root body [role="dialog"][aria-label="modal"] { background-color:transparent !important; box-shadow:none !important; }
+  html:root body [role="dialog"][aria-label="modal"] > div, html:root body :is([data-test-id="typeaheadResults"],#SuggestionsMenu) { background-color:rgb(24,30,45) !important; }
+}
+
+/* Notion: App-Rahmen, Seitenleiste und Text ueber die eigenen Variablen */
+@-moz-document domain("notion.so"), domain("notion.com"), domain("notion.site") {
+  html:root:root, html:root:root body.notion-body { background-color:transparent !important; }
+  html:root:root body :is(.notion-dark-theme,.notion-light-theme), html:root:root body.notion-body {
+    color-scheme:dark !important;
+    --c-texPri:#f0f2f6 !important; --c-texSec:#c3cad6 !important; --c-texTer:#a4adbb !important; --c-icoPri:#e4e8ef !important; --c-icoSec:#b9c1ce !important; --c-icoTer:#98a1b0 !important;
+    --c-bacPri:transparent !important; --c-bacSec:rgba(255,255,255,.04) !important; --c-bacTer:rgba(255,255,255,.09) !important; --c-bacEle:rgb(24,30,45) !important;
+    --ca-bacSecTra:rgba(255,255,255,.04) !important; --ca-bacTerTra:rgba(255,255,255,.07) !important; --ca-bacIntTra:rgba(255,255,255,.07) !important;
+    --c-borPri:rgba(255,255,255,.16) !important; --c-borSec:rgba(255,255,255,.12) !important; --ca-borPriTra:rgba(255,255,255,.14) !important; --ca-borSecTra:rgba(255,255,255,.10) !important;
+  }
+  html:root:root body :is(#notion-app,.notion-app-inner,.notion-cursor-listener,.notion-frame,.notion-sidebar-container,.notion-sidebar,.notion-scroller,.notion-topbar,main,main#main) { background-color:transparent !important; }
+  html:root:root body #notion-app > div > div:has(main), html:root:root body #notion-app > div > div > div:has(main) { background-color:transparent !important; }
+  html:root:root body :is(.notion-app-inner,main) { color:#f0f2f6 !important; }
+  html:root:root body header:has(.notion-topbar) { background-color:rgba(18,24,38,.86) !important; backdrop-filter:blur(20px) !important; }
+  html:root:root body :is(.notion-table-view-header-row,.notion-table-view-add-row,.pseudoSelection) { background-color:transparent !important; }
+  html:root:root body .notion-overlay-container { --c-bacPri:rgb(24,30,45) !important; --c-bacSec:rgb(30,37,54) !important; }
+  html:root:root body .notion-overlay-container :is([role="dialog"],[role="menu"]) { background-color:rgb(24,30,45) !important; }
+}
+
+/* Telegram Web K und A: Hintergrundbild weg, Leisten Glas, Menues deckend */
+@-moz-document domain("web.telegram.org") {
+  html:root:is(.night,.theme-dark), html:root:is(.night,.theme-dark) body { --background-color:transparent !important; --surface-color:rgba(255,255,255,.06) !important; --color-background:rgba(255,255,255,.04) !important; --theme-background-color:transparent !important; --light-filled-secondary-text-color:rgba(255,255,255,.09) !important; --border-color:rgba(255,255,255,.10) !important; background-color:transparent !important; background-image:none !important; }
+  html:root:is(.night,.theme-dark) body [class*="_Slot_"][class*="_SlotActive_"], html:root:is(.night,.theme-dark) body :is(.chat-background-item,#MiddleColumn-bg,#page-chats,#column-left,#column-center,#column-right,#LeftColumn,#MiddleColumn,#RightColumn,.sidebar-content,.chats-container) { background-color:transparent !important; background-image:none !important; }
+  html:root:is(.night,.theme-dark) body [class*="_Container_"] > [class*="_Layer_"], html:root:is(.night,.theme-dark) body [class*="_Slot_"][class*="_IsPattern_"] { display:none !important; }
+  html:root:is(.night,.theme-dark) body [class*="_cardsContainer_"] > div { background-color:rgba(255,255,255,.05) !important; }
+  html:root:is(.night,.theme-dark) body :is(.sidebar-header,.topbar,.MiddleHeader,.left-header) { background-color:rgba(18,24,38,.80) !important; backdrop-filter:blur(20px) !important; }
+  html:root:is(.night,.theme-dark) body :is(.input-search,.input-search-input,.SearchInput) { background-color:rgba(255,255,255,.09) !important; }
+  html:root:is(.night,.theme-dark) body .bubble:not(.is-out,.sticker,.emoji-big,.just-media) .bubble-content { --message-background-color:rgba(30,37,54,.92) !important; }
+  html:root:is(.night,.theme-dark) body :is(.btn-menu,.popup,.popup-container,.emoji-dropdown,.autocomplete-helper,.menu-container,.modal-dialog,.bubble.menu-container) { --surface-color:rgb(24,30,45) !important; --background-color:rgb(24,30,45) !important; --color-background:rgb(24,30,45) !important; background-color:rgb(24,30,45) !important; }
+}
+
+/* Crunchyroll: Hinweis oben hell mit dunkler Schrift lassen, sonst Glas */
+@-moz-document domain("crunchyroll.com") {
+  html:root body .erc-anonymous-consent, html:root body .erc-anonymous-consent [role="dialog"] { background-color:rgba(18,24,38,.90) !important; backdrop-filter:none !important; }
+  html:root body .erc-anonymous-consent :is(p,h1,h2,h3,span,div):not(button *) { color:#fff !important; }
+  html:root body :is(.erc-large-header,.erc-header,.app-layout__header--ywueY,header) { background-color:rgba(18,24,38,.80) !important; }
+  html:root body :is(.erc-user-menu,.erc-header-menu,[class*="dropdown-menu"],[class*="submenu"]) { background-color:rgb(24,30,45) !important; }
+  html:root body :is(.erc-footer,footer,.app-layout__footer--jgOfu) { background-color:transparent !important; }
+}
+/* Cookie-Hinweise: Schrift lesbar halten */
+@-moz-document domain("soundcloud.com") {
+  html:root body #onetrust-banner-sdk :is(h2,h3,p,div,span,li,b,strong):not(button *) { color:#eef1f6 !important; }
+  html:root body #onetrust-banner-sdk a { color:#a9ccff !important; }
+}
+@-moz-document domain("google.com"), domain("google.de") {
+  html:root:root body #CXQnmb button .sy4vM, html:root:root body #CXQnmb button .sy4vM * { color:#101418 !important; }
+}
+@-moz-document domain("grok.com") {
+  html:root:root body button:is(.bg-primary,[class*="bg-primary "],[class*="bg-white"],[class*="bg-fg-primary"],[class*="bg-button-filled"]), html:root:root body button:is(.bg-primary,[class*="bg-primary "],[class*="bg-white"],[class*="bg-fg-primary"],[class*="bg-button-filled"]) * { color:#101418 !important; }
+}
+/* GLAS-SEITEN END */

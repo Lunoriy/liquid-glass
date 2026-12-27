@@ -1,0 +1,1286 @@
+/* GRAU START: erzeugt von grau.py */
+.icon-button,
+.login-dialog-button.next-button,
+.login-dialog-button.a11y-button,
+.login-dialog-button.cancel-button,
+.login-dialog-button.switch-user-button,
+.login-dialog-button.login-dialog-auth-menu-button,
+.login-dialog-button.login-dialog-session-list-button,
+.screenshot-ui-show-pointer-button,
+.message .message-header .message-expand-button,
+.message .message-header .message-close-button,
+.message-notification-group .message-collapse-button,
+.calendar .calendar-month-header .pager-button,
+.button,
+.calendar .calendar-day-heading,
+.calendar .calendar-day,
+.calendar .calendar-month-header .calendar-month-label,
+.icon-button.flat,
+.flat.login-dialog-button.next-button,
+.flat.login-dialog-button.a11y-button,
+.flat.login-dialog-button.cancel-button,
+.flat.login-dialog-button.switch-user-button,
+.flat.login-dialog-button.login-dialog-auth-menu-button,
+.flat.login-dialog-button.login-dialog-session-list-button,
+.flat.screenshot-ui-show-pointer-button,
+.message .message-header .flat.message-expand-button,
+.message .message-header .flat.message-close-button,
+.message-notification-group .flat.message-collapse-button,
+.button.flat,
+.calendar,
+.datemenu-today-button,
+.quick-toggle-menu,
+.message,
+.events-button,
+.world-clocks-button,
+.weather-button,
+StEntry,
+.screenshot-ui-panel,
+.workspace-switcher,
+.switcher-list,
+.resize-popup,
+.osd-window,
+.screenshot-ui-type-button,
+.login-dialog .login-dialog-prompt-entry,
+.app-folder-dialog .folder-name-container .folder-name-entry,
+.search-entry,
+StScrollBar > .vhandle,
+StScrollBar > .hhandle,
+.popup-menu-content,
+.candidate-popup-content,
+.popup-sub-menu,
+.message:second-in-stack,
+.message:lower-in-stack,
+.modal-dialog,
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device,
+.switcher-list .item-box,
+.screenshot-ui-screen-selector,
+#panel,
+.quick-toggle-has-menu .quick-toggle-menu-button,
+.screenshot-ui-close-button,
+.search-section-content,
+.list-search-result,
+.search-provider-icon,
+#dash .dash-background,
+#dash .dash-item-container .show-apps .overview-icon,
+#dash .dash-item-container .overview-tile .overview-icon,
+#dash .dash-item-container .grid-search-result .overview-icon,
+.overview-tile,
+.grid-search-result,
+.app-folder,
+.app-folder-dialog,
+.app-folder-dialog .icon-button,
+.app-folder-dialog .login-dialog-button.next-button,
+.app-folder-dialog .login-dialog-button.a11y-button,
+.app-folder-dialog .login-dialog-button.cancel-button,
+.app-folder-dialog .login-dialog-button.switch-user-button,
+.app-folder-dialog .login-dialog-button.login-dialog-auth-menu-button,
+.app-folder-dialog .login-dialog-button.login-dialog-session-list-button,
+.app-folder-dialog .calendar .calendar-month-header .pager-button,
+.calendar .calendar-month-header .app-folder-dialog .pager-button,
+.app-folder-dialog .message-notification-group .message-collapse-button,
+.message-notification-group .app-folder-dialog .message-collapse-button,
+.app-folder-dialog .message .message-header .message-expand-button,
+.message .message-header .app-folder-dialog .message-expand-button,
+.app-folder-dialog .message .message-header .message-close-button,
+.message .message-header .app-folder-dialog .message-close-button,
+.app-folder-dialog .screenshot-ui-show-pointer-button,
+.app-folder-dialog .page-navigation-arrow,
+.app-folder-dialog .overview-tile,
+.app-folder-dialog .grid-search-result,
+.page-navigation-arrow,
+.workspace-thumbnails .workspace-thumbnail,
+.login-dialog-not-listed-button,
+.login-dialog .login-dialog-auth-list-title,
+.login-dialog .login-dialog-auth-list-item,
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item,
+.login-dialog .login-button { background-color: rgba(255,255,255,0.10); }
+.icon-button:focus,
+.login-dialog-button.next-button:focus,
+.login-dialog-button.a11y-button:focus,
+.login-dialog-button.cancel-button:focus,
+.login-dialog-button.switch-user-button:focus,
+.login-dialog-button.login-dialog-auth-menu-button:focus,
+.login-dialog-button.login-dialog-session-list-button:focus,
+.screenshot-ui-show-pointer-button:focus,
+.message .message-header .message-expand-button:focus,
+.message .message-header .message-close-button:focus,
+.message-notification-group .message-collapse-button:focus,
+.calendar .calendar-month-header .pager-button:focus,
+.button:focus,
+.quick-toggle-menu:focus,
+.message:focus,
+.events-button:focus,
+.world-clocks-button:focus,
+.weather-button:focus,
+.calendar:focus,
+.datemenu-today-button:focus,
+StEntry:focus,
+.login-dialog .login-dialog-prompt-entry:focus,
+.app-folder-dialog .folder-name-container .folder-name-entry:focus,
+.search-entry:focus,
+.quick-toggle-has-menu .quick-toggle-menu-button:focus,
+.app-folder:focus,
+.word-suggestions StButton:focus,
+.login-dialog .login-dialog-auth-list-title:focus,
+.login-dialog .login-dialog-auth-list-item:focus,
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:focus,
+.login-dialog .login-button:focus { background-color: rgba(255,255,255,0.16); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.34) !important; }
+.icon-button:focus:hover,
+.login-dialog-button.next-button:focus:hover,
+.login-dialog-button.a11y-button:focus:hover,
+.login-dialog-button.cancel-button:focus:hover,
+.login-dialog-button.switch-user-button:focus:hover,
+.login-dialog-button.login-dialog-auth-menu-button:focus:hover,
+.login-dialog-button.login-dialog-session-list-button:focus:hover,
+.screenshot-ui-show-pointer-button:focus:hover,
+.message .message-header .message-expand-button:focus:hover,
+.message .message-header .message-close-button:focus:hover,
+.message-notification-group .message-collapse-button:focus:hover,
+.calendar .calendar-month-header .pager-button:focus:hover,
+.button:focus:hover,
+.icon-button:hover,
+.login-dialog-button.next-button:hover,
+.login-dialog-button.a11y-button:hover,
+.login-dialog-button.cancel-button:hover,
+.login-dialog-button.switch-user-button:hover,
+.login-dialog-button.login-dialog-auth-menu-button:hover,
+.login-dialog-button.login-dialog-session-list-button:hover,
+.screenshot-ui-show-pointer-button:hover,
+.message .message-header .message-expand-button:hover,
+.message .message-header .message-close-button:hover,
+.message-notification-group .message-collapse-button:hover,
+.calendar .calendar-month-header .pager-button:hover,
+.button:hover,
+.calendar .calendar-day-heading:focus:hover,
+.calendar .calendar-day:focus:hover,
+.calendar .calendar-month-header .calendar-month-label:focus:hover,
+.icon-button.flat:focus:hover,
+.flat.login-dialog-button.next-button:focus:hover,
+.flat.login-dialog-button.a11y-button:focus:hover,
+.flat.login-dialog-button.cancel-button:focus:hover,
+.flat.login-dialog-button.switch-user-button:focus:hover,
+.flat.login-dialog-button.login-dialog-auth-menu-button:focus:hover,
+.flat.login-dialog-button.login-dialog-session-list-button:focus:hover,
+.flat.screenshot-ui-show-pointer-button:focus:hover,
+.message .message-header .flat.message-expand-button:focus:hover,
+.message .message-header .flat.message-close-button:focus:hover,
+.message-notification-group .flat.message-collapse-button:focus:hover,
+.button.flat:focus:hover,
+.calendar .calendar-day-heading:hover,
+.calendar .calendar-day:hover,
+.calendar .calendar-month-header .calendar-month-label:hover,
+.icon-button.flat:hover,
+.flat.login-dialog-button.next-button:hover,
+.flat.login-dialog-button.a11y-button:hover,
+.flat.login-dialog-button.cancel-button:hover,
+.flat.login-dialog-button.switch-user-button:hover,
+.flat.login-dialog-button.login-dialog-auth-menu-button:hover,
+.flat.login-dialog-button.login-dialog-session-list-button:hover,
+.flat.screenshot-ui-show-pointer-button:hover,
+.message .message-header .flat.message-expand-button:hover,
+.message .message-header .flat.message-close-button:hover,
+.message-notification-group .flat.message-collapse-button:hover,
+.button.flat:hover,
+.quick-toggle-menu:hover,
+.message:hover,
+.events-button:hover,
+.world-clocks-button:hover,
+.weather-button:hover,
+.quick-toggle-menu:focus:hover,
+.message:focus:hover,
+.events-button:focus:hover,
+.world-clocks-button:focus:hover,
+.weather-button:focus:hover,
+.calendar:hover,
+.datemenu-today-button:hover,
+.calendar:focus:hover,
+.datemenu-today-button:focus:hover,
+StEntry:hover,
+.screenshot-ui-type-button:focus:hover,
+.screenshot-ui-type-button:hover,
+.login-dialog .login-dialog-prompt-entry:hover,
+.app-folder-dialog .folder-name-container .folder-name-entry:hover,
+.search-entry:hover,
+StScrollBar > .vhandle:hover,
+StScrollBar > .hhandle:hover,
+.popup-menu-item:hover,
+.popup-sub-menu .popup-menu-item:hover,
+.message-media-control:hover,
+.candidate-box:hover,
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:focus:hover,
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:hover,
+.switcher-list .item-box:focus:hover,
+.switcher-list .item-box:hover,
+.quick-toggle-has-menu .quick-toggle-menu-button:focus:hover,
+.quick-toggle-has-menu .quick-toggle-menu-button:hover,
+.screenshot-ui-close-button:hover,
+.list-search-result:focus:hover,
+.search-provider-icon:focus:hover,
+.list-search-result:hover,
+.search-provider-icon:hover,
+#dash .dash-item-container .show-apps:focus .overview-icon:hover,
+#dash .dash-item-container .overview-tile:focus .overview-icon:hover,
+#dash .dash-item-container .grid-search-result:focus .overview-icon:hover,
+#dash .dash-item-container .show-apps:hover .overview-icon,
+#dash .dash-item-container .overview-tile:hover .overview-icon,
+#dash .dash-item-container .grid-search-result:hover .overview-icon,
+.overview-tile:focus:hover,
+.grid-search-result:focus:hover,
+.overview-tile:hover,
+.grid-search-result:hover,
+.app-folder:focus:hover,
+.app-folder:hover,
+.app-folder-dialog .icon-button:hover,
+.app-folder-dialog .login-dialog-button.next-button:hover,
+.app-folder-dialog .login-dialog-button.a11y-button:hover,
+.app-folder-dialog .login-dialog-button.cancel-button:hover,
+.app-folder-dialog .login-dialog-button.switch-user-button:hover,
+.app-folder-dialog .login-dialog-button.login-dialog-auth-menu-button:hover,
+.app-folder-dialog .login-dialog-button.login-dialog-session-list-button:hover,
+.app-folder-dialog .calendar .calendar-month-header .pager-button:hover,
+.calendar .calendar-month-header .app-folder-dialog .pager-button:hover,
+.app-folder-dialog .message-notification-group .message-collapse-button:hover,
+.message-notification-group .app-folder-dialog .message-collapse-button:hover,
+.app-folder-dialog .message .message-header .message-expand-button:hover,
+.message .message-header .app-folder-dialog .message-expand-button:hover,
+.app-folder-dialog .message .message-header .message-close-button:hover,
+.message .message-header .app-folder-dialog .message-close-button:hover,
+.app-folder-dialog .screenshot-ui-show-pointer-button:hover,
+.app-folder-dialog .page-navigation-arrow:hover,
+.app-folder-dialog .overview-tile:focus:hover,
+.app-folder-dialog .grid-search-result:focus:hover,
+.app-folder-dialog .overview-tile:hover,
+.app-folder-dialog .grid-search-result:hover,
+.page-navigation-arrow:hover,
+.word-suggestions StButton:focus:hover,
+.word-suggestions StButton:hover,
+.login-dialog-not-listed-button:focus:hover,
+.login-dialog-not-listed-button:hover,
+.login-dialog .login-dialog-auth-list-title:focus:hover,
+.login-dialog .login-dialog-auth-list-item:focus:hover,
+.login-dialog .login-dialog-auth-list-title:hover,
+.login-dialog .login-dialog-auth-list-item:hover,
+.login-dialog-item-icon:hover,
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:focus:hover,
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:hover,
+.login-dialog .login-button:focus:hover,
+.login-dialog .login-button:hover,
+#unlockDialogNotifications > .vhandle:hover,
+#unlockDialogNotifications > .vhandle:focus,
+#unlockDialogNotifications > .hhandle:hover,
+#unlockDialogNotifications > .hhandle:focus { background-color: rgba(255,255,255,0.16); }
+.icon-button:insensitive,
+.login-dialog-button.next-button:insensitive,
+.login-dialog-button.a11y-button:insensitive,
+.login-dialog-button.cancel-button:insensitive,
+.login-dialog-button.switch-user-button:insensitive,
+.login-dialog-button.login-dialog-auth-menu-button:insensitive,
+.login-dialog-button.login-dialog-session-list-button:insensitive,
+.screenshot-ui-show-pointer-button:insensitive,
+.message .message-header .message-expand-button:insensitive,
+.message .message-header .message-close-button:insensitive,
+.message-notification-group .message-collapse-button:insensitive,
+.calendar .calendar-month-header .pager-button:insensitive,
+.button:insensitive,
+.calendar .calendar-day-heading:insensitive,
+.calendar .calendar-day:insensitive,
+.calendar .calendar-month-header .calendar-month-label:insensitive,
+.icon-button.flat:insensitive,
+.flat.login-dialog-button.next-button:insensitive,
+.flat.login-dialog-button.a11y-button:insensitive,
+.flat.login-dialog-button.cancel-button:insensitive,
+.flat.login-dialog-button.switch-user-button:insensitive,
+.flat.login-dialog-button.login-dialog-auth-menu-button:insensitive,
+.flat.login-dialog-button.login-dialog-session-list-button:insensitive,
+.flat.screenshot-ui-show-pointer-button:insensitive,
+.message .message-header .flat.message-expand-button:insensitive,
+.message .message-header .flat.message-close-button:insensitive,
+.message-notification-group .flat.message-collapse-button:insensitive,
+.button.flat:insensitive,
+.quick-toggle-menu:insensitive,
+.message:insensitive,
+.events-button:insensitive,
+.world-clocks-button:insensitive,
+.weather-button:insensitive,
+.calendar:insensitive,
+.datemenu-today-button:insensitive,
+StEntry:insensitive,
+.screenshot-ui-type-button:insensitive,
+.login-dialog .login-dialog-prompt-entry:insensitive,
+.app-folder-dialog .folder-name-container .folder-name-entry:insensitive,
+.search-entry:insensitive,
+.popup-menu-item:insensitive,
+.popup-sub-menu .popup-menu-item:insensitive,
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:insensitive,
+.switcher-list .item-box:insensitive,
+.quick-settings-system-item .power-item:insensitive,
+.list-search-result:insensitive,
+.search-provider-icon:insensitive,
+.overview-tile:insensitive,
+.grid-search-result:insensitive,
+.app-folder:insensitive,
+.app-folder-dialog .overview-tile:insensitive,
+.app-folder-dialog .grid-search-result:insensitive,
+.login-dialog .login-dialog-auth-list-title:insensitive,
+.login-dialog .login-dialog-auth-list-item:insensitive,
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:insensitive,
+.login-dialog .login-button:insensitive { background-color: rgba(255,255,255,0.05); }
+.icon-button:selected,
+.login-dialog-button.next-button:selected,
+.login-dialog-button.a11y-button:selected,
+.login-dialog-button.cancel-button:selected,
+.login-dialog-button.switch-user-button:selected,
+.login-dialog-button.login-dialog-auth-menu-button:selected,
+.login-dialog-button.login-dialog-session-list-button:selected,
+.screenshot-ui-show-pointer-button:selected,
+.message .message-header .message-expand-button:selected,
+.message .message-header .message-close-button:selected,
+.message-notification-group .message-collapse-button:selected,
+.calendar .calendar-month-header .pager-button:selected,
+.button:selected,
+.icon-button:active,
+.login-dialog-button.next-button:active,
+.login-dialog-button.a11y-button:active,
+.login-dialog-button.cancel-button:active,
+.login-dialog-button.switch-user-button:active,
+.login-dialog-button.login-dialog-auth-menu-button:active,
+.login-dialog-button.login-dialog-session-list-button:active,
+.screenshot-ui-show-pointer-button:active,
+.message .message-header .message-expand-button:active,
+.message .message-header .message-close-button:active,
+.message-notification-group .message-collapse-button:active,
+.calendar .calendar-month-header .pager-button:active,
+.button:active,
+.icon-button:selected:focus,
+.login-dialog-button.next-button:selected:focus,
+.login-dialog-button.a11y-button:selected:focus,
+.login-dialog-button.cancel-button:selected:focus,
+.login-dialog-button.switch-user-button:selected:focus,
+.login-dialog-button.login-dialog-auth-menu-button:selected:focus,
+.login-dialog-button.login-dialog-session-list-button:selected:focus,
+.screenshot-ui-show-pointer-button:selected:focus,
+.message .message-header .message-expand-button:selected:focus,
+.message .message-header .message-close-button:selected:focus,
+.message-notification-group .message-collapse-button:selected:focus,
+.calendar .calendar-month-header .pager-button:selected:focus,
+.button:selected:focus,
+.icon-button:active:focus,
+.login-dialog-button.next-button:active:focus,
+.login-dialog-button.a11y-button:active:focus,
+.login-dialog-button.cancel-button:active:focus,
+.login-dialog-button.switch-user-button:active:focus,
+.login-dialog-button.login-dialog-auth-menu-button:active:focus,
+.login-dialog-button.login-dialog-session-list-button:active:focus,
+.screenshot-ui-show-pointer-button:active:focus,
+.message .message-header .message-expand-button:active:focus,
+.message .message-header .message-close-button:active:focus,
+.message-notification-group .message-collapse-button:active:focus,
+.calendar .calendar-month-header .pager-button:active:focus,
+.button:active:focus,
+.icon-button:checked,
+.login-dialog-button.next-button:checked,
+.login-dialog-button.a11y-button:checked,
+.login-dialog-button.cancel-button:checked,
+.login-dialog-button.switch-user-button:checked,
+.login-dialog-button.login-dialog-auth-menu-button:checked,
+.login-dialog-button.login-dialog-session-list-button:checked,
+.screenshot-ui-show-pointer-button:checked,
+.message .message-header .message-expand-button:checked,
+.message .message-header .message-close-button:checked,
+.message-notification-group .message-collapse-button:checked,
+.calendar .calendar-month-header .pager-button:checked,
+.button:checked,
+.icon-button:checked:active,
+.login-dialog-button.next-button:checked:active,
+.login-dialog-button.a11y-button:checked:active,
+.login-dialog-button.cancel-button:checked:active,
+.login-dialog-button.switch-user-button:checked:active,
+.login-dialog-button.login-dialog-auth-menu-button:checked:active,
+.login-dialog-button.login-dialog-session-list-button:checked:active,
+.screenshot-ui-show-pointer-button:checked:active,
+.message .message-header .message-expand-button:checked:active,
+.message .message-header .message-close-button:checked:active,
+.message-notification-group .message-collapse-button:checked:active,
+.calendar .calendar-month-header .pager-button:checked:active,
+.button:checked:active,
+.calendar .calendar-day-heading:selected,
+.calendar .calendar-day:selected,
+.calendar .calendar-month-header .calendar-month-label:selected,
+.icon-button.flat:selected,
+.flat.login-dialog-button.next-button:selected,
+.flat.login-dialog-button.a11y-button:selected,
+.flat.login-dialog-button.cancel-button:selected,
+.flat.login-dialog-button.switch-user-button:selected,
+.flat.login-dialog-button.login-dialog-auth-menu-button:selected,
+.flat.login-dialog-button.login-dialog-session-list-button:selected,
+.flat.screenshot-ui-show-pointer-button:selected,
+.message .message-header .flat.message-expand-button:selected,
+.message .message-header .flat.message-close-button:selected,
+.message-notification-group .flat.message-collapse-button:selected,
+.button.flat:selected,
+.calendar .calendar-day-heading:active,
+.calendar .calendar-day:active,
+.calendar .calendar-month-header .calendar-month-label:active,
+.icon-button.flat:active,
+.flat.login-dialog-button.next-button:active,
+.flat.login-dialog-button.a11y-button:active,
+.flat.login-dialog-button.cancel-button:active,
+.flat.login-dialog-button.switch-user-button:active,
+.flat.login-dialog-button.login-dialog-auth-menu-button:active,
+.flat.login-dialog-button.login-dialog-session-list-button:active,
+.flat.screenshot-ui-show-pointer-button:active,
+.message .message-header .flat.message-expand-button:active,
+.message .message-header .flat.message-close-button:active,
+.message-notification-group .flat.message-collapse-button:active,
+.button.flat:active,
+.calendar .calendar-day-heading:selected:focus,
+.calendar .calendar-day:selected:focus,
+.calendar .calendar-month-header .calendar-month-label:selected:focus,
+.icon-button.flat:selected:focus,
+.flat.login-dialog-button.next-button:selected:focus,
+.flat.login-dialog-button.a11y-button:selected:focus,
+.flat.login-dialog-button.cancel-button:selected:focus,
+.flat.login-dialog-button.switch-user-button:selected:focus,
+.flat.login-dialog-button.login-dialog-auth-menu-button:selected:focus,
+.flat.login-dialog-button.login-dialog-session-list-button:selected:focus,
+.flat.screenshot-ui-show-pointer-button:selected:focus,
+.message .message-header .flat.message-expand-button:selected:focus,
+.message .message-header .flat.message-close-button:selected:focus,
+.message-notification-group .flat.message-collapse-button:selected:focus,
+.button.flat:selected:focus,
+.calendar .calendar-day-heading:active:focus,
+.calendar .calendar-day:active:focus,
+.calendar .calendar-month-header .calendar-month-label:active:focus,
+.icon-button.flat:active:focus,
+.flat.login-dialog-button.next-button:active:focus,
+.flat.login-dialog-button.a11y-button:active:focus,
+.flat.login-dialog-button.cancel-button:active:focus,
+.flat.login-dialog-button.switch-user-button:active:focus,
+.flat.login-dialog-button.login-dialog-auth-menu-button:active:focus,
+.flat.login-dialog-button.login-dialog-session-list-button:active:focus,
+.flat.screenshot-ui-show-pointer-button:active:focus,
+.message .message-header .flat.message-expand-button:active:focus,
+.message .message-header .flat.message-close-button:active:focus,
+.message-notification-group .flat.message-collapse-button:active:focus,
+.button.flat:active:focus,
+.calendar .calendar-day-heading:checked,
+.calendar .calendar-day:checked,
+.calendar .calendar-month-header .calendar-month-label:checked,
+.icon-button.flat:checked,
+.flat.login-dialog-button.next-button:checked,
+.flat.login-dialog-button.a11y-button:checked,
+.flat.login-dialog-button.cancel-button:checked,
+.flat.login-dialog-button.switch-user-button:checked,
+.flat.login-dialog-button.login-dialog-auth-menu-button:checked,
+.flat.login-dialog-button.login-dialog-session-list-button:checked,
+.flat.screenshot-ui-show-pointer-button:checked,
+.message .message-header .flat.message-expand-button:checked,
+.message .message-header .flat.message-close-button:checked,
+.message-notification-group .flat.message-collapse-button:checked,
+.button.flat:checked,
+.calendar .calendar-day-heading:checked:active,
+.calendar .calendar-day:checked:active,
+.calendar .calendar-month-header .calendar-month-label:checked:active,
+.icon-button.flat:checked:active,
+.flat.login-dialog-button.next-button:checked:active,
+.flat.login-dialog-button.a11y-button:checked:active,
+.flat.login-dialog-button.cancel-button:checked:active,
+.flat.login-dialog-button.switch-user-button:checked:active,
+.flat.login-dialog-button.login-dialog-auth-menu-button:checked:active,
+.flat.login-dialog-button.login-dialog-session-list-button:checked:active,
+.flat.screenshot-ui-show-pointer-button:checked:active,
+.message .message-header .flat.message-expand-button:checked:active,
+.message .message-header .flat.message-close-button:checked:active,
+.message-notification-group .flat.message-collapse-button:checked:active,
+.button.flat:checked:active,
+.quick-toggle-menu:active,
+.message:active,
+.events-button:active,
+.world-clocks-button:active,
+.weather-button:active,
+.quick-toggle-menu:active:focus,
+.message:active:focus,
+.events-button:active:focus,
+.world-clocks-button:active:focus,
+.weather-button:active:focus,
+.calendar:active,
+.datemenu-today-button:active,
+.calendar:active:focus,
+.datemenu-today-button:active:focus,
+.notification-button:checked,
+.notification-button:checked:active,
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:checked,
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:checked:active,
+.screenshot-ui-type-button:active,
+.screenshot-ui-type-button:active:focus,
+.screenshot-ui-type-button:checked,
+.screenshot-ui-type-button:checked:active,
+.unlock-dialog-notifications-container .message StButton:checked,
+.unlock-dialog-notifications-container .unlock-dialog-notification-source StButton:checked,
+.parental-controls-shield .parental-controls-shield-button:checked,
+.unlock-dialog .button:checked,
+.unlock-dialog .icon-button:checked,
+.unlock-dialog .calendar .calendar-month-header .pager-button:checked,
+.calendar .calendar-month-header .unlock-dialog .pager-button:checked,
+.unlock-dialog .message-notification-group .message-collapse-button:checked,
+.message-notification-group .unlock-dialog .message-collapse-button:checked,
+.unlock-dialog .message .message-header .message-expand-button:checked,
+.message .message-header .unlock-dialog .message-expand-button:checked,
+.unlock-dialog .message .message-header .message-close-button:checked,
+.message .message-header .unlock-dialog .message-close-button:checked,
+.unlock-dialog .screenshot-ui-show-pointer-button:checked,
+.unlock-dialog .login-dialog-button.next-button:checked,
+.unlock-dialog .login-dialog-button.a11y-button:checked,
+.unlock-dialog .login-dialog-button.cancel-button:checked,
+.unlock-dialog .login-dialog-button.switch-user-button:checked,
+.unlock-dialog .login-dialog-button.login-dialog-auth-menu-button:checked,
+.unlock-dialog .login-dialog-button.login-dialog-session-list-button:checked,
+.unlock-dialog .login-button:checked,
+.unlock-dialog .login-dialog-auth-list-item:checked,
+.unlock-dialog .login-dialog-auth-list-title:checked,
+.unlock-dialog-notifications-container .message StButton:checked:active,
+.unlock-dialog-notifications-container .unlock-dialog-notification-source StButton:checked:active,
+.parental-controls-shield .parental-controls-shield-button:checked:active,
+.unlock-dialog .button:checked:active,
+.unlock-dialog .icon-button:checked:active,
+.unlock-dialog .calendar .calendar-month-header .pager-button:checked:active,
+.calendar .calendar-month-header .unlock-dialog .pager-button:checked:active,
+.unlock-dialog .message-notification-group .message-collapse-button:checked:active,
+.message-notification-group .unlock-dialog .message-collapse-button:checked:active,
+.unlock-dialog .message .message-header .message-expand-button:checked:active,
+.message .message-header .unlock-dialog .message-expand-button:checked:active,
+.unlock-dialog .message .message-header .message-close-button:checked:active,
+.message .message-header .unlock-dialog .message-close-button:checked:active,
+.unlock-dialog .screenshot-ui-show-pointer-button:checked:active,
+.unlock-dialog .login-dialog-button.next-button:checked:active,
+.unlock-dialog .login-dialog-button.a11y-button:checked:active,
+.unlock-dialog .login-dialog-button.cancel-button:checked:active,
+.unlock-dialog .login-dialog-button.switch-user-button:checked:active,
+.unlock-dialog .login-dialog-button.login-dialog-auth-menu-button:checked:active,
+.unlock-dialog .login-dialog-button.login-dialog-session-list-button:checked:active,
+.unlock-dialog .login-button:checked:active,
+.unlock-dialog .login-dialog-auth-list-item:checked:active,
+.unlock-dialog .login-dialog-auth-list-title:checked:active,
+StScrollBar > .vhandle:active,
+StScrollBar > .hhandle:active,
+.popup-menu-item:active,
+.popup-menu-item:active:focus,
+.popup-menu-item:selected,
+.popup-menu-item:checked,
+.popup-sub-menu .popup-menu-item:active,
+.popup-sub-menu .popup-menu-item:active:focus,
+.popup-sub-menu .popup-menu-item:selected,
+.popup-sub-menu .popup-menu-item:checked,
+.message-media-control:active,
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:active,
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:active:focus,
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:highlighted,
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:selected,
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:checked,
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:highlighted:active,
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:selected:active,
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:checked:active,
+.switcher-list .item-box:active,
+.switcher-list .item-box:active:focus,
+.switcher-list .item-box:highlighted,
+.switcher-list .item-box:selected,
+.switcher-list .item-box:checked,
+.switcher-list .item-box:highlighted:active,
+.switcher-list .item-box:selected:active,
+.switcher-list .item-box:checked:active,
+.screenshot-ui-screen-selector:active,
+.quick-toggle-has-menu .quick-toggle-menu-button:active,
+.quick-toggle-has-menu .quick-toggle-menu-button:active:focus,
+.screenshot-ui-close-button:active,
+.list-search-result:active,
+.search-provider-icon:active,
+.list-search-result:active:focus,
+.search-provider-icon:active:focus,
+.list-search-result:highlighted,
+.search-provider-icon:highlighted,
+.list-search-result:selected,
+.search-provider-icon:selected,
+.list-search-result:checked,
+.search-provider-icon:checked,
+.list-search-result:highlighted:active,
+.search-provider-icon:highlighted:active,
+.list-search-result:selected:active,
+.search-provider-icon:selected:active,
+.list-search-result:checked:active,
+.search-provider-icon:checked:active,
+#dash .dash-item-container .show-apps:active .overview-icon,
+#dash .dash-item-container .overview-tile:active .overview-icon,
+#dash .dash-item-container .grid-search-result:active .overview-icon,
+#dash .dash-item-container .show-apps:active .overview-icon:focus,
+#dash .dash-item-container .overview-tile:active .overview-icon:focus,
+#dash .dash-item-container .grid-search-result:active .overview-icon:focus,
+#dash .dash-item-container .show-apps:checked .overview-icon,
+#dash .dash-item-container .overview-tile:checked .overview-icon,
+#dash .dash-item-container .grid-search-result:checked .overview-icon,
+#dash .dash-item-container .show-apps:checked .overview-icon:active,
+#dash .dash-item-container .overview-tile:checked .overview-icon:active,
+#dash .dash-item-container .grid-search-result:checked .overview-icon:active,
+.overview-tile:active,
+.grid-search-result:active,
+.overview-tile:active:focus,
+.grid-search-result:active:focus,
+.overview-tile:highlighted,
+.grid-search-result:highlighted,
+.overview-tile:selected,
+.grid-search-result:selected,
+.overview-tile:checked,
+.grid-search-result:checked,
+.overview-tile:highlighted:active,
+.grid-search-result:highlighted:active,
+.overview-tile:selected:active,
+.grid-search-result:selected:active,
+.overview-tile:checked:active,
+.grid-search-result:checked:active,
+.app-folder:active,
+.app-folder:active:focus,
+.app-folder:highlighted,
+.app-folder:selected,
+.app-folder:checked,
+.app-folder:highlighted:active,
+.app-folder:selected:active,
+.app-folder:checked:active,
+.app-folder-dialog .icon-button:active,
+.app-folder-dialog .login-dialog-button.next-button:active,
+.app-folder-dialog .login-dialog-button.a11y-button:active,
+.app-folder-dialog .login-dialog-button.cancel-button:active,
+.app-folder-dialog .login-dialog-button.switch-user-button:active,
+.app-folder-dialog .login-dialog-button.login-dialog-auth-menu-button:active,
+.app-folder-dialog .login-dialog-button.login-dialog-session-list-button:active,
+.app-folder-dialog .calendar .calendar-month-header .pager-button:active,
+.calendar .calendar-month-header .app-folder-dialog .pager-button:active,
+.app-folder-dialog .message-notification-group .message-collapse-button:active,
+.message-notification-group .app-folder-dialog .message-collapse-button:active,
+.app-folder-dialog .message .message-header .message-expand-button:active,
+.message .message-header .app-folder-dialog .message-expand-button:active,
+.app-folder-dialog .message .message-header .message-close-button:active,
+.message .message-header .app-folder-dialog .message-close-button:active,
+.app-folder-dialog .screenshot-ui-show-pointer-button:active,
+.app-folder-dialog .icon-button:active:focus,
+.app-folder-dialog .login-dialog-button.next-button:active:focus,
+.app-folder-dialog .login-dialog-button.a11y-button:active:focus,
+.app-folder-dialog .login-dialog-button.cancel-button:active:focus,
+.app-folder-dialog .login-dialog-button.switch-user-button:active:focus,
+.app-folder-dialog .login-dialog-button.login-dialog-auth-menu-button:active:focus,
+.app-folder-dialog .login-dialog-button.login-dialog-session-list-button:active:focus,
+.app-folder-dialog .calendar .calendar-month-header .pager-button:active:focus,
+.calendar .calendar-month-header .app-folder-dialog .pager-button:active:focus,
+.app-folder-dialog .message-notification-group .message-collapse-button:active:focus,
+.message-notification-group .app-folder-dialog .message-collapse-button:active:focus,
+.app-folder-dialog .message .message-header .message-expand-button:active:focus,
+.message .message-header .app-folder-dialog .message-expand-button:active:focus,
+.app-folder-dialog .message .message-header .message-close-button:active:focus,
+.message .message-header .app-folder-dialog .message-close-button:active:focus,
+.app-folder-dialog .screenshot-ui-show-pointer-button:active:focus,
+.app-folder-dialog .page-navigation-arrow:active,
+.app-folder-dialog .page-navigation-arrow:active:focus,
+.app-folder-dialog .overview-tile:active,
+.app-folder-dialog .grid-search-result:active,
+.app-folder-dialog .overview-tile:active:focus,
+.app-folder-dialog .grid-search-result:active:focus,
+.app-folder-dialog .overview-tile:highlighted,
+.app-folder-dialog .grid-search-result:highlighted,
+.app-folder-dialog .overview-tile:selected,
+.app-folder-dialog .grid-search-result:selected,
+.app-folder-dialog .overview-tile:checked,
+.app-folder-dialog .grid-search-result:checked,
+.app-folder-dialog .overview-tile:highlighted:active,
+.app-folder-dialog .grid-search-result:highlighted:active,
+.app-folder-dialog .overview-tile:selected:active,
+.app-folder-dialog .grid-search-result:selected:active,
+.app-folder-dialog .overview-tile:checked:active,
+.app-folder-dialog .grid-search-result:checked:active,
+.page-navigation-arrow:active,
+.page-navigation-arrow:active:focus,
+.word-suggestions StButton:active,
+.word-suggestions StButton:active:focus,
+.word-suggestions StButton:checked,
+.word-suggestions StButton:checked:active,
+.login-dialog-not-listed-button:active,
+.login-dialog-not-listed-button:active:focus,
+.login-dialog .login-dialog-auth-list-title:active,
+.login-dialog .login-dialog-auth-list-item:active,
+.login-dialog .login-dialog-auth-list-title:active:focus,
+.login-dialog .login-dialog-auth-list-item:active:focus,
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:active,
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:active:focus,
+.login-dialog .login-button:active,
+.login-dialog .login-button:active:focus { background-color: rgba(255,255,255,0.19); }
+.icon-button:selected:hover,
+.login-dialog-button.next-button:selected:hover,
+.login-dialog-button.a11y-button:selected:hover,
+.login-dialog-button.cancel-button:selected:hover,
+.login-dialog-button.switch-user-button:selected:hover,
+.login-dialog-button.login-dialog-auth-menu-button:selected:hover,
+.login-dialog-button.login-dialog-session-list-button:selected:hover,
+.screenshot-ui-show-pointer-button:selected:hover,
+.message .message-header .message-expand-button:selected:hover,
+.message .message-header .message-close-button:selected:hover,
+.message-notification-group .message-collapse-button:selected:hover,
+.calendar .calendar-month-header .pager-button:selected:hover,
+.button:selected:hover,
+.icon-button:active:hover,
+.login-dialog-button.next-button:active:hover,
+.login-dialog-button.a11y-button:active:hover,
+.login-dialog-button.cancel-button:active:hover,
+.login-dialog-button.switch-user-button:active:hover,
+.login-dialog-button.login-dialog-auth-menu-button:active:hover,
+.login-dialog-button.login-dialog-session-list-button:active:hover,
+.screenshot-ui-show-pointer-button:active:hover,
+.message .message-header .message-expand-button:active:hover,
+.message .message-header .message-close-button:active:hover,
+.message-notification-group .message-collapse-button:active:hover,
+.calendar .calendar-month-header .pager-button:active:hover,
+.button:active:hover,
+.icon-button:checked:hover,
+.login-dialog-button.next-button:checked:hover,
+.login-dialog-button.a11y-button:checked:hover,
+.login-dialog-button.cancel-button:checked:hover,
+.login-dialog-button.switch-user-button:checked:hover,
+.login-dialog-button.login-dialog-auth-menu-button:checked:hover,
+.login-dialog-button.login-dialog-session-list-button:checked:hover,
+.screenshot-ui-show-pointer-button:checked:hover,
+.message .message-header .message-expand-button:checked:hover,
+.message .message-header .message-close-button:checked:hover,
+.message-notification-group .message-collapse-button:checked:hover,
+.calendar .calendar-month-header .pager-button:checked:hover,
+.button:checked:hover,
+.calendar .calendar-day-heading:selected:hover,
+.calendar .calendar-day:selected:hover,
+.calendar .calendar-month-header .calendar-month-label:selected:hover,
+.icon-button.flat:selected:hover,
+.flat.login-dialog-button.next-button:selected:hover,
+.flat.login-dialog-button.a11y-button:selected:hover,
+.flat.login-dialog-button.cancel-button:selected:hover,
+.flat.login-dialog-button.switch-user-button:selected:hover,
+.flat.login-dialog-button.login-dialog-auth-menu-button:selected:hover,
+.flat.login-dialog-button.login-dialog-session-list-button:selected:hover,
+.flat.screenshot-ui-show-pointer-button:selected:hover,
+.message .message-header .flat.message-expand-button:selected:hover,
+.message .message-header .flat.message-close-button:selected:hover,
+.message-notification-group .flat.message-collapse-button:selected:hover,
+.button.flat:selected:hover,
+.calendar .calendar-day-heading:active:hover,
+.calendar .calendar-day:active:hover,
+.calendar .calendar-month-header .calendar-month-label:active:hover,
+.icon-button.flat:active:hover,
+.flat.login-dialog-button.next-button:active:hover,
+.flat.login-dialog-button.a11y-button:active:hover,
+.flat.login-dialog-button.cancel-button:active:hover,
+.flat.login-dialog-button.switch-user-button:active:hover,
+.flat.login-dialog-button.login-dialog-auth-menu-button:active:hover,
+.flat.login-dialog-button.login-dialog-session-list-button:active:hover,
+.flat.screenshot-ui-show-pointer-button:active:hover,
+.message .message-header .flat.message-expand-button:active:hover,
+.message .message-header .flat.message-close-button:active:hover,
+.message-notification-group .flat.message-collapse-button:active:hover,
+.button.flat:active:hover,
+.calendar .calendar-day-heading:checked:hover,
+.calendar .calendar-day:checked:hover,
+.calendar .calendar-month-header .calendar-month-label:checked:hover,
+.icon-button.flat:checked:hover,
+.flat.login-dialog-button.next-button:checked:hover,
+.flat.login-dialog-button.a11y-button:checked:hover,
+.flat.login-dialog-button.cancel-button:checked:hover,
+.flat.login-dialog-button.switch-user-button:checked:hover,
+.flat.login-dialog-button.login-dialog-auth-menu-button:checked:hover,
+.flat.login-dialog-button.login-dialog-session-list-button:checked:hover,
+.flat.screenshot-ui-show-pointer-button:checked:hover,
+.message .message-header .flat.message-expand-button:checked:hover,
+.message .message-header .flat.message-close-button:checked:hover,
+.message-notification-group .flat.message-collapse-button:checked:hover,
+.button.flat:checked:hover,
+.quick-toggle-menu:active:hover,
+.message:active:hover,
+.events-button:active:hover,
+.world-clocks-button:active:hover,
+.weather-button:active:hover,
+.calendar:active:hover,
+.datemenu-today-button:active:hover,
+.notification-button:checked:hover,
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:checked:hover,
+.screenshot-ui-type-button:active:hover,
+.screenshot-ui-type-button:checked:hover,
+.unlock-dialog-notifications-container .message StButton:checked:hover,
+.unlock-dialog-notifications-container .unlock-dialog-notification-source StButton:checked:hover,
+.parental-controls-shield .parental-controls-shield-button:checked:hover,
+.unlock-dialog .button:checked:hover,
+.unlock-dialog .icon-button:checked:hover,
+.unlock-dialog .calendar .calendar-month-header .pager-button:checked:hover,
+.calendar .calendar-month-header .unlock-dialog .pager-button:checked:hover,
+.unlock-dialog .message-notification-group .message-collapse-button:checked:hover,
+.message-notification-group .unlock-dialog .message-collapse-button:checked:hover,
+.unlock-dialog .message .message-header .message-expand-button:checked:hover,
+.message .message-header .unlock-dialog .message-expand-button:checked:hover,
+.unlock-dialog .message .message-header .message-close-button:checked:hover,
+.message .message-header .unlock-dialog .message-close-button:checked:hover,
+.unlock-dialog .screenshot-ui-show-pointer-button:checked:hover,
+.unlock-dialog .login-dialog-button.next-button:checked:hover,
+.unlock-dialog .login-dialog-button.a11y-button:checked:hover,
+.unlock-dialog .login-dialog-button.cancel-button:checked:hover,
+.unlock-dialog .login-dialog-button.switch-user-button:checked:hover,
+.unlock-dialog .login-dialog-button.login-dialog-auth-menu-button:checked:hover,
+.unlock-dialog .login-dialog-button.login-dialog-session-list-button:checked:hover,
+.unlock-dialog .login-button:checked:hover,
+.unlock-dialog .login-dialog-auth-list-item:checked:hover,
+.unlock-dialog .login-dialog-auth-list-title:checked:hover,
+.popup-menu-item:active:hover,
+.popup-sub-menu .popup-menu-item:active:hover,
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:active:hover,
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:highlighted:hover,
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:selected:hover,
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:checked:hover,
+.switcher-list .item-box:active:hover,
+.switcher-list .item-box:highlighted:hover,
+.switcher-list .item-box:selected:hover,
+.switcher-list .item-box:checked:hover,
+.quick-toggle-has-menu .quick-toggle-menu-button:active:hover,
+.list-search-result:active:hover,
+.search-provider-icon:active:hover,
+.list-search-result:highlighted:hover,
+.search-provider-icon:highlighted:hover,
+.list-search-result:selected:hover,
+.search-provider-icon:selected:hover,
+.list-search-result:checked:hover,
+.search-provider-icon:checked:hover,
+#dash .dash-item-container .show-apps:active .overview-icon:hover,
+#dash .dash-item-container .overview-tile:active .overview-icon:hover,
+#dash .dash-item-container .grid-search-result:active .overview-icon:hover,
+#dash .dash-item-container .show-apps:checked .overview-icon:hover,
+#dash .dash-item-container .overview-tile:checked .overview-icon:hover,
+#dash .dash-item-container .grid-search-result:checked .overview-icon:hover,
+.overview-tile:active:hover,
+.grid-search-result:active:hover,
+.overview-tile:highlighted:hover,
+.grid-search-result:highlighted:hover,
+.overview-tile:selected:hover,
+.grid-search-result:selected:hover,
+.overview-tile:checked:hover,
+.grid-search-result:checked:hover,
+.app-folder:active:hover,
+.app-folder:highlighted:hover,
+.app-folder:selected:hover,
+.app-folder:checked:hover,
+.app-folder-dialog .icon-button:active:hover,
+.app-folder-dialog .login-dialog-button.next-button:active:hover,
+.app-folder-dialog .login-dialog-button.a11y-button:active:hover,
+.app-folder-dialog .login-dialog-button.cancel-button:active:hover,
+.app-folder-dialog .login-dialog-button.switch-user-button:active:hover,
+.app-folder-dialog .login-dialog-button.login-dialog-auth-menu-button:active:hover,
+.app-folder-dialog .login-dialog-button.login-dialog-session-list-button:active:hover,
+.app-folder-dialog .calendar .calendar-month-header .pager-button:active:hover,
+.calendar .calendar-month-header .app-folder-dialog .pager-button:active:hover,
+.app-folder-dialog .message-notification-group .message-collapse-button:active:hover,
+.message-notification-group .app-folder-dialog .message-collapse-button:active:hover,
+.app-folder-dialog .message .message-header .message-expand-button:active:hover,
+.message .message-header .app-folder-dialog .message-expand-button:active:hover,
+.app-folder-dialog .message .message-header .message-close-button:active:hover,
+.message .message-header .app-folder-dialog .message-close-button:active:hover,
+.app-folder-dialog .screenshot-ui-show-pointer-button:active:hover,
+.app-folder-dialog .page-navigation-arrow:active:hover,
+.app-folder-dialog .overview-tile:active:hover,
+.app-folder-dialog .grid-search-result:active:hover,
+.app-folder-dialog .overview-tile:highlighted:hover,
+.app-folder-dialog .grid-search-result:highlighted:hover,
+.app-folder-dialog .overview-tile:selected:hover,
+.app-folder-dialog .grid-search-result:selected:hover,
+.app-folder-dialog .overview-tile:checked:hover,
+.app-folder-dialog .grid-search-result:checked:hover,
+.page-navigation-arrow:active:hover,
+.word-suggestions StButton:active:hover,
+.word-suggestions StButton:checked:hover,
+.login-dialog-not-listed-button:active:hover,
+.login-dialog .login-dialog-auth-list-title:selected:hover,
+.login-dialog .login-dialog-auth-list-item:selected:hover,
+.login-dialog .login-dialog-auth-list-title:active:hover,
+.login-dialog .login-dialog-auth-list-item:active:hover,
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:selected:hover,
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:active:hover,
+.login-dialog .login-button:selected:hover,
+.login-dialog .login-button:active:hover { background-color: rgba(255,255,255,0.22); }
+.calendar .calendar-day-heading:focus,
+.calendar .calendar-day:focus,
+.calendar .calendar-month-header .calendar-month-label:focus,
+.icon-button.flat:focus,
+.flat.login-dialog-button.next-button:focus,
+.flat.login-dialog-button.a11y-button:focus,
+.flat.login-dialog-button.cancel-button:focus,
+.flat.login-dialog-button.switch-user-button:focus,
+.flat.login-dialog-button.login-dialog-auth-menu-button:focus,
+.flat.login-dialog-button.login-dialog-session-list-button:focus,
+.flat.screenshot-ui-show-pointer-button:focus,
+.message .message-header .flat.message-expand-button:focus,
+.message .message-header .flat.message-close-button:focus,
+.message-notification-group .flat.message-collapse-button:focus,
+.calendar .calendar-month-header .pager-button:focus,
+.button.flat:focus,
+.quick-toggle:focus:checked,
+.calendar .calendar-day.calendar-today:focus,
+.icon-button.default:focus,
+.default.login-dialog-button.next-button:focus,
+.default.login-dialog-button.a11y-button:focus,
+.default.login-dialog-button.cancel-button:focus,
+.default.login-dialog-button.switch-user-button:focus,
+.default.login-dialog-button.login-dialog-auth-menu-button:focus,
+.default.login-dialog-button.login-dialog-session-list-button:focus,
+.default.screenshot-ui-show-pointer-button:focus,
+.message .message-header .default.message-expand-button:focus,
+.message .message-header .default.message-close-button:focus,
+.message-notification-group .default.message-collapse-button:focus,
+.calendar .calendar-month-header .default.pager-button:focus,
+.button.default:focus,
+.notification-button:focus,
+.message .message-header .message-expand-button:focus,
+.message .message-header .message-close-button:focus,
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:focus,
+.screenshot-ui-show-pointer-button:focus,
+.screenshot-ui-type-button:focus,
+.unlock-dialog-notifications-container .message StButton:focus,
+.unlock-dialog-notifications-container .unlock-dialog-notification-source StButton:focus,
+.parental-controls-shield .parental-controls-shield-button:focus,
+.unlock-dialog .button:focus,
+.unlock-dialog .icon-button:focus,
+.unlock-dialog .calendar .calendar-month-header .pager-button:focus,
+.calendar .calendar-month-header .unlock-dialog .pager-button:focus,
+.unlock-dialog .message-notification-group .message-collapse-button:focus,
+.message-notification-group .unlock-dialog .message-collapse-button:focus,
+.unlock-dialog .message .message-header .message-expand-button:focus,
+.message .message-header .unlock-dialog .message-expand-button:focus,
+.unlock-dialog .message .message-header .message-close-button:focus,
+.message .message-header .unlock-dialog .message-close-button:focus,
+.unlock-dialog .screenshot-ui-show-pointer-button:focus,
+.unlock-dialog .login-dialog-button.next-button:focus,
+.unlock-dialog .login-dialog-button.a11y-button:focus,
+.unlock-dialog .login-dialog-button.cancel-button:focus,
+.unlock-dialog .login-dialog-button.switch-user-button:focus,
+.unlock-dialog .login-dialog-button.login-dialog-auth-menu-button:focus,
+.unlock-dialog .login-dialog-button.login-dialog-session-list-button:focus,
+.unlock-dialog .login-button:focus,
+.unlock-dialog .login-dialog-auth-list-item:focus,
+.unlock-dialog .login-dialog-auth-list-title:focus,
+.unlock-dialog .login-dialog-prompt-entry:focus,
+.check-box:focus StBin,
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:focus,
+.audio-device-selection-dialog .audio-selection-box .audio-selection-device:drop,
+.switcher-list .item-box:focus,
+.switcher-list .item-box:drop,
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:focus,
+.list-search-result:focus,
+.search-provider-icon:focus,
+.list-search-result:drop,
+.search-provider-icon:drop,
+#dash .dash-item-container .show-apps:focus .overview-icon,
+#dash .dash-item-container .overview-tile:focus .overview-icon,
+#dash .dash-item-container .grid-search-result:focus .overview-icon,
+.overview-tile:focus,
+.grid-search-result:focus,
+.overview-tile:drop,
+.grid-search-result:drop,
+.app-folder:drop,
+.app-folder-dialog .overview-tile:focus,
+.app-folder-dialog .grid-search-result:focus,
+.app-folder-dialog .overview-tile:drop,
+.app-folder-dialog .grid-search-result:drop,
+.login-dialog-not-listed-button:focus { box-shadow: inset 0 0 0 1px rgba(255,255,255,0.34) !important; }
+.dash-label,
+.window-caption,
+.screenshot-ui-tooltip,
+.window-close,
+#keyboard,
+.keyboard-key,
+.keyboard-key.default-key,
+.keyboard-subkeys-boxpointer { background-color: rgba(18,24,38,0.72); }
+.window-close:hover,
+.keyboard-key:focus:hover,
+.keyboard-key:hover,
+.keyboard-key.default-key:hover { background-color: rgba(18,24,38,0.78); }
+.window-close:active,
+.keyboard-key:active,
+.keyboard-key:active:focus,
+.keyboard-key:checked,
+.keyboard-key:checked:active,
+.keyboard-key.default-key:active,
+.keyboard-key.default-key:active:focus,
+.keyboard-key.default-key:checked,
+.keyboard-key.default-key:checked:active { background-color: rgba(18,24,38,0.81); }
+.keyboard-key:focus { background-color: rgba(18,24,38,0.78); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.34) !important; }
+.keyboard-key:active:hover,
+.keyboard-key:checked:hover,
+.keyboard-key.default-key:active:hover,
+.keyboard-key.default-key:checked:hover { background-color: rgba(18,24,38,0.84); }
+.login-dialog .login-dialog-auth-list-title:selected,
+.login-dialog .login-dialog-auth-list-item:selected,
+.login-dialog-user-list-view .login-dialog-user-list .login-dialog-user-list-item:selected,
+.login-dialog .login-button:selected { background-color: rgba(255,255,255,0.19); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.34) !important; }
+/* GRAU ENDE */
+/* Glas: einheitliche Vorlage. Grundton 14,18,28 / Text weiss / Linien weiss 14% / Radien 28-18-12 */
+#panel { background-color: transparent; color: #fff; height: 32px; }
+#panel .panel-button { color: #fff; border-radius: 14px; }
+#panel .panel-button:hover { background-color: rgba(255,255,255,0.14); }
+#panel .panel-button:active, #panel .panel-button:checked, #panel .panel-button:focus { background-color: rgba(255,255,255,0.22); }
+
+.popup-menu-content, .quick-settings, .candidate-popup-content, .osd-window, .switcher-list,
+.workspace-switcher, .resize-popup, .modal-dialog, .run-dialog, .screenshot-ui-panel, .notification-banner {
+  background-color: transparent; color: #fff; border: none; box-shadow: none; }
+.popup-menu-content { border-radius: 24px; }
+.quick-settings { border-radius: 34px; }
+.datemenu-popover { border-radius: 30px; }
+.notification-banner { border-radius: 24px; }
+.switcher-list, .modal-dialog, .run-dialog { border-radius: 28px; }
+
+/* Eintraege */
+.popup-menu-item { border-radius: 12px; }
+.popup-menu-item:hover, .popup-menu-item:focus { background-color: rgba(255,255,255,0.16); color: #fff; }
+.popup-sub-menu { background-color: rgba(255,255,255,0.07); border-radius: 14px; }
+.popup-separator-menu-item .popup-separator-menu-item-separator { background-color: rgba(255,255,255,0.14); }
+
+/* Karten im Glas */
+.message, .events-button, .world-clocks-button, .weather-button, .quick-toggle-menu, .calendar {
+  background-color: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.10); box-shadow: none; }
+.message, .events-button, .world-clocks-button, .weather-button, .calendar { border-radius: 18px; }
+.quick-toggle-menu { border-radius: 24px; }
+.message:hover, .events-button:hover, .world-clocks-button:hover, .weather-button:hover { background-color: rgba(255,255,255,0.14); }
+.notification-banner.message { background-color: transparent; border: none; }
+
+/* Knoepfe: ueberall dasselbe Glas, auch im Vitals-Menue */
+.quick-toggle, .quick-toggle-has-menu .quick-toggle, .quick-toggle-has-menu .quick-toggle-menu-button,
+.quick-settings .icon-button, .vitals-button-action, .modal-dialog-button {
+  background-color: rgba(255,255,255,0.12); color: #fff;
+  box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.28); transition-duration: 180ms; }
+.quick-toggle:hover, .quick-toggle-has-menu .quick-toggle:hover, .quick-toggle-has-menu .quick-toggle-menu-button:hover,
+.quick-settings .icon-button:hover, .vitals-button-action:hover, .vitals-button-action:focus, .modal-dialog-button:hover {
+  background-color: rgba(255,255,255,0.22); color: #fff; }
+.quick-toggle:checked, .quick-toggle-has-menu .quick-toggle:checked, .quick-toggle-has-menu .quick-toggle-menu-button:checked {
+  background-color: rgba(255,255,255,0.88); color: #12161f; }
+.quick-toggle:checked:hover, .quick-toggle-has-menu .quick-toggle:checked:hover, .quick-toggle-has-menu .quick-toggle-menu-button:checked:hover {
+  background-color: #fff; color: #12161f; }
+.vitals-button-action { border-radius: 999px; padding: 13px; margin: 4px 0; border: 1px solid rgba(255,255,255,0.16); }
+.vitals-button-action:active { background-color: rgba(255,255,255,0.88); color: #12161f; }
+.vitals-button-action > StIcon { icon-size: 18px; }
+.vitals-button-box { spacing: 16px; }
+
+.slider, .osd-window .level { color: #fff; -barlevel-active-background-color: #fff; -barlevel-background-color: rgba(255,255,255,0.22); }
+.calendar .calendar-day.calendar-today, .calendar .calendar-day:selected { background-color: rgba(255,255,255,0.88); color: #12161f; }
+.switcher-list .item-box:selected, .switcher-list .item-box:highlighted { background-color: rgba(255,255,255,0.18); }
+.app-folder-dialog { background-color: rgba(14,18,28,0.82); border-radius: 34px; }
+.search-entry, .overview-tile:hover, .overview-tile:focus { background-color: rgba(255,255,255,0.14); color: #fff; }
+.calendar .calendar-day { background-color: transparent; color: #fff; }
+.calendar .calendar-day:hover, .calendar .calendar-day:focus { background-color: rgba(255,255,255,0.18); }
+.calendar .calendar-day.calendar-other-month { color: rgba(255,255,255,0.45); }
+.calendar .calendar-month-header .calendar-month-label, .calendar .calendar-month-header .pager-button,
+.message-list-clear-button { background-color: rgba(255,255,255,0.10); color: #fff; }
+.calendar .calendar-day.calendar-today { background-color: rgba(255,255,255,0.88); color: #12161f; }
+
+/* Uebersicht */
+#overviewGroup { background-color: #10141f; }
+.app-folder, .grid-search-result, .overview-tile { color: #fff; }
+.app-folder { background-color: rgba(255,255,255,0.10); border-radius: 26px; }
+.app-folder:hover, .app-folder:focus { background-color: rgba(255,255,255,0.18); }
+.page-navigation-arrow { background-color: rgba(255,255,255,0.14); color: #fff; }
+.search-section-content { background-color: rgba(14,18,28,0.40); border-radius: 26px; color: #fff; }
+
+/* Dock ohne Umrandung */
+#dashtodockContainer #dash .dash-background, #dash .dash-background { border: none; box-shadow: none; }
+
+/* Kein heller Kasten hinter Dock-Icons: sie gleiten stattdessen nach vorn (main.js, ZOOM) */
+#dashtodockContainer #dash .overview-tile, #dashtodockContainer #dash .show-apps,
+#dashtodockContainer #dash .overview-icon, #dashtodockContainer #dash .overview-tile:hover .overview-icon,
+#dashtodockContainer #dash .show-apps:hover .overview-icon {
+  background-color: transparent !important; background-image: none !important; border: none !important; box-shadow: none !important; }
+#dashtodockContainer.right .dash-label, #dashtodockContainer.left .dash-label, #dashtodockContainer.shrink .dash-label, .dash-label { -x-offset: 38px !important; }
+
+/* Suche: markierter Treffer und alle Zustaende durchsichtig, damit das Glas dahinter sichtbar bleibt */
+.list-search-result, .grid-search-result, .search-provider-icon, .grid-search-result .overview-icon {
+  background-color: transparent !important; box-shadow: none !important; border: none !important; color: #fff; border-radius: 18px; }
+.list-search-result:hover, .grid-search-result:hover, .search-provider-icon:hover {
+  background-color: rgba(255,255,255,0.10) !important; }
+.list-search-result:focus, .list-search-result:selected, .list-search-result:highlighted,
+.grid-search-result:focus, .grid-search-result:selected, .grid-search-result:highlighted, .grid-search-result:active,
+.list-search-result:active, .search-provider-icon:focus, .search-provider-icon:selected, .search-provider-icon:highlighted {
+  background-color: rgba(255,255,255,0.15) !important; box-shadow: none !important; }
+
+/* App-Kacheln: dieselben Zustaende wie Suchtreffer */
+.overview-tile { background-color: transparent !important; box-shadow: none !important; }
+.overview-tile:hover { background-color: rgba(255,255,255,0.10) !important; }
+.overview-tile:focus, .overview-tile:selected, .overview-tile:highlighted, .overview-tile:active, .overview-tile:checked,
+.list-search-result:checked, .grid-search-result:checked { background-color: rgba(255,255,255,0.15) !important; box-shadow: none !important; }
+
+/* Eingabefelder ueberall gleich: Suche, Ordnername, Arbeitsflaeche umbenennen, Dialoge */
+StEntry, .search-entry, .app-folder-dialog .folder-name-container .folder-name-entry, .popup-menu-content StEntry {
+  background-color: rgba(255,255,255,0.12) !important; color: #fff !important; border: none !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14) !important; border-radius: 14px;
+  selection-background-color: rgba(255,255,255,0.32); selected-color: #fff; caret-color: #fff; }
+StEntry:hover, .search-entry:hover, .app-folder-dialog .folder-name-container .folder-name-entry:hover { background-color: rgba(255,255,255,0.16) !important; }
+StEntry:focus, .search-entry:focus, .app-folder-dialog .folder-name-container .folder-name-entry:focus {
+  background-color: rgba(255,255,255,0.18) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.38) !important; }
+StEntry StLabel.hint-text, .search-entry StLabel.hint-text { color: rgba(255,255,255,0.65); }
+.search-entry { border-radius: 999px; }
+
+/* Scrollbalken: nur ein schmaler, durchsichtiger Griff */
+StScrollBar, StScrollBar StBin#trough { background-color: transparent !important; border: none !important; box-shadow: none !important; }
+StScrollBar > .vhandle, StScrollBar > .hhandle {
+  background-color: rgba(255,255,255,0.26) !important; border-radius: 999px; }
+StScrollBar > .vhandle:hover, StScrollBar > .hhandle:hover { background-color: rgba(255,255,255,0.42) !important; }
+StScrollBar > .vhandle:active, StScrollBar > .hhandle:active { background-color: rgba(255,255,255,0.58) !important; }
+
+/* Schliessen-Knopf in der Uebersicht */
+.window-close { background-color: rgba(18,24,38,0.55) !important; color: #fff !important; border: none !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.30) !important; }
+.window-close:hover { background-color: rgba(255,255,255,0.34) !important; }
+.window-close:active { background-color: rgba(255,255,255,0.46) !important; }
+
+/* Menues: Trennlinien ohne grauen Balken dahinter */
+.popup-separator-menu-item, .popup-separator-menu-item:insensitive, .popup-inactive-menu-item, .popup-inactive-menu-item:insensitive,
+.popup-sub-menu .popup-separator-menu-item:insensitive { background-color: transparent !important; box-shadow: none !important; }
+
+/* Rechtsklick auf App-Icons (Dock und App-Uebersicht) */
+.app-menu { -arrow-rise: 12px; }
+.app-menu .popup-menu-content { border-radius: 20px; padding: 6px; }
+.app-menu .popup-menu-item { padding: 7px 12px; border-radius: 14px; }
+.app-menu .popup-menu-item:hover, .app-menu .popup-menu-item:focus, .app-menu .popup-menu-item:selected { background-color: rgba(255,255,255,0.18) !important; color: #fff; }
+.app-menu .popup-menu-item:active { background-color: rgba(255,255,255,0.26) !important; }
+.app-menu .popup-separator-menu-item { padding: 4px 12px; }
+.app-menu .popup-separator-menu-item StLabel { color: rgba(255,255,255,0.72) !important; font-weight: 600; padding: 4px 8px 3px 0; }
+.app-menu .popup-separator-menu-item .popup-separator-menu-item-separator { background-color: rgba(255,255,255,0.13) !important; }
+.app-menu .popup-sub-menu { background-color: rgba(255,255,255,0.06) !important; border-radius: 14px; }
+
+/* Obere Leiste (leiste.js) */
+.glas-workspaces { -natural-hpadding: 12px; }
+.glas-ws { margin: 0 2px; padding: 3px 8px; border-radius: 9px; font-weight: 700; color: #fff; }
+.glas-ws.aktiv { background-color: rgba(255,255,255,0.28); }
+.glas-ws.leer { color: rgba(255,255,255,0.5); }
+.glas-werte .system-status-icon { padding: 0; margin: 0 5px 0 0; }
+.glas-wert { font-feature-settings: "tnum"; margin-right: 11px; min-width: 2.7em; }
+.glas-wert-net { min-width: 5.2em; margin-right: 0; }
+.glas-apps-liste { width: 330px; height: 460px; margin-left: 6px; }
+.glas-gewaehlt { background-color: rgba(255,255,255,0.13) !important; }
+.glas-messzeile, .glas-messzeile:insensitive { padding-top: 5px; padding-bottom: 5px; spacing: 28px; color: rgba(255,255,255,0.92) !important; }
+.glas-auswerfen { padding: 2px 8px; }
+
+/* Eigenes Dock (dock.js) */
+.glas-dock-flaeche { border-radius: 26px; background-color: transparent; }
+.glas-dock .overview-tile, .glas-dock .overview-tile:hover, .glas-dock .overview-tile:focus, .glas-dock .overview-tile:active,
+.glas-dock .overview-tile:checked, .glas-dock .overview-tile:selected, .glas-dock .overview-tile:highlighted, .glas-dock .overview-icon {
+  background-color: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; color: #fff; }
+.glas-dock-trenner { background-color: rgba(255,255,255,0.26); }
+.glas-dock-punkte { spacing: 3px; }
+.glas-dock-punkt { width: 5px; height: 5px; border-radius: 3px; background-color: #fff; }
+.glas-dock-zahl { background-color: #ff453a; color: #fff; border-radius: 999px; font-size: 11px; font-weight: 700; padding: 1px 6px; text-align: center; }
+.glas-dock-marke { background-color: rgba(255,255,255,0.85); border-radius: 2px; }
+
+/* Dynamic Island (insel.js) */
+.glas-insel { -natural-hpadding: 4px; -minimum-hpadding: 4px; background-color: transparent !important; box-shadow: none !important; }
+.glas-insel-pille { spacing: 8px; padding: 3px 11px 3px 5px; border-radius: 999px; background-color: rgba(255,255,255,0.16); }
+.glas-insel:hover .glas-insel-pille { background-color: rgba(255,255,255,0.28); }
+.glas-insel-bild { width: 20px; height: 20px; border-radius: 7px; background-color: rgba(255,255,255,0.18); }
+.glas-insel-titel { max-width: 170px; font-weight: 600; color: #fff; }
+.glas-insel-balken { spacing: 2px; height: 16px; }
+.glas-insel-strich { width: 3px; height: 16px; border-radius: 2px; background-color: #fff; }
+.glas-insel-karte { border-radius: 30px; padding: 18px; spacing: 14px; color: #fff; }
+.glas-insel-musik { spacing: 12px; }
+.glas-insel-kopf { spacing: 15px; }
+.glas-insel-cover { width: 88px; height: 88px; border-radius: 18px; background-color: rgba(255,255,255,0.14); }
+.glas-insel-name { font-size: 16px; font-weight: 700; }
+.glas-insel-leise { color: rgba(255,255,255,0.72); font-size: 13px; }
+.glas-insel-zeile { spacing: 10px; }
+.glas-insel-zeile .slider { height: 16px; color: #fff; -barlevel-height: 4px; -barlevel-background-color: rgba(255,255,255,0.32); -barlevel-active-background-color: #fff; }
+.glas-insel-zeit { font-size: 12px; min-width: 3em; text-align: center; color: rgba(255,255,255,0.72); font-feature-settings: "tnum"; }
+.glas-insel-knoepfe { spacing: 18px; }
+.glas-insel-knopf { padding: 8px; border-radius: 999px; background-color: transparent; color: #fff; }
+.glas-insel-knopf:hover { background-color: rgba(255,255,255,0.16); }
+.glas-insel-knopf:active { background-color: rgba(255,255,255,0.28); }
+
+/* Widgets auf dem Desktop (widgets.js) */
+.glas-widget-sonne { color: #ffd27a; }
+.glas-widget-regen { color: #8fc7ff; }
+.glas-widget-schnee { color: #fff; }
+.glas-widget-wolke { color: #d5deea; }
+.glas-widget-tag { width: 28px; padding: 4px 0; border-radius: 999px; text-align: center; font-size: 13px; font-feature-settings: "tnum"; }
+.glas-widget-tag.kopf { color: rgba(255,255,255,0.62); font-size: 12px; }
+.glas-widget-tag.fremd { color: rgba(255,255,255,0.36); }
+.glas-widget-tag.heute { background-color: rgba(255,255,255,0.90); color: #12161f; font-weight: 700; }
+
+/* Fensterauswahl beim Screenshot: Glas wie in der Uebersicht statt Grau */
+.screenshot-ui-window-selector { background-color: transparent; }
+
+/* Trennstrich in den Schaltern ohne Akzentfarbe */
+.quick-toggle-has-menu .quick-toggle-separator { background-color: rgba(0,0,0,0.14); }
+
+/* Widgets im Hintergrundbild (widgets.js, szene.js) */
+.glas-szene { color: rgba(238,245,255,0.94); text-shadow: 0 1px 10px rgba(0,8,30,0.45); }
+.glas-szene-datum { font-size: 27px; font-weight: 600; padding-left: 114px; }
+.glas-szene-reihe { spacing: 14px; }
+.glas-szene-grad { font-size: 42px; font-weight: 700; }
+.glas-szene-text { font-size: 15px; font-weight: 500; color: rgba(226,238,255,0.86); }
+.glas-szene-wetter { spacing: 8px; }
+.glas-szene-tage { spacing: 11px; }
+.glas-szene-tag { spacing: 7px; }
+.glas-szene-klein { font-size: 13px; font-weight: 500; color: rgba(226,238,255,0.74); font-feature-settings: "tnum"; }
+.glas-szene-klein.hell { font-weight: 700; color: rgba(238,245,255,0.95); }
+.glas-szene-lied { font-size: 15px; font-weight: 600; color: rgba(238,245,255,0.88); }
+.glas-szene-limits { spacing: 5px; }
+.glas-szene-konto { font-size: 14px; font-weight: 700; padding-top: 6px; }
+.glas-szene-werte { spacing: 20px; }
+.glas-szene-wert { spacing: 5px; }
+.glas-szene-tagezahl { font-size: 42px; font-weight: 700; font-feature-settings: "tnum"; }
+.glas-szene-stern { width: 210px; height: 4px; border-radius: 2px; background-gradient-direction: horizontal; background-gradient-start: rgba(255,255,255,1); background-gradient-end: rgba(170,210,255,0); }
+.glas-szene-aufgaben { spacing: 2px; }
+.glas-szene-aufgabe { spacing: 10px; padding: 5px 0; color: rgba(238,245,255,0.94); }
+.glas-szene-aufgabentext { font-size: 16px; font-weight: 500; max-width: 380px; }
+.glas-szene-aufgabe.fertig { color: rgba(238,245,255,0.45); }
+.glas-szene-aufgabe.fertig .glas-szene-aufgabentext { text-decoration: line-through; }
+.glas-szene-aufgabe.neu { color: rgba(226,238,255,0.6); }
+.glas-szene-dienst { spacing: 8px; }
+.glas-szene-punkt { width: 9px; height: 9px; border-radius: 5px; background-color: #8ff0b0; box-shadow: 0 0 6px rgba(120,255,170,0.8); }
+.glas-szene-punkt.aus { background-color: #ff9a8f; box-shadow: 0 0 6px rgba(255,120,110,0.8); }
+.glas-szene-punkt.aktiv { background-color: #ffd27a; box-shadow: 0 0 6px rgba(255,200,90,0.8); }
+.glas-szene-lichter { spacing: 8px; height: 150px; }
+.glas-szene-licht { width: 10px; height: 150px; border-radius: 5px; background-gradient-direction: vertical; background-gradient-start: rgba(214,232,255,0.85); background-gradient-end: rgba(150,190,255,0.05); }
+.glas-szene-musikzeile { spacing: 14px; padding-bottom: 10px; }
+.glas-szene-taste { color: rgba(238,245,255,0.9); padding: 4px; }
+.glas-szene-schild { font-size: 18px; font-weight: 800; text-align: center; color: #fff; padding: 5px 0; text-shadow: 0 0 12px rgba(120,190,255,0.95); font-feature-settings: "tnum"; }
+.glas-szene-schild.cpu { text-shadow: 0 0 12px rgba(255,205,110,0.95); }
+.glas-szene-schild.ram { text-shadow: 0 0 12px rgba(255,110,110,0.95); }
+.glas-szene-spur { height: 4px; border-radius: 2px; background-color: rgba(255,255,255,0.22); }
+.glas-szene-strich { height: 4px; border-radius: 2px; background-color: #fff; }
+.glas-szene-strich.mittel { background-color: #ffd27a; }
+.glas-szene-strich.voll { background-color: #ff9a8f; }
+.glas-szene-server, .glas-szene-speicher { spacing: 8px; }
+.glas-szene-titel { font-size: 13px; font-weight: 700; color: rgba(214,230,255,0.78); }
+.glas-szene-wertgross { font-size: 25px; font-weight: 700; font-feature-settings: "tnum"; }
+.glas-szene-liste { spacing: 6px; padding-top: 6px; }
+.glas-szene-eintrag { spacing: 4px; }
+.glas-szene-notiz { font-size: 17px; font-weight: 500; max-width: 260px; }
+.glas-szene-spruch { font-size: 20px; font-weight: 600; max-width: 300px; }
+.glas-szene-cover { border-radius: 16px; box-shadow: 0 6px 24px rgba(0,8,30,0.5); }
+.glas-szene-flaechen { spacing: 8px; padding-top: 6px; }
+.glas-szene-flaeche { width: 42px; height: 26px; border-radius: 7px; background-color: rgba(255,255,255,0.16); }
+.glas-szene-flaeche.aktiv { background-color: rgba(255,255,255,0.45); }
+.glas-szene-ram { spacing: 12px; }
+.glas-szene-gpu { spacing: 12px; }
+.glas-szene-vram { spacing: 12px; }
+.glas-szene-tag { spacing: 12px; }
+.glas-szene-lautstaerke { spacing: 12px; }
+.glas-szene-wind { spacing: 12px; }
+.glas-szene-pomodoro { spacing: 12px; }
+
+/* Soundboard (sounds.js) */
+.glas-sounds { border-radius: 32px; padding: 22px; spacing: 16px; color: #fff; width: 820px; }
+.glas-sounds-kopf { spacing: 14px; }
+.glas-sounds-titel { font-size: 21px; font-weight: 700; }
+.glas-sounds-rolle { max-height: 470px; }
+.glas-sounds-gitter, .glas-sounds-reihe { spacing: 10px; }
+.glas-sounds-taste { width: 165px; height: 58px; padding: 0 16px; border-radius: 18px; background-color: rgba(255,255,255,0.13); color: #fff; font-size: 15px; font-weight: 600; transition-duration: 120ms; }
+.glas-sounds-taste:hover, .glas-sounds-taste:focus { background-color: rgba(255,255,255,0.24); }
+.glas-sounds-taste:active { background-color: rgba(255,255,255,0.36); }
+.glas-sounds-taste:checked { background-color: rgba(255,255,255,0.92); color: #12161f; }
+.glas-sounds-inhalt { spacing: 8px; }
+.glas-sounds-zahl { font-size: 13px; font-weight: 700; opacity: 0.6; }
+.glas-sounds-text { border-radius: 999px; padding: 10px 18px; background-color: rgba(255,255,255,0.13); border: none; box-shadow: none; color: #fff; }
+.glas-sounds-regler { spacing: 28px; }
+.glas-sounds-regler .slider { height: 16px; color: #fff; -barlevel-height: 4px; -barlevel-background-color: rgba(255,255,255,0.32); -barlevel-active-background-color: #fff; }

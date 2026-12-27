@@ -1,0 +1,19 @@
+@import url("farben.css");
+/* Glas: gemeinsame Vorlage fuer GTK3 */
+* { outline-color: rgba(255,255,255,0.5); }
+window.background, dialog.background { background-color: rgba(14,18,28,0.62); color: #fff; }
+window.background.popup, tooltip.background { background-color: transparent; }
+headerbar, .titlebar { background: transparent; border-color: rgba(255,255,255,0.10); box-shadow: none; color: #fff; }
+.sidebar, placessidebar list, stacksidebar list { background-color: rgba(255,255,255,0.05); color: #fff; }
+.view, textview text, iconview, treeview.view, scrolledwindow, viewport, list { background-color: transparent; color: #fff; }
+button { background-image: none; background-color: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; box-shadow: none; text-shadow: none; }
+button:hover { background-color: rgba(255,255,255,0.22); }
+button:checked, button:active, button.suggested-action { background-color: @glas_akzent; color: @glas_dunkel; }
+button.flat, headerbar button { border-color: transparent; background-color: transparent; }
+button.flat:hover, headerbar button:hover { background-color: rgba(255,255,255,0.16); }
+button:disabled { color: rgba(255,255,255,0.45); }
+entry { background-image: none; background-color: rgba(255,255,255,0.10); color: #fff; border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; box-shadow: none; }
+menu, .menu, .context-menu, popover.background { background-color: rgba(24,29,43,0.97); color: #fff; border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; }
+menuitem:hover, modelbutton:hover, row:hover { background-color: rgba(255,255,255,0.16); color: #fff; }
+row:selected, .view:selected, treeview.view:selected, iconview:selected { background-color: rgba(255,255,255,0.22); color: #fff; }
+tooltip { background-color: rgba(24,29,43,0.97); color: #fff; border-radius: 12px; }

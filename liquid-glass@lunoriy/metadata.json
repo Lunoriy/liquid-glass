@@ -1,0 +1,10 @@
+{
+  "uuid": "liquid-glass@lunoriy",
+  "name": "Liquid Glass",
+  "description": "Lightweight liquid glass for GNOME: menus, top bar, dock, windows, widgets and a music pill.",
+  "shell-version": [
+    "51"
+  ],
+  "version-name": "1.0",
+  "url": "https://github.com/Lunoriy/liquid-glass"
+}

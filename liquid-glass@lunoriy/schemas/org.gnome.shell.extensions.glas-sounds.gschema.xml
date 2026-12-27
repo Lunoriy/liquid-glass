@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.glas-sounds" path="/org/gnome/shell/extensions/glas-sounds/">
+    <key name="soundboard" type="as"><default>['&lt;Super&gt;b']</default></key>
+    <key name="soundboard-stop" type="as"><default>['&lt;Control&gt;&lt;Alt&gt;0']</default></key>
+    <key name="sound-1" type="as"><default>['&lt;Control&gt;&lt;Alt&gt;1']</default></key>
+    <key name="sound-2" type="as"><default>['&lt;Control&gt;&lt;Alt&gt;2']</default></key>
+    <key name="sound-3" type="as"><default>['&lt;Control&gt;&lt;Alt&gt;3']</default></key>
+    <key name="sound-4" type="as"><default>['&lt;Control&gt;&lt;Alt&gt;4']</default></key>
+    <key name="sound-5" type="as"><default>['&lt;Control&gt;&lt;Alt&gt;5']</default></key>
+    <key name="sound-6" type="as"><default>['&lt;Control&gt;&lt;Alt&gt;6']</default></key>
+    <key name="sound-7" type="as"><default>['&lt;Control&gt;&lt;Alt&gt;7']</default></key>
+    <key name="sound-8" type="as"><default>['&lt;Control&gt;&lt;Alt&gt;8']</default></key>
+    <key name="sound-9" type="as"><default>['&lt;Control&gt;&lt;Alt&gt;9']</default></key>
+  </schema>
+</schemalist>

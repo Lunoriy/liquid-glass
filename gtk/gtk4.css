@@ -1,0 +1,28 @@
+@import url("farben.css");
+/* Glas: gemeinsame Vorlage fuer GTK4/libadwaita. Grundton 14,18,28; Text weiss; Radien 18/12. */
+:root {
+  --window-bg-color: rgba(14,18,28,0.46);  --window-fg-color: #fff;
+  --view-bg-color: rgba(14,18,28,0.16);    --view-fg-color: #fff;
+  --headerbar-bg-color: transparent;       --headerbar-fg-color: #fff;  --headerbar-backdrop-color: transparent;
+  --headerbar-shade-color: rgba(255,255,255,0.10); --headerbar-darker-shade-color: rgba(255,255,255,0.10);
+  --sidebar-bg-color: rgba(255,255,255,0.05); --sidebar-fg-color: #fff; --sidebar-backdrop-color: rgba(255,255,255,0.05);
+  --sidebar-border-color: rgba(255,255,255,0.10); --sidebar-shade-color: rgba(255,255,255,0.08);
+  --secondary-sidebar-bg-color: rgba(255,255,255,0.03); --secondary-sidebar-fg-color: #fff; --secondary-sidebar-backdrop-color: rgba(255,255,255,0.03);
+  --card-bg-color: rgba(255,255,255,0.08); --card-fg-color: #fff; --card-shade-color: rgba(255,255,255,0.10);
+  --thumbnail-bg-color: rgba(30,36,52,0.95); --thumbnail-fg-color: #fff;
+  /* Schwebendes liegt ueber Text und ist deshalb fast deckend */
+  --popover-bg-color: rgba(24,29,43,0.30); --popover-fg-color: #fff; --popover-shade-color: rgba(255,255,255,0.10);
+  --dialog-bg-color: rgba(24,29,43,0.97);  --dialog-fg-color: #fff;
+  --overview-bg-color: rgba(24,29,43,0.96); --overview-fg-color: #fff;
+}
+window.background { background-color: var(--window-bg-color); color: #fff; }
+headerbar, .top-bar { box-shadow: none; }
+popover > contents { border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; }
+/* Glas und Aufklappen macht liquid-glass@lunoriy (GTK_POPUP); das Glas liegt nur, wo die Flaeche mehr als etwa ein Viertel deckt */
+popover > arrow { background: none; border: none; min-width: 0; min-height: 0; }
+popover modelbutton { border-radius: 10px; }
+row:selected, gridview > child:selected, .navigation-sidebar > row:selected { background-color: rgba(255,255,255,0.20); color: #fff; }
+selection { background-color: rgba(255,255,255,0.34); color: #fff; }
+tooltip.background { background-color: rgba(24,29,43,0.97); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; }
+/* Videos und Bilder bleiben deckend */
+video, .video, picture.video { background-color: #000; }
